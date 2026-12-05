@@ -1,0 +1,21 @@
+import { notFound } from "next/navigation";
+import { getContent } from "@/content";
+import { isLocale } from "@/i18n/locales";
+import { Footer, Header, SECTIONS } from "@/sections";
+
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const content = getContent(lang);
+  return (
+    <>
+      <Header content={content} locale={lang} />
+      <main id="main">
+        {SECTIONS.map((Section, index) => (
+          <Section key={index} content={content} locale={lang} />
+        ))}
+      </main>
+      <Footer content={content} locale={lang} />
+    </>
+  );
+}

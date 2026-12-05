@@ -1,0 +1,236 @@
+import type { Content } from "./types";
+
+export const en: Content = {
+  meta: {
+    title: "Drawings, estimate and scope of work from a design project",
+    description:
+      "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. Free at launch: AI reads the project, a design engineer reviews the analysis.",
+  },
+  nav: {
+    how: "How it works",
+    deliverables: "What you get",
+    audiences: "Who it's for",
+    pricing: "Analysis",
+    faq: "FAQ",
+    signIn: "Sign in",
+    language: "Language",
+    sections: "Page sections",
+  },
+  hero: {
+    eyebrow: "Technical documentation for renovation",
+    title: "A design project goes in.",
+    subtitle: "Drawings, an estimate and a scope of work come out.",
+    lead:
+      "You design the interior. AI reads it, a design engineer reviews the analysis, and you get drawings, an estimate of materials and labour, and the plan the crew works by.",
+    primary: "Upload a project",
+    secondary: "How it works",
+    facts: ["One entry point: the design project", "Free at launch", "AI + engineer, within 1 working day"],
+    panel: {
+      label: "The set from your design project",
+      items: [
+        { icon: "plan", title: "Drawings", text: "Plan, electrical, lighting, plumbing, wall elevations" },
+        { icon: "model", title: "3D model", text: "Walls, openings and points in volume" },
+        { icon: "route", title: "Cable routes", text: "Where the wiring runs, before the plaster" },
+        { icon: "sheet", title: "Estimate", text: "Materials and labour, stage by stage" },
+      ],
+      note: "AI reads the project · an engineer reviews the analysis",
+    },
+  },
+  idea: {
+    eyebrow: "The idea",
+    title: "One entry point instead of ten recounts",
+    lead:
+      "Half of the decisions usually get lost between the designer and the crew: the electrician recounts the points, the estimator guesses, and a socket gets moved after the plaster is on. We take the design project as the single source of truth and derive everything else from it.",
+    input: {
+      label: "In",
+      title: "Interior design project",
+      text: "A vector PDF, a scan or photo of a drawing, a photo of the room with dimensions, or a text description.",
+    },
+    outputs: {
+      label: "Out",
+      items: [
+        "Floor plan with dimensions",
+        "Electrical: points, circuits, panel",
+        "Lighting and switch plan",
+        "Wiring routes",
+        "Plumbing",
+        "Wall and ceiling elevations",
+        "Estimate of materials and labour",
+        "Scope of work for the crew",
+      ],
+    },
+  },
+  steps: {
+    eyebrow: "How it works",
+    title: "Four steps from interior to work plan",
+    lead: "You draw nothing. Your part is the design project and answers to whatever it leaves open.",
+    items: [
+      {
+        title: "Upload the design project",
+        text: "A PDF, a scan, a photo of a drawing or a photo of the room with dimensions written on it. Several files at once are fine.",
+      },
+      {
+        title: "AI reads, an engineer checks",
+        text: "AI takes the walls, openings and points from the project; our design engineer reviews the analysis against the source. Within one working day.",
+      },
+      {
+        title: "Answer the questions",
+        text: "What the project leaves out, we ask about instead of making it up: heights, doors, the panel. Every assumption is marked.",
+      },
+      {
+        title: "Get the set in your workspace",
+        text: "Drawings, estimate and scope of work in the browser and in PDF. The crew works by this plan.",
+      },
+    ],
+  },
+  deliverables: {
+    eyebrow: "What you get",
+    title: "A complete technical set from one design project",
+    lead: "Every sheet is built from one model: answer a question or fix a dimension and everything updates at once, with no gaps between drawings and estimate.",
+    items: [
+      { icon: "plan", title: "Floor plan", text: "Walls, openings and doors with dimensions, a room schedule and areas." },
+      { icon: "socket", title: "Electrical", text: "Sockets, switches and lights with heights, breaker circuits and the panel layout." },
+      { icon: "bulb", title: "Lighting plan", text: "Which switch turns on what, two-way switches, LED strips and their power supplies." },
+      { icon: "route", title: "Wiring routes", text: "Wiring options: conduit, junction boxes or daisy chain, across the ceiling or along the walls. Compare and choose." },
+      { icon: "drop", title: "Plumbing", text: "Water supply and drain points with a separate plumbing estimate." },
+      { icon: "wall", title: "Wall and ceiling elevations", text: "Every wall seen from inside the room: offsets from the corner, heights from the floor, wall chases." },
+      { icon: "sheet", title: "Estimate and scope of work", text: "Materials and labour by stage, a work list for the crew. An Excel file with formulas comes with the paid version." },
+      { icon: "file", title: "PDF and DXF", text: "A full-size PDF album of the sheets for printing. DXF for AutoCAD and BricsCAD comes with the paid version." },
+    ],
+  },
+  audiences: {
+    eyebrow: "Who it's for",
+    title: "Two modes, one project model",
+    lead: "A homeowner needs to see what goes where, without the noise, and that is where we start. A studio runs many sites and needs the engineering detail; studios come next.",
+    items: [
+      {
+        kind: "home",
+        tag: "My renovation",
+        title: "Your own flat or house",
+        text: "A simple mode: see where the cables run and the sockets go before the plaster is on.",
+        points: [
+          "One project: your own flat or house",
+          "A simple mode without engineering detail",
+          "See where the wiring runs before it is hidden",
+          "Quantities of materials and labour to compare crew quotes",
+          "Pick the wiring option yourself",
+        ],
+        cta: "Start your renovation",
+      },
+      {
+        kind: "studio",
+        tag: "For studios · soon",
+        title: "Design or renovation studio",
+        text: "A workspace for the designer and the site manager: every project, an engineering mode and work with the client.",
+        points: [
+          "Many projects in one workspace",
+          "Engineering mode: layers, circuits, cables, panel",
+          "Clients join by invitation or access code",
+          "Questions to the client and answers in the project",
+          "Tasks and work acceptance",
+          "Your own price list and studio details",
+        ],
+        cta: null,
+      },
+    ],
+  },
+  pricing: {
+    eyebrow: "Project analysis",
+    title: "Free at launch",
+    lead: "For now, AI analyses every project under the eye of our design engineer. A paid version with editable files comes later.",
+    plans: [
+      {
+        tag: "Now",
+        name: "Free version",
+        price: "Free",
+        text: "Upload the design project: AI analyses it, our engineer checks it and puts the set into your workspace.",
+        points: [
+          "A design engineer reviews the analysis",
+          "The engineer asks about what the project leaves out",
+          "Sheets in the browser and in PDF, marked “free version”",
+        ],
+        timing: "Within 1 working day",
+        cta: "Upload a project",
+      },
+      {
+        tag: "Soon",
+        name: "Paid version",
+        price: "Price to be announced",
+        text: "For those who need editable files, and for studios.",
+        points: [
+          "DXF for AutoCAD and an Excel estimate with formulas",
+          "Sheets without the “free version” mark",
+          "Studios: many projects, clients and the crew",
+        ],
+        timing: null,
+        cta: null,
+      },
+    ],
+    footnote: "There is no payment yet. When the paid version is ready, its price will be here.",
+  },
+  principles: {
+    eyebrow: "Principles",
+    title: "How we check the drawings",
+    items: [
+      { title: "Dimensions only from the source", text: "Neither AI nor the engineer guesses by eye or counts tiles. No dimension means a question." },
+      { title: "We don't fudge numbers", text: "If the walls don't close, we show the gap and ask which dimension is wrong." },
+      { title: "Assumptions are visible", text: "Anything not taken from the project is marked on the sheet and in the list of assumptions." },
+      { title: "One model, every sheet", text: "Drawings and estimate are drawn by a calculation engine, not a neural network: one model, sheets that never disagree." },
+    ],
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    items: [
+      {
+        q: "Is it really free?",
+        a: "Yes. At launch there is only the free version: the full set in the browser and in PDF, with sheets marked “free version”. DXF and Excel come with the paid version later.",
+      },
+      {
+        q: "Does a neural network draw the drawings?",
+        a: "No. AI reads the design project and takes the dimensions, openings and points from it. The drawings, estimate and scope of work are built by a calculation engine that checks that the walls close and the dimensions agree. A design engineer reviews the analysis and points out what the project is missing.",
+      },
+      {
+        q: "Why use you if I can analyse the project with AI myself?",
+        a: "You can, and it will do for a rough idea. But our analysis has been worked out on dozens of real projects and tested with installers on site. It covers what a design project leaves out: breaker ratings by load and cable, RCDs per circuit, point heights from the floor, routes by the standards. A plain AI chat does not close the walls or measure cable along the routes; with us, a design engineer reviews the analysis.",
+      },
+      {
+        q: "What files can I upload?",
+        a: "A vector PDF, a scan or photo of a drawing, a photo of the room with dimensions written on it, a text description. Up to 100 MB per file. DWG and DXF input is in development: for now, save the drawing as a PDF.",
+      },
+      {
+        q: "What about a hand sketch?",
+        a: "No. We don't take dimensions or points from a hand drawing; we'll ask for a PDF drawing or a measured plan.",
+      },
+      {
+        q: "How long does the analysis take?",
+        a: "Up to one working day: AI analyses the project and our design engineer reviews it. You get an email when the set is ready.",
+      },
+      {
+        q: "What about personal data?",
+        a: "Better remove names, phone numbers and the address from the files before uploading. Even if they are there, we don't carry them into the drawings, questions or estimate.",
+      },
+      {
+        q: "Can I open the drawings in AutoCAD?",
+        a: "With the paid version, yes: the set exports to DXF for AutoCAD and BricsCAD, with layers, blocks and area fields kept. The free version gives you the browser view and PDF.",
+      },
+      {
+        q: "What if something is missing from the project?",
+        a: "We ask questions right in the project. You answer in your workspace, the engineer accepts the answer, AI puts it into the model, the engine checks it and the sheets are rebuilt.",
+      },
+      {
+        q: "What if I'm a studio?",
+        a: "The project model and drawings are the same, but a studio works in engineering mode with many projects, clients and a crew. At launch only My renovation is open; studios come next.",
+      },
+    ],
+  },
+  cta: {
+    title: "Send a design project, get a work plan",
+    text: "Free: AI analyses the project, an engineer checks it, within a working day.",
+    button: "Upload a project",
+  },
+  footer: {
+    tagline: "We know what's in the wall.",
+    rights: "All rights reserved.",
+  },
+};
