@@ -1,22 +1,19 @@
 import type { ReactNode } from "react";
-import { cn } from "../cn";
+import { Container } from "@/ui/Container";
+import styles from "./Section.module.css";
 
-/** A page section: anchor, vertical rhythm of the template and the page-width column. */
-export function Section({
-  id,
-  labelledBy,
-  className,
-  children,
-}: {
-  id?: string;
-  /** The id of the section's heading. */
-  labelledBy: string;
-  className?: string;
+type Props = {
+  /** The anchor in the URL (#pricing); the h2 inside is `${id}-title`. */
+  id: string;
   children: ReactNode;
-}) {
+  tone?: "plain" | "raised";
+};
+
+/** A page section: vertical rhythm, the anchor and the background band. */
+export function Section({ id, children, tone = "plain" }: Props) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("relative py-20 lg:py-28", className)}>
-      <div className="container-wide">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${styles.section} ${styles[tone]}`}>
+      <Container>{children}</Container>
     </section>
   );
 }

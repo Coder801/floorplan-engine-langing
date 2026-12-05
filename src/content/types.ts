@@ -2,11 +2,10 @@
 // en.ts): a missing string is a compile error. The brand name is not here — BRAND in
 // src/config/site.ts, it is the same on every language.
 
-/** Icons a dictionary may name; sections map them to the drawn icons (src/ui/icons.ts). */
-export type IconKey = "plan" | "model" | "socket" | "bulb" | "route" | "drop" | "wall" | "sheet" | "file";
+import type { IconName } from "@/ui/Icon";
 
 export type Card = { title: string; text: string };
-export type IconCard = Card & { icon: IconKey };
+export type IconCard = Card & { icon: IconName };
 
 export type Content = {
   meta: { title: string; description: string };
@@ -22,15 +21,34 @@ export type Content = {
   };
   hero: {
     eyebrow: string;
-    /** The first line, in the gradient; `subtitle` continues it below. */
     title: string;
-    subtitle: string;
     lead: string;
     primary: string;
     secondary: string;
     facts: string[];
-    /** The window beside the copy: what the set contains, as tiles without figures. */
-    panel: { label: string; items: IconCard[]; note: string };
+    /** The hero slider: its group name and the three tab labels, in slide order. */
+    slides: { label: string; plan: string; model: string; estimate: string };
+  };
+  /** Room names and labels on the drawing in the hero. */
+  figure: {
+    caption: string;
+    kitchen: string;
+    living: string;
+    bath: string;
+    hall: string;
+    panel: string;
+    /** Room areas with the local decimal sign and unit: "24,3 м²". */
+    livingArea: string;
+    kitchenArea: string;
+  };
+  /** The 3D slide: a volume model of the same flat. */
+  model: { caption: string; note: string };
+  /** The estimate slide: an example bill of materials and works counted from the drawing. */
+  estimate: {
+    caption: string;
+    columns: { item: string; unit: string; qty: string };
+    rows: { item: string; unit: string; qty: string }[];
+    note: string;
   };
   idea: {
     eyebrow: string;

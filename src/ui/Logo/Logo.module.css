@@ -1,0 +1,19 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* The header is dark, the footer follows the scheme: the logo takes its parent's colour */
+  color: inherit;
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+}
+
+.name {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}

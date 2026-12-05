@@ -78,15 +78,13 @@ Slash-команды: `/commit`, `/review`, `/release` (в `.claude/commands/`).
 
 Правила:
 
-- Next 16 (App Router), React 19, TypeScript strict с `noUncheckedIndexedAccess`; Tailwind v4,
-  framer-motion, иконки lucide-react — стек темы Tapotik AI (`reffs/tapotik-ai`, решение
-  2026-12-05). Из шаблона переносим только то, что использует страница. Storybook пока не нужен.
-- Компоненты — серверные. Клиентский (`"use client"`) — только где нужны анимация или состояние:
-  шапка, hero, карточки шагов и обёртки `ui/` (`Reveal`, `TextReveal`, `SpotlightCard`).
-- Цвета, шрифты, радиусы, тени — только токены из `src/theme/globals.css` через утилиты
-  Tailwind (`bg-card`, `text-muted-foreground`, `glass`). В компонентах нет ни одного hex-цвета:
-  на этом держится смена темы.
-- Компонент — папка `ИмяКомпонента/` с `index.tsx`; стили — классами Tailwind в разметке.
+- Next 16 (App Router), React 19, TypeScript strict с `noUncheckedIndexedAccess`; CSS-модули,
+  без Tailwind и CSS-in-JS. Storybook пока не нужен (решение 2026-11-13).
+- Компоненты — серверные. Клиентский (`"use client"`) — только если без него нельзя; сейчас
+  такой один: `MobileMenu`.
+- Цвета, шрифты, отступы, радиусы — только токены из `src/theme/tokens.css`. В модулях
+  компонентов нет ни одного hex-цвета: на этом держится смена темы.
+- Компонент — папка `ИмяКомпонента/` с `index.tsx` и `ИмяКомпонента.module.css`.
 - Комментарии в коде — по-английски, текст для людей — в словарях.
 
 ## Перед большим изменением

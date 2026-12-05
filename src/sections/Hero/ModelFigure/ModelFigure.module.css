@@ -1,0 +1,56 @@
+.figure {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+}
+
+.floor {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+/* Three shades give the volume: lit top, mid south, dark east. Mixed from the page colours,
+   so they stay apart from the slide background in both schemes. */
+.wall polygon,
+.sill polygon,
+.lintel polygon {
+  stroke: var(--line-strong);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.top {
+  fill: var(--bg);
+}
+
+.south {
+  fill: color-mix(in srgb, var(--surface) 86%, var(--text));
+}
+
+.east {
+  fill: color-mix(in srgb, var(--surface) 68%, var(--text));
+}
+
+.glass polygon {
+  fill: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  stroke: var(--accent);
+  stroke-width: 0.6;
+}
+
+.point {
+  fill: var(--signal);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.caption {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+}

@@ -1,0 +1,42 @@
+.header {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin-bottom: var(--space-7);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+/* The template's eyebrow: an amber diamond and bold capitals */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--marker);
+  transform: rotate(45deg);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.lead {
+  font-size: var(--text-lg);
+  color: var(--muted);
+}

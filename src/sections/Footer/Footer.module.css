@@ -1,0 +1,25 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-6) 0;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.brand p,
+.rights {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}

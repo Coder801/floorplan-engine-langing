@@ -5,7 +5,8 @@ import { BRAND, SITE_URL } from "@/config/site";
 import { getContent } from "@/content";
 import { isLocale, LOCALES } from "@/i18n/locales";
 import { fontVariables } from "@/theme/fonts";
-import "@/theme/globals.css";
+import "@/theme/tokens.css";
+import "@/theme/global.css";
 
 // Root layout: one per language. Pages are prerendered for every locale at build time
 // (static HTML, rendered on the server); other values of [lang] are 404.
@@ -34,11 +35,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-// The browser chrome matches the page background (--background in globals.css) of each scheme.
+// The browser chrome matches the dark header bar (--header-bg) in both schemes.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#050816" },
+    { media: "(prefers-color-scheme: light)", color: "#101010" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
 
@@ -47,13 +48,7 @@ export default async function RootLayout({ children, params }: Params & { childr
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang} className={fontVariables}>
-      <head>
-        {/* Reveal animations start hidden; without JavaScript they never run, so show them as is */}
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
-      </head>
-      <body className="min-h-full font-sans antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

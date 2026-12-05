@@ -4,7 +4,7 @@ import { ru } from "./ru";
 import type { Content } from "./types";
 import { uk } from "./uk";
 
-export type { Card, Content, IconKey } from "./types";
+export type { Content } from "./types";
 
 const CONTENT: Record<Locale, Content> = { uk, ru, en };
 

@@ -1,0 +1,150 @@
+/* The template's header: a dark bar in both schemes */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: var(--header-h);
+}
+
+.home {
+  text-decoration: none;
+  flex: none;
+}
+
+.nav {
+  flex: 1;
+}
+
+.nav ul {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.nav a {
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--header-muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--header-text);
+}
+
+.menu li a {
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.menu li a:hover {
+  color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.languages {
+  display: flex;
+  gap: var(--space-1);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+}
+
+.languages a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  color: var(--header-muted);
+  text-decoration: none;
+}
+
+.languages a:hover {
+  color: var(--header-text);
+}
+
+.languages a[aria-current] {
+  color: var(--header-text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.menu {
+  display: none;
+  position: relative;
+}
+
+.menu summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--header-muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Three bars: the span and its two shadows */
+.menu summary span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--header-text);
+  box-shadow: 0 -5px 0 var(--header-text), 0 5px 0 var(--header-text);
+}
+
+.menu ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  display: grid;
+  gap: var(--space-1);
+  min-width: 220px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.menu li a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text);
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+  }
+}
+
+@media (max-width: 479px) {
+  .tools {
+    gap: var(--space-2);
+  }
+
+  /* The sign-in button stays in the hero and the CTA; the bar keeps languages and the menu */
+  .tools > a {
+    display: none;
+  }
+}

@@ -10,7 +10,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Header content={content} locale={lang} />
-      <main id="main">
+      <main>
         {SECTIONS.map((Section, index) => (
           <Section key={index} content={content} locale={lang} />
         ))}

@@ -1,35 +1,29 @@
 // Theme fonts, self-hosted by next/font at build time (no request to Google from the visitor).
-// The template's Inter stays for text; its display face (Bricolage Grotesque) has no Cyrillic,
-// Manrope takes its place. JetBrains Mono for small labels, Chakra Petch only for the brand.
-// They become --font-body, --font-display, --font-code and --font-logo; globals.css builds on them.
+// Onest for text: the template's DM Sans has no Cyrillic, Onest is a close geometric sans that
+// has it. IBM Plex Mono for labels on drawings, Chakra Petch only for the brand.
+// They become --font-sans, --font-mono and --font-brand; tokens.css builds on them.
 
-import { Chakra_Petch, Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { Chakra_Petch, IBM_Plex_Mono, Onest } from "next/font/google";
 
-const body = Inter({
+const sans = Onest({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "500", "700"],
   display: "swap",
-  variable: "--font-body",
+  variable: "--font-sans",
 });
 
-const display = Manrope({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-display",
-});
-
-const code = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500"],
   display: "swap",
-  variable: "--font-code",
+  variable: "--font-mono",
 });
 
-const logo = Chakra_Petch({
+const brand = Chakra_Petch({
   subsets: ["latin"],
   weight: ["600"],
   display: "swap",
-  variable: "--font-logo",
+  variable: "--font-brand",
 });
 
-export const fontVariables = [body.variable, display.variable, code.variable, logo.variable].join(" ");
+export const fontVariables = [sans.variable, mono.variable, brand.variable].join(" ");

@@ -1,0 +1,148 @@
+.figure {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  padding: var(--space-4);
+}
+
+.svg text {
+  font-family: var(--font-code);
+  text-anchor: middle;
+}
+
+.dims path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.dims text {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.wallsOuter path,
+.wallsInner path {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: square;
+}
+
+.wallsOuter path {
+  stroke-width: 8;
+}
+
+.wallsInner path {
+  stroke-width: 4;
+}
+
+.windows rect {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.windows path,
+.doors path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.doors path {
+  stroke: var(--muted);
+}
+
+.rooms text {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--text);
+}
+
+.rooms .area {
+  font-size: 11px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+.points path,
+.points circle,
+.lights path,
+.lights circle {
+  fill: var(--surface);
+  stroke: var(--signal);
+  stroke-width: 1.6;
+}
+
+.points path {
+  fill: none;
+}
+
+.panel rect {
+  fill: var(--signal-soft);
+  stroke: var(--signal);
+  stroke-width: 1.6;
+}
+
+.panel text {
+  font-size: 11px;
+  text-anchor: start;
+  fill: var(--signal);
+}
+
+/* Wiring routes: dashed, drawn in from the panel once on load */
+.routes path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+  animation: route-in 1.6s ease-out both;
+}
+
+.routes path:nth-child(2) { animation-delay: 0.15s; }
+.routes path:nth-child(3) { animation-delay: 0.3s; }
+.routes path:nth-child(4) { animation-delay: 0.45s; }
+.routes path:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes route-in {
+  from { opacity: 0; stroke-dashoffset: 90; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routes path { animation: none; }
+}
+
+/* The title block of a drawing sheet */
+.stamp {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.stamp > span {
+  padding: var(--space-2) var(--space-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stamp > span + span {
+  border-left: 1px solid var(--line-strong);
+}
+
+.brand {
+  font-family: var(--font-logo);
+  font-size: var(--text-sm);
+  color: var(--text);
+}

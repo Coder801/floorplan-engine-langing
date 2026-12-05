@@ -1,27 +1,21 @@
-import { RevealStagger, StaggerItem } from "@/ui/Reveal";
 import { Section } from "@/ui/Section";
-import { SectionHeading } from "@/ui/SectionHeading";
+import { SectionHeader } from "@/ui/SectionHeader";
 import type { SectionProps } from "../types";
+import styles from "./Principles.module.css";
 
-// Why the drawings can be trusted: four numbered glass cards.
 export function Principles({ content }: SectionProps) {
   const { principles } = content;
   return (
-    <Section labelledBy="principles-title">
-      <SectionHeading id="principles-title" eyebrow={principles.eyebrow} title={principles.title} align="left" />
-      <RevealStagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {principles.items.map((item, i) => (
-          <StaggerItem key={item.title} className="h-full">
-            <article className="h-full rounded-2xl p-6 shadow-surface glass">
-              <span aria-hidden className="font-heading text-3xl font-bold text-gradient">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-4 font-heading text-lg font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-            </article>
-          </StaggerItem>
+    <Section id="principles" tone="raised">
+      <SectionHeader id="principles-title" eyebrow={principles.eyebrow} title={principles.title} />
+      <dl className={styles.grid}>
+        {principles.items.map((item) => (
+          <div key={item.title} className={styles.item}>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
         ))}
-      </RevealStagger>
+      </dl>
     </Section>
   );
 }

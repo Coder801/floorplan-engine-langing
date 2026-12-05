@@ -1,0 +1,141 @@
+/*
+ * Theme tokens: the only place with colours, fonts, radii and spacing. Components use only
+ * var(--…) from here, so a theme is swapped by replacing src/theme/ (docs/development.md, "Темы").
+ *
+ * Light or dark follows the system, as in the Shtroba viewer: prefers-color-scheme, and
+ * data-theme="light|dark" on <html> forces one (no switch on the page yet).
+ * The palette follows the "Hoomah" architecture template (Figma Community, free): white and
+ * warm-grey surfaces, near-black ink, an orange accent and amber markers; the header is dark
+ * in both schemes.
+ */
+
+:root {
+  /* Surfaces and text */
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --raise: #ebe8e5;
+  --text: #101010;
+  --muted: #383838;
+  --line: #dadada;
+  --line-strong: #878787;
+
+  /* Accents: --accent for actions and wiring, --signal the electrical points on drawings,
+     --marker the diamond before eyebrows */
+  --accent: #ff814a;
+  --accent-hover: #f26a2e;
+  --accent-text: #101010;
+  --accent-soft: #ffede4;
+  --signal: #d98a00;
+  --signal-soft: #fff3db;
+  --marker: #ffc24b;
+
+  /* The dark header bar */
+  --header-bg: #101010;
+  --header-text: #ffffff;
+  --header-muted: #878787;
+
+  /* Drawing grids */
+  --grid: rgb(16 16 16 / 0.04);
+  --grid-major: rgb(16 16 16 / 0.08);
+
+  --shadow: 0 1px 2px rgb(16 16 16 / 0.04), 0 12px 32px rgb(16 16 16 / 0.06);
+  color-scheme: light;
+}
+
+/* Plain CSS has no mixins: the dark set is written twice (forced and by the system), keep the
+   two equal — src/theme/theme.test.ts compares them. */
+:root[data-theme="dark"] {
+  --bg: #101010;
+  --surface: #191919;
+  --raise: #232323;
+  --text: #f7f7f7;
+  --muted: #b4b4b4;
+  --line: #2b2b2b;
+  --line-strong: #5a5a5a;
+  --accent: #ff814a;
+  --accent-hover: #ff9a6c;
+  --accent-text: #101010;
+  --accent-soft: #3a2318;
+  --signal: #ffc24b;
+  --signal-soft: #33280f;
+  --marker: #ffc24b;
+  --header-bg: #0a0a0a;
+  --header-text: #ffffff;
+  --header-muted: #878787;
+  --grid: rgb(255 255 255 / 0.04);
+  --grid-major: rgb(255 255 255 / 0.08);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101010;
+    --surface: #191919;
+    --raise: #232323;
+    --text: #f7f7f7;
+    --muted: #b4b4b4;
+    --line: #2b2b2b;
+    --line-strong: #5a5a5a;
+    --accent: #ff814a;
+    --accent-hover: #ff9a6c;
+    --accent-text: #101010;
+    --accent-soft: #3a2318;
+    --signal: #ffc24b;
+    --signal-soft: #33280f;
+    --marker: #ffc24b;
+    --header-bg: #0a0a0a;
+    --header-text: #ffffff;
+    --header-muted: #878787;
+    --grid: rgb(255 255 255 / 0.04);
+    --grid-major: rgb(255 255 255 / 0.08);
+      --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+  }
+}
+
+/* Theme-independent scales */
+:root {
+  /* Fonts come from fonts.ts (next/font): --font-sans, --font-mono, --font-brand */
+  --font-body: var(--font-sans), system-ui, sans-serif;
+  --font-code: var(--font-mono), ui-monospace, Menlo, monospace;
+  --font-logo: var(--font-brand), var(--font-body);
+
+  /* Type scale: fluid headings, fixed body. Headings are light (400), as in the template. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-lead: clamp(18px, 0.6vw + 14px, 24px);
+  --text-h3: 24px;
+  --text-h2: clamp(30px, 2.4vw + 16px, 48px);
+  --text-h1: clamp(38px, 4vw + 18px, 80px);
+
+  /* 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-y: clamp(64px, 8vw, 120px);
+
+  /* Square cards, pill buttons */
+  --radius-sm: 2px;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-pill: 999px;
+
+  --container: 1140px;
+  --gutter: 16px;
+  --header-h: 80px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+}
