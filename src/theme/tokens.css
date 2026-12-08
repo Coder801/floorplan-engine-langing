@@ -110,6 +110,8 @@
   --text-h3: 24px;
   --text-h2: clamp(30px, 2.4vw + 16px, 48px);
   --text-h1: clamp(38px, 4vw + 18px, 80px);
+  /* The hero title: a short line, smaller than h1 so the drawing fits the first screen */
+  --text-hero: clamp(32px, 2.4vw + 18px, 56px);
 
   /* 4px grid */
   --space-1: 4px;

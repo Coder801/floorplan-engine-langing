@@ -18,7 +18,7 @@ export const en: Content = {
   },
   hero: {
     eyebrow: "Technical documentation for renovation",
-    title: "A design project goes in. Drawings, an estimate and a scope of work come out.",
+    title: "From a design project to drawings and an estimate",
     lead:
       "You design the interior. AI reads it, a design engineer reviews the analysis, and you get drawings, an estimate of materials and labour, and the plan the crew works by.",
     primary: "Upload a project",
