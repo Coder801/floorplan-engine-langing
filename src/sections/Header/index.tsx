@@ -73,6 +73,8 @@ export function Header({ content, locale }: SectionProps) {
           </MobileMenu>
         </div>
       </Container>
+      {/* How far the page is read: a CSS scroll-driven bar along the bottom edge */}
+      <span className={styles.progress} aria-hidden="true" />
     </header>
   );
 }
