@@ -1,5 +1,4 @@
-// The illustrative flat of the hero, drawn at 1 px = 15 mm. The drawing (PlanFigure) and the
-// volume model (ModelFigure) are both built from these, so the slides show one flat. Not real data.
+// The illustrative flat of the hero's drawing (PlanFigure), at 1 px = 15 mm. Not real data.
 
 export const WALLS_OUTER = [
   "M40 40H120", "M260 40H420", "M540 40H600V400H430", "M380 400H40V300", "M40 160V40",
@@ -23,28 +22,3 @@ export const SOCKETS: [number, number, number][] = [
 export const LIGHTS: [number, number][] = [[190, 200], [470, 140], [410, 320], [540, 320]];
 export const SWITCHES: [number, number][] = [[328, 362], [442, 252], [468, 352]];
 export const ROUTES = ["M372 270V200H199", "M361 262V140H461", "M374 290H410V311", "M419 320H531", "M361 290V362H332"];
-
-export type Segment = { x1: number; y1: number; x2: number; y2: number };
-
-/** Splits a wall path of M, H and V commands (absolute) into straight segments. */
-export function segments(d: string): Segment[] {
-  const out: Segment[] = [];
-  let x = 0;
-  let y = 0;
-  for (const [, cmd, args] of d.matchAll(/([MHV])([^MHV]*)/g)) {
-    const n = (args ?? "").trim().split(/[\s,]+/).map(Number);
-    if (cmd === "M") {
-      x = n[0] ?? x;
-      y = n[1] ?? y;
-    } else if (cmd === "H") {
-      const nx = n[0] ?? x;
-      out.push({ x1: x, y1: y, x2: nx, y2: y });
-      x = nx;
-    } else {
-      const ny = n[0] ?? y;
-      out.push({ x1: x, y1: y, x2: x, y2: ny });
-      y = ny;
-    }
-  }
-  return out;
-}

@@ -10,3 +10,8 @@ next-env.d.ts
 
 # Local reference material (other projects, saved pages), not part of the landing
 reffs/
+
+# Local tool state
+.claude/settings.local.json
+.vercel/
+*.log

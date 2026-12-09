@@ -58,7 +58,8 @@ export function Header({ content, locale }: SectionProps) {
         </nav>
         <div className={styles.tools}>
           {languages}
-          <Button href={APP_URL}>
+          {/* Outlined, not filled: the filled accent pill is the hero's primary action */}
+          <Button href={APP_URL} variant="secondary" className={styles.signIn}>
             {nav.signIn}
           </Button>
           {/* Phone: the section links fold into a menu */}

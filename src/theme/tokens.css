@@ -131,6 +131,17 @@
   --radius-lg: 0;
   --radius-pill: 999px;
 
+  /* Callouts over the 3D screenshot: it is dark in both schemes, so these are too. Wire
+     colours as in the Shtroba viewer: lighting warm yellow, sockets neutral grey. */
+  --wire-light: #ffc24b;
+  --wire-socket: #8c9196;
+  --callout-bg: rgb(36 36 36 / 0.96);
+  --callout-text: #eaeaea;
+  --callout-muted: #a8a8a8;
+  --callout-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  --radius-callout: 8px;
+  --text-callout: 13px;
+
   --container: 1140px;
   --gutter: 16px;
   --header-h: 80px;

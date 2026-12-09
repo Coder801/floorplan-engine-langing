@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--space-9) 0 var(--section-y);
+  padding: var(--space-8) 0 var(--space-7);
 }
 
 .hero::before {
@@ -21,14 +21,23 @@
     24px 24px,
     24px 24px;
   background-position: center top;
-  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
   pointer-events: none;
   z-index: -2;
 }
 
-.head {
-  position: relative;
+/* Two equal columns, centred on each other: the copy keeps both buttons on one line */
+.layout {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-7);
+}
+
+/* Eyebrow, title, lead, actions and facts read as one block */
+.copy {
+  display: grid;
+  justify-items: start;
   gap: var(--space-5);
 }
 
@@ -52,35 +61,7 @@
 }
 
 .title {
-  max-width: 820px;
   font-size: var(--text-hero);
-}
-
-/* Below the slider: the arrow in the left gutter, the lead, actions and facts */
-.intro {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 760px);
-  gap: var(--space-7);
-  align-items: start;
-  margin-top: var(--space-7);
-}
-
-.arrow {
-  justify-self: center;
-  width: 40px;
-  height: 114px;
-  margin-top: var(--space-2);
-}
-
-.arrow path {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.2;
-}
-
-.copy {
-  display: grid;
-  gap: var(--space-6);
 }
 
 .lead {
@@ -93,6 +74,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .facts {
@@ -115,121 +97,120 @@
 }
 
 /* Slider: no controls. Every slide runs the same cycle, shifted by its index (--i), so exactly
-   one is on screen at a time; the progress segment of the shown slide fills meanwhile. */
+   one is on screen at a time; the tab of the shown slide lights up and its bar fills meanwhile.
+   The tabs sit right above the sheets. No backdrop and no tilt: the sheet lies flat on the
+   drawing paper. */
 .slider {
   --slide-time: 5s;
   --slide-count: 3;
   --cycle: calc(var(--slide-time) * var(--slide-count));
+  /* The progress line repeats every two cycles: an orange pass, then a grey one */
+  --pass-pair: calc(var(--cycle) * 2);
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-4);
   min-width: 0;
 }
 
-/* Title on the left half, the drawing on the right half */
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-7);
-  perspective: 1400px;
-}
-
-.titles {
-  flex: 1 1 50%;
-  min-width: 0;
-  display: grid;
-  gap: var(--space-5);
-}
-
-.progress {
+/* Tabs: one per slide. A tab is the number over the name over a 2px grey track, with a gap
+   between tracks. The name lights up while its slide is on (shifted by the same --i as the
+   slide). The bars make one progress line over the cycle, in passes that take turns: in an
+   orange pass each bar fills orange during its slide and stays; in the next pass grey fills
+   over them the same way, bar by bar. A fully grey line looks like the empty track, so the
+   restart after the grey pass is not seen. */
+.tabs {
   display: grid;
   grid-template-columns: repeat(var(--slide-count), minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
-.progress span {
-  height: 2px;
-  background: var(--line);
-  overflow: hidden;
+.tab {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--line);
+  font-size: var(--text-md);
+  line-height: 1.3;
+  color: var(--muted);
+  animation: tab-on var(--cycle) infinite;
+  animation-delay: calc(var(--i) * var(--slide-time) - var(--cycle));
 }
 
-.progress span::after {
+.tab::after,
+.tab::before {
   content: "";
-  display: block;
-  height: 100%;
-  background: var(--accent);
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  /* All bars run on the slides' common cycle (the first slide's phase); each has its own
-     keyframes: empty before its slide, filling during it, full until the cycle restarts. */
-  animation: fill-1 var(--cycle) linear infinite;
-  animation-delay: calc(-1 * var(--cycle));
+  /* All bars run on the first slide's phase; each has its own keyframes */
+  animation: fill-1 var(--pass-pair) linear infinite;
+  animation-delay: calc(-1 * var(--pass-pair));
+}
+
+/* The orange pass; the grey pass (::before) lies on top of it */
+.tab::after {
+  background: var(--accent);
+}
+
+.tab::before {
+  z-index: 1;
+  background: var(--line);
+  animation-name: wipe-1;
 }
 
 /* Names stay literal: CSS modules rename keyframes, a name passed through a variable is missed */
-.progress span:nth-child(2)::after {
+.tab:nth-child(2)::after {
   animation-name: fill-2;
 }
 
-.progress span:nth-child(3)::after {
+.tab:nth-child(3)::after {
   animation-name: fill-3;
 }
 
-/* All slides share one grid cell: the stage keeps the height of the tallest, nothing jumps.
-   No backdrop: the sheet lies right on the drawing paper. It is turned as the window on the
-   Orion test site (rotateY -12°, rotateX 6°) and straightens while the first screen scrolls
-   away — a scroll-driven CSS animation, no script; browsers without it keep the tilt. */
-.stage {
-  flex: 1 1 50%;
-  min-width: 0;
+.tab:nth-child(2)::before {
+  animation-name: wipe-2;
+}
+
+.tab:nth-child(3)::before {
+  animation-name: wipe-3;
+}
+
+.number {
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--accent);
+}
+
+/* All slides share one grid cell: it keeps the height of the tallest, nothing jumps. Each
+   sheet stretches to the whole cell, so all three are one size. */
+.slides {
   display: grid;
-  transform: rotateY(-12deg) rotateX(6deg);
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-    .stage {
-      animation: straighten linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
-}
-
-@keyframes straighten {
-  to {
-    transform: none;
-  }
 }
 
 .slide {
   grid-area: 1 / 1;
   display: grid;
-  align-content: center;
-  gap: var(--space-4);
+  /* Resolved here, inherited as is: a slide's content can run its own motion on its phase
+     (it is paused on hover with the slide) */
+  --slide-delay: calc(var(--i) * var(--slide-time) - var(--cycle));
   opacity: 0;
   animation: show var(--cycle) infinite;
-  animation-delay: calc(var(--i) * var(--slide-time) - var(--cycle));
+  animation-delay: var(--slide-delay);
 }
 
-.slide > :not(.caption) {
+.slide > * {
   width: 100%;
-}
-
-.caption {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  font-size: var(--text-lg);
-}
-
-.number {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--muted);
+  height: 100%;
 }
 
 .slider:hover .slide,
-.slider:hover .progress span::after {
+.slider:hover .slide *,
+.slider:hover .tab,
+.slider:hover .tab::after,
+.slider:hover .tab::before {
   animation-play-state: paused;
 }
 
@@ -260,10 +241,37 @@
   }
 }
 
-/* Progress bars, one per slide (three, as `show` assumes); all empty again when the cycle
-   restarts. */
+/* A tab's name is on for its slide's third of the cycle (as in `show`) */
+@keyframes tab-on {
+  0%,
+  33.33% {
+    color: var(--text);
+  }
+  33.34%,
+  100% {
+    color: var(--muted);
+  }
+}
+
+/* Progress bars, one per slide (three, as `show` assumes), over two cycles: one sixth of the
+   pair is one slide. The orange pass (fill) takes the first cycle, the grey pass (wipe) the
+   second; at the end both layers drop to zero at once, which leaves the same grey line. */
 @keyframes fill-1 {
   0% {
+    transform: scaleX(0);
+  }
+  16.67%,
+  99.9% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fill-2 {
+  0%,
+  16.67% {
     transform: scaleX(0);
   }
   33.33%,
@@ -275,9 +283,23 @@
   }
 }
 
-@keyframes fill-2 {
+@keyframes fill-3 {
   0%,
   33.33% {
+    transform: scaleX(0);
+  }
+  50%,
+  99.9% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-1 {
+  0%,
+  50% {
     transform: scaleX(0);
   }
   66.67%,
@@ -289,9 +311,23 @@
   }
 }
 
-@keyframes fill-3 {
+@keyframes wipe-2 {
   0%,
   66.67% {
+    transform: scaleX(0);
+  }
+  83.33%,
+  99.9% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-3 {
+  0%,
+  83.33% {
     transform: scaleX(0);
   }
   99.9% {
@@ -302,10 +338,12 @@
   }
 }
 
-/* No motion: the first slide stays, the progress bar is not needed */
+/* No motion: the first slide stays and its tab is on */
 @media (prefers-reduced-motion: reduce) {
   .slide,
-  .progress span::after {
+  .tab,
+  .tab::after,
+  .tab::before {
     animation: none;
   }
 
@@ -313,41 +351,47 @@
     opacity: 1;
   }
 
-  .progress {
-    display: none;
+  .tab:first-child {
+    color: var(--text);
+  }
+
+  .tab:first-child::after {
+    transform: none;
   }
 }
 
-/* Narrower: the slider drops under the lead, full width */
+/* Narrower: one column — the copy with its actions first, the slider under it */
 @media (max-width: 959px) {
-  /* Half the column is too small for the drawing on narrow screens: title above, drawing under */
-  .row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .intro {
+  .layout {
     grid-template-columns: minmax(0, 1fr);
-    margin-top: var(--space-4);
+    gap: var(--space-7);
   }
 
-  .arrow {
-    display: none;
+  .copy {
+    max-width: 720px;
   }
 }
 
 @media (max-width: 599px) {
+  /* The slides' shared cell already leaves room under the shorter slides */
   .hero {
-    padding-top: var(--space-8);
+    padding: var(--space-7) 0 var(--space-4);
   }
 
-  /* A phone is too narrow for the full turn: the far edge would shrink too much */
-  .stage {
-    transform: rotateY(-8deg) rotateX(4deg);
+  .copy {
+    gap: var(--space-4);
   }
 
-  .caption {
-    font-size: var(--text-md);
+  .tabs {
+    gap: var(--space-3);
+  }
+
+  .tab {
+    font-size: var(--text-sm);
+  }
+
+  .actions {
+    justify-self: stretch;
   }
 
   .actions > a {

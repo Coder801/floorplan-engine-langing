@@ -6,6 +6,7 @@ import type { IconName } from "@/ui/Icon";
 
 export type Card = { title: string; text: string };
 export type IconCard = Card & { icon: IconName };
+export type CableNote = { title: string; cable: string; route: string };
 
 export type Content = {
   meta: { title: string; description: string };
@@ -42,12 +43,17 @@ export type Content = {
     kitchenArea: string;
   };
   /** The 3D slide: a volume model of the same flat. */
-  model: { caption: string; note: string };
-  /** The estimate slide: an example bill of materials and works counted from the drawing. */
-  estimate: {
+  model: {
     caption: string;
+    note: string;
+    /** Callouts on a lighting and a socket cable; route has the length with the local decimal sign. */
+    cables: { light: CableNote; socket: CableNote };
+  };
+  /** The estimate slide: an example estimate counted from the drawing, a deck of sheets
+   *  (rough-in works, finishing works, materials) that follow one another. */
+  estimate: {
     columns: { item: string; unit: string; qty: string };
-    rows: { item: string; unit: string; qty: string }[];
+    sheets: { title: string; rows: { item: string; unit: string; qty: string }[] }[];
     note: string;
   };
   idea: {

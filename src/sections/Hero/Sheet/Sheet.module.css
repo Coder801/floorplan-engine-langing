@@ -1,0 +1,57 @@
+/* The frame fills its slide; the art takes the room left above the title block */
+.sheet {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+}
+
+/* Full-bleed art: no padding, a size container for cq units, anything past the frame is cut */
+.bleed {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.stamp {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.stamp > span {
+  padding: var(--space-2) var(--space-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stamp > span + span {
+  border-left: 1px solid var(--line-strong);
+}
+
+.brand {
+  font-family: var(--font-logo);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+@media (max-width: 479px) {
+  .art:not(.bleed) {
+    padding: var(--space-4);
+  }
+}

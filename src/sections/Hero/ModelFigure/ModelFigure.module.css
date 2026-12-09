@@ -1,56 +1,17 @@
-.figure {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: center;
+/* The picture covers the sheet like object-fit: cover, but as a box of the picture's own
+   proportions (1245 × 908), so the callout's % position stays on the cable when it is cropped.
+   The sheet's art area is a size container (Sheet, bleed). */
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh * 1245 / 908);
+  aspect-ratio: 1245 / 908;
+  transform: translate(-50%, -50%);
 }
 
-.svg {
+.image {
+  display: block;
   width: 100%;
-  height: auto;
-}
-
-.floor {
-  fill: var(--surface);
-  stroke: var(--line-strong);
-  stroke-width: 1;
-}
-
-/* Three shades give the volume: lit top, mid south, dark east. Mixed from the page colours,
-   so they stay apart from the slide background in both schemes. */
-.wall polygon,
-.sill polygon,
-.lintel polygon {
-  stroke: var(--line-strong);
-  stroke-width: 0.6;
-  stroke-linejoin: round;
-}
-
-.top {
-  fill: var(--bg);
-}
-
-.south {
-  fill: color-mix(in srgb, var(--surface) 86%, var(--text));
-}
-
-.east {
-  fill: color-mix(in srgb, var(--surface) 68%, var(--text));
-}
-
-.glass polygon {
-  fill: color-mix(in srgb, var(--accent-soft) 70%, transparent);
-  stroke: var(--accent);
-  stroke-width: 0.6;
-}
-
-.point {
-  fill: var(--signal);
-  stroke: var(--bg);
-  stroke-width: 1.5;
-}
-
-.caption {
-  font-size: var(--text-sm);
-  color: var(--muted);
-  text-align: center;
+  height: 100%;
 }

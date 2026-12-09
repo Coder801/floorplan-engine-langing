@@ -56,6 +56,17 @@
   margin-left: auto;
 }
 
+/* The secondary button recoloured for the dark bar (its own colours follow the page scheme) */
+.tools .signIn {
+  border-color: var(--header-muted);
+  color: var(--header-text);
+}
+
+.tools .signIn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .languages {
   display: flex;
   gap: var(--space-1);

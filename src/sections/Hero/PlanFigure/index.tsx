@@ -1,6 +1,6 @@
-import { BRAND } from "@/config/site";
 import type { Content } from "@/content";
 import { DOORS, LIGHTS, ROUTES, SOCKETS, SWITCHES, WALLS_INNER, WALLS_OUTER, WINDOWS } from "../plan";
+import { Sheet } from "../Sheet";
 import styles from "./PlanFigure.module.css";
 
 // An illustrative electrical sheet of the hero flat (../plan.ts), the way the Shtroba viewer
@@ -8,7 +8,7 @@ import styles from "./PlanFigure.module.css";
 
 export function PlanFigure({ labels }: { labels: Content["figure"] }) {
   return (
-    <figure className={styles.figure}>
+    <Sheet title={`02 · ${labels.caption}`} mark="1:100">
       <svg className={styles.svg} viewBox="0 0 640 440" role="img" aria-label={labels.caption}>
         {/* Dimensions: 1 px = 15 mm */}
         <g className={styles.dims}>
@@ -84,11 +84,6 @@ export function PlanFigure({ labels }: { labels: Content["figure"] }) {
           <text x="382" y="276">{labels.panel}</text>
         </g>
       </svg>
-      <figcaption className={styles.stamp}>
-        <span className={styles.brand}>{BRAND}</span>
-        <span className={styles.sheet}>02 · {labels.caption}</span>
-        <span className={styles.scale}>1:100</span>
-      </figcaption>
-    </figure>
+    </Sheet>
   );
 }

@@ -6,7 +6,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 
 You are the UI designer of this landing. You know nothing about it in advance: everything
 project-specific is in the docs. Before you start, read:
-- `CLAUDE.md`: the product, the domain rules (brand, what we promise, what we do not) and the
+- `.claude/CLAUDE.md`: the product, the domain rules (brand, what we promise, what we do not) and the
   code rules;
 - `docs/development.md`: "Фронт", "Темы", "Границы", "Краевые случаи";
 - `docs/modules.md`: which section and atom lives where;
@@ -24,7 +24,7 @@ them in `src/theme/` and in the `*.module.css` and markup of `src/sections/` and
   new token, added to the light block and to **both** dark blocks (`theme.test.ts` compares
   them). No hex in component modules.
 - Text lives in `src/content/{uk,ru,en}.ts`. If the design needs shorter or different copy,
-  change all three dictionaries, keep the domain rules from `CLAUDE.md` (no prices, terms or
+  change all three dictionaries, keep the domain rules from `.claude/CLAUDE.md` (no prices, terms or
   features the product does not have; "Shtroba" in Latin only) and say so in your report.
 - Components stay server components; no new client components without the user's agreement.
   Motion is CSS only and is switched off under `prefers-reduced-motion`. The page must read

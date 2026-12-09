@@ -19,12 +19,11 @@ export const en: Content = {
   hero: {
     eyebrow: "Technical documentation for renovation",
     title: "From a design project to drawings and an estimate",
-    lead:
-      "You design the interior. AI reads it, a design engineer reviews the analysis, and you get drawings, an estimate of materials and labour, and the plan the crew works by.",
+    lead: "AI reads your design project, an engineer checks it — the crew works from a ready plan.",
     primary: "Upload a project",
     secondary: "How it works",
-    facts: ["One entry point: the design project", "Free at launch", "AI + engineer, within 1 working day"],
-    slides: { label: "What you get", plan: "Drawing", model: "3D view", estimate: "Estimate" },
+    facts: ["Free at launch", "Analysis within 1 working day"],
+    slides: { label: "What you get", plan: "Drawing", model: "3D model", estimate: "Estimate" },
   },
   figure: {
     caption: "An electrical plan built from a design project",
@@ -39,19 +38,44 @@ export const en: Content = {
   model: {
     caption: "A volume model of the same flat",
     note: "Walls, openings and electrical points from the same plan",
+    cables: {
+      light: { title: "Living room lighting", cable: "VVGng-LS 3×1.5 mm²", route: "ceiling run · 3.0 m" },
+      socket: { title: "Living room sockets", cable: "VVGng-LS 3×2.5 mm²", route: "ceiling run · 7.8 m" },
+    },
   },
   estimate: {
-    caption: "Example estimate: materials and works from the drawing",
     columns: { item: "Item", unit: "Unit", qty: "Qty" },
-    rows: [
-      { item: "Socket outlet", unit: "pcs", qty: "8" },
-      { item: "Light switch", unit: "pcs", qty: "3" },
-      { item: "Light fitting", unit: "pcs", qty: "4" },
-      { item: "Distribution board", unit: "pcs", qty: "1" },
-      { item: "Cable 3×2.5 mm²", unit: "m", qty: "64" },
-      { item: "Cable 3×1.5 mm²", unit: "m", qty: "38" },
-      { item: "Wall chasing", unit: "m", qty: "42" },
-      { item: "Back box installation", unit: "pcs", qty: "11" },
+    sheets: [
+      {
+        title: "Rough-in works",
+        rows: [
+          { item: "Wall chasing", unit: "m", qty: "42" },
+          { item: "Back box installation", unit: "pcs", qty: "11" },
+          { item: "Cable run 3×2.5 mm²", unit: "m", qty: "64" },
+          { item: "Cable run 3×1.5 mm²", unit: "m", qty: "38" },
+          { item: "Panel mounting", unit: "pcs", qty: "1" },
+        ],
+      },
+      {
+        title: "Finishing works",
+        rows: [
+          { item: "Socket outlet fitting", unit: "pcs", qty: "8" },
+          { item: "Light switch fitting", unit: "pcs", qty: "3" },
+          { item: "Light fitting installation", unit: "pcs", qty: "4" },
+          { item: "Panel assembly", unit: "pcs", qty: "1" },
+        ],
+      },
+      {
+        title: "Materials",
+        rows: [
+          { item: "Cable VVGng-LS 3×2.5 mm²", unit: "m", qty: "64" },
+          { item: "Cable VVGng-LS 3×1.5 mm²", unit: "m", qty: "38" },
+          { item: "Back box", unit: "pcs", qty: "11" },
+          { item: "Socket outlet", unit: "pcs", qty: "8" },
+          { item: "Light switch", unit: "pcs", qty: "3" },
+          { item: "Distribution board", unit: "pcs", qty: "1" },
+        ],
+      },
     ],
     note: "An example. Quantities come from the drawing, prices from your crew's rates.",
   },

@@ -1,33 +1,34 @@
+import Image from "next/image";
 import type { Content } from "@/content";
-import { FLOOR, buildModel, faces, project } from "./model";
+import { Sheet } from "../Sheet";
+import { Callout } from "./Callout";
 import styles from "./ModelFigure.module.css";
+import model from "./model-3d.png";
 
-// The 3D slide: the hero flat as an isometric volume model, built from the same plan as the
-// drawing. Computed once at build time; the page ships plain SVG.
-const MODEL = buildModel();
+// Callout anchors: the middle of a long straight run of each line on model-3d.png, in % of the
+// picture (1245 × 908 px): lighting at 772 × 316, sockets at 542 × 534. Change them together
+// with the screenshot.
+const CALLOUTS = [
+  { kind: "light", group: "QF1", x: 62, y: 34.8 },
+  { kind: "socket", group: "QF3", x: 43.5, y: 58.8 },
+] as const;
 
+// The 3D slide: the hero flat as the Shtroba viewer shows it in 3D (a screenshot) filling the
+// sheet edge to edge, with callouts on a lighting and a socket cable that drop in one by one.
 export function ModelFigure({ labels }: { labels: Content["model"] }) {
   return (
-    <figure className={styles.figure}>
-      <svg className={styles.svg} viewBox="-330 -50 840 570" role="img" aria-label={labels.caption}>
-        <polygon className={styles.floor} points={FLOOR} />
-        {MODEL.map((box) => {
-          const key = `${box.kind}-${box.x0}-${box.y0}-${box.z0}`;
-          if (box.kind === "socket" || box.kind === "switch") {
-            const [cx, cy] = project((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2, box.z0);
-            return <circle key={key} className={styles.point} cx={cx} cy={cy} r={4} />;
-          }
-          const f = faces(box);
-          return (
-            <g key={key} className={styles[box.kind]}>
-              <polygon className={styles.south} points={f.south} />
-              <polygon className={styles.east} points={f.east} />
-              <polygon className={styles.top} points={f.top} />
-            </g>
-          );
-        })}
-      </svg>
-      <figcaption className={styles.caption}>{labels.note}</figcaption>
-    </figure>
+    <Sheet title={labels.note} mark="3D" bleed>
+      <div className={styles.frame}>
+        <Image
+          className={styles.image}
+          src={model}
+          alt={labels.caption}
+          sizes="(min-width: 960px) 560px, 100vw"
+        />
+        {CALLOUTS.map((point, i) => (
+          <Callout key={point.kind} {...labels.cables[point.kind]} {...point} order={i} />
+        ))}
+      </div>
+    </Sheet>
   );
 }

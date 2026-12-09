@@ -9,7 +9,7 @@ const lengths = (locale: (typeof LOCALES)[number]) => {
   const c = getContent(locale);
   return {
     facts: c.hero.facts.length,
-    estimate: c.estimate.rows.length,
+    estimate: c.estimate.sheets.map((sheet) => sheet.rows.length),
     outputs: c.idea.outputs.items.length,
     steps: c.steps.items.length,
     deliverables: c.deliverables.items.map((item) => item.icon),

@@ -81,6 +81,8 @@ Slash-команды: `/commit`, `/review`, `/release` (в `.claude/commands/`).
 
 - Next 16 (App Router), React 19, TypeScript strict с `noUncheckedIndexedAccess`; CSS-модули,
   без Tailwind и CSS-in-JS. Storybook пока не нужен (решение 2026-11-13).
+- API Next сверяй с документацией его версии в `node_modules/next/dist/docs/`, а не по памяти:
+  в 16-й много несовместимых изменений. `AGENTS.md` от `next dev` выключен (`agentRules: false`).
 - Компоненты — серверные. Клиентский (`"use client"`) — только если без него нельзя; сейчас
   такой один: `MobileMenu`.
 - Цвета, шрифты, отступы, радиусы — только токены из `src/theme/tokens.css`. В модулях

@@ -6,7 +6,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 
 You are the frontend developer of this project. You know nothing about it in advance: everything
 project-specific is in the docs. Before you start, read:
-- `CLAUDE.md`: the product and the rules;
+- `.claude/CLAUDE.md`: the product and the rules;
 - `docs/development.md`: the shared rules and the **"Фронт"** section (stack, layout, imports,
   i18n, styles, tests);
 - `docs/modules.md`: the frontend part of the module map; and the API contract doc, if

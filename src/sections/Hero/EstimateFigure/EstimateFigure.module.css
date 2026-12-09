@@ -1,43 +1,51 @@
-.figure {
+/* A still stack of sheets in one grid cell, offset in one direction: every next sheet lies
+   under the previous one, one step down and to the right. Margins (not transforms) make the
+   step, so all sheets are one size and the stack stays inside its slide; the vertical step is
+   the title block's height, so each sheet's title shows under the one above. --i is the
+   sheet's place from the front, --rest the number of sheets after it. */
+.deck {
+  display: grid;
+  place-items: center;
+}
+
+/* The stack is smaller than the slide and centred in it; its height follows the tables */
+.stack {
+  --step-x: var(--space-3);
+  --step-y: 38px;
+  display: grid;
+  width: 80%;
+}
+
+.card {
+  grid-area: 1 / 1;
+  min-height: 0;
+  margin: calc(var(--i) * var(--step-y)) calc(var(--rest) * var(--step-x))
+    calc(var(--rest) * var(--step-y)) calc(var(--i) * var(--step-x));
+  /* A light fan, like cards spread in a hand: about a point below the stack the front sheet
+     turns left, the middle one stays straight, the back one turns right. (--i - --rest) / 2
+     runs from -1 to 1 for three sheets, 0 at the middle. The fan is still. */
+  --fan: calc((var(--i) - var(--rest)) / 2 * 2.5deg);
+  transform-origin: 50% 140%;
+  transform: rotate(var(--fan));
+}
+
+/* The table and the note under it, on the sheet */
+.body {
   display: grid;
   gap: var(--space-3);
   width: 100%;
-  max-width: 640px;
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  font-size: var(--text-sm);
-}
-
-/* A caption must stay a table caption: the flex row lives inside it */
-.caption {
-  padding: var(--space-4) var(--space-5);
-  background: var(--header-bg);
-  color: var(--header-text);
-  font-weight: 500;
-  text-align: left;
-}
-
-.captionRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-4);
-}
-
-.brand {
-  font-family: var(--font-logo);
-  font-weight: 600;
-  color: var(--accent);
+  font-size: var(--text-xs);
+  line-height: 1.4;
 }
 
 .table th,
 .table td {
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-1) var(--space-2);
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
@@ -47,6 +55,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--muted);
 }
 
@@ -61,17 +70,13 @@
 }
 
 .note {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
+/* Phone: the slide is narrow, the stack takes almost all of it */
 @media (max-width: 479px) {
-  .table th,
-  .table td {
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .caption {
-    padding: var(--space-3);
+  .stack {
+    width: 94%;
   }
 }

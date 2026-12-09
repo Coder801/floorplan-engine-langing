@@ -1,17 +1,19 @@
 # floorplan-engine-landing
 
-Лендинг Shtroba: одна страница о продукте на украинском, русском и английском, светлая и тёмная
-тема по системе. Next.js 16 (App Router, SSG), CSS-модули, без базы.
+The Shtroba landing page: a single page about the product in Ukrainian, Russian and English,
+with a light and a dark theme that follow the system setting. Next.js 16 (App Router, SSG),
+CSS modules, no database.
 
 ```bash
 npm install
-cp .env.example .env.local   # адрес приложения и самого сайта (необязательно)
+cp .env.example .env.local   # app and site URLs (optional)
 npm run dev                  # http://localhost:3000
-./scripts/check.sh           # типы, линтер, тесты, сборка
+./scripts/check.sh           # types, linter, tests, build
 ```
 
-- Текст — `src/content/{uk,ru,en}.ts`.
-- Оформление — `src/theme/tokens.css`; как подключить купленную тему — `docs/development.md`, «Темы».
-- Порядок секций — `src/sections/index.ts`.
+- Copy: `src/content/{uk,ru,en}.ts`.
+- Styling: `src/theme/tokens.css`; how to plug in a purchased theme: `docs/development.md`,
+  section "Темы".
+- Section order: `src/sections/index.ts`.
 
-Правила работы — `CLAUDE.md`, карта модулей — `docs/modules.md`.
+Working rules: `.claude/CLAUDE.md`. Module map: `docs/modules.md`.

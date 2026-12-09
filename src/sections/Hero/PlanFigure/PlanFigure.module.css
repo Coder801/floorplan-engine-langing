@@ -1,15 +1,6 @@
-.figure {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
 .svg {
   width: 100%;
   height: auto;
-  padding: var(--space-4);
 }
 
 .svg text {
@@ -118,31 +109,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .routes path { animation: none; }
-}
-
-/* The title block of a drawing sheet */
-.stamp {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  border-top: 1px solid var(--line-strong);
-  font-family: var(--font-code);
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-
-.stamp > span {
-  padding: var(--space-2) var(--space-4);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.stamp > span + span {
-  border-left: 1px solid var(--line-strong);
-}
-
-.brand {
-  font-family: var(--font-logo);
-  font-size: var(--text-sm);
-  color: var(--text);
 }
