@@ -96,267 +96,96 @@
   color: var(--accent);
 }
 
-/* Slider: no controls. Every slide runs the same cycle, shifted by its index (--i), so exactly
-   one is on screen at a time; the tab of the shown slide lights up and its bar fills meanwhile.
-   The tabs sit right above the sheets. No backdrop and no tilt: the sheet lies flat on the
-   drawing paper. */
+/* Slider: no controls. The slides are sheets in one stack, sharing a grid cell (it keeps the
+   height of the tallest, so all are one size). A sheet further back lies one step further down
+   and to the right; the padding keeps room for the two steps. Every slide runs the same cycle,
+   shifted by its index (--i), so each is on top for its own third of it. */
 .slider {
   --slide-time: 5s;
   --slide-count: 3;
   --cycle: calc(var(--slide-time) * var(--slide-count));
-  /* The progress line repeats every two cycles: an orange pass, then a grey one */
-  --pass-pair: calc(var(--cycle) * 2);
+  --step-x: 14px;
+  --step-y: 14px;
   display: grid;
-  gap: var(--space-4);
   min-width: 0;
+  padding: 0 calc(var(--step-x) * 2) calc(var(--step-y) * 2) 0;
 }
 
-/* Tabs: one per slide. A tab is the number over the name over a 2px grey track, with a gap
-   between tracks. The name lights up while its slide is on (shifted by the same --i as the
-   slide). The bars make one progress line over the cycle, in passes that take turns: in an
-   orange pass each bar fills orange during its slide and stays; in the next pass grey fills
-   over them the same way, bar by bar. A fully grey line looks like the empty track, so the
-   restart after the grey pass is not seen. */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(var(--slide-count), minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.tab {
-  position: relative;
-  display: grid;
-  align-content: end;
-  gap: var(--space-1);
-  padding-bottom: var(--space-3);
-  border-bottom: 2px solid var(--line);
-  font-size: var(--text-md);
-  line-height: 1.3;
-  color: var(--muted);
-  animation: tab-on var(--cycle) infinite;
-  animation-delay: calc(var(--i) * var(--slide-time) - var(--cycle));
-}
-
-.tab::after,
-.tab::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 -2px;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  /* All bars run on the first slide's phase; each has its own keyframes */
-  animation: fill-1 var(--pass-pair) linear infinite;
-  animation-delay: calc(-1 * var(--pass-pair));
-}
-
-/* The orange pass; the grey pass (::before) lies on top of it */
-.tab::after {
-  background: var(--accent);
-}
-
-.tab::before {
-  z-index: 1;
-  background: var(--line);
-  animation-name: wipe-1;
-}
-
-/* Names stay literal: CSS modules rename keyframes, a name passed through a variable is missed */
-.tab:nth-child(2)::after {
-  animation-name: fill-2;
-}
-
-.tab:nth-child(3)::after {
-  animation-name: fill-3;
-}
-
-.tab:nth-child(2)::before {
-  animation-name: wipe-2;
-}
-
-.tab:nth-child(3)::before {
-  animation-name: wipe-3;
-}
-
-.number {
-  font-family: var(--font-code);
-  font-size: var(--text-xs);
-  color: var(--accent);
-}
-
-/* All slides share one grid cell: it keeps the height of the tallest, nothing jumps. Each
-   sheet stretches to the whole cell, so all three are one size. */
-.slides {
-  display: grid;
-}
-
+/* Without animation the stack is in its first state: sheet --i lies --i steps back */
 .slide {
-  grid-area: 1 / 1;
-  display: grid;
   /* Resolved here, inherited as is: a slide's content can run its own motion on its phase
      (it is paused on hover with the slide) */
   --slide-delay: calc(var(--i) * var(--slide-time) - var(--cycle));
-  opacity: 0;
-  animation: show var(--cycle) infinite;
+  grid-area: 1 / 1;
+  display: grid;
+  min-height: 0;
+  translate: calc(var(--i) * var(--step-x)) calc(var(--i) * var(--step-y));
+  z-index: calc(var(--slide-count) - var(--i));
+  animation: deal var(--cycle) infinite;
   animation-delay: var(--slide-delay);
 }
 
-.slide > * {
-  width: 100%;
-  height: 100%;
-}
-
 .slider:hover .slide,
-.slider:hover .slide *,
-.slider:hover .tab,
-.slider:hover .tab::after,
-.slider:hover .tab::before {
+.slider:hover .slide * {
   animation-play-state: paused;
 }
 
-/* One cycle is --slide-count slides: each owns one third of it (with 3 slides), hidden for the
-   rest. Within its third a slide comes in with a fade and a short rise (0–4%), stays, then
-   fades out with a small lift (29.33–33.33%). The next slide's third starts only after that,
-   so two slides never show at once. While hidden it waits below for its next entrance. */
-@keyframes show {
+/* One sheet's trip through the stack of three, from the start of its third on top. It glides
+   up from the middle place (0–4%) and stays on top. When its third ends it fades out where it
+   lies while the other two glide one place forward (33.33–37.33%), then fades in at the back
+   (37.33–41.33%). At the next third it glides up to the middle place (66.67–70.67%) and waits
+   there. The moves happen at the borders of the thirds, so the three sheets move together. */
+@keyframes deal {
   0% {
-    opacity: 0;
-    transform: translateY(28px);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    translate: var(--step-x) var(--step-y);
+    z-index: 2;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
   }
-  4%,
-  29.33% {
+  4% {
+    translate: 0 0;
+    z-index: 2;
+  }
+  4.01%,
+  33.33% {
+    translate: 0 0;
     opacity: 1;
-    transform: none;
+    z-index: 3;
     animation-timing-function: ease-in;
   }
-  33.33% {
+  37.33% {
+    translate: 0 0;
     opacity: 0;
-    transform: translateY(-12px);
+    z-index: 3;
   }
-  33.34%,
-  100% {
+  37.34% {
+    translate: calc(var(--step-x) * 2) calc(var(--step-y) * 2);
     opacity: 0;
-    transform: translateY(28px);
+    z-index: 1;
+    animation-timing-function: ease-out;
   }
-}
-
-/* A tab's name is on for its slide's third of the cycle (as in `show`) */
-@keyframes tab-on {
-  0%,
-  33.33% {
-    color: var(--text);
-  }
-  33.34%,
-  100% {
-    color: var(--muted);
-  }
-}
-
-/* Progress bars, one per slide (three, as `show` assumes), over two cycles: one sixth of the
-   pair is one slide. The orange pass (fill) takes the first cycle, the grey pass (wipe) the
-   second; at the end both layers drop to zero at once, which leaves the same grey line. */
-@keyframes fill-1 {
-  0% {
-    transform: scaleX(0);
-  }
-  16.67%,
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes fill-2 {
-  0%,
-  16.67% {
-    transform: scaleX(0);
-  }
-  33.33%,
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes fill-3 {
-  0%,
-  33.33% {
-    transform: scaleX(0);
-  }
-  50%,
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes wipe-1 {
-  0%,
-  50% {
-    transform: scaleX(0);
-  }
-  66.67%,
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes wipe-2 {
-  0%,
+  41.33%,
   66.67% {
-    transform: scaleX(0);
-  }
-  83.33%,
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes wipe-3 {
-  0%,
-  83.33% {
-    transform: scaleX(0);
-  }
-  99.9% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0);
-  }
-}
-
-/* No motion: the first slide stays and its tab is on */
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .tab,
-  .tab::after,
-  .tab::before {
-    animation: none;
-  }
-
-  .slide:first-child {
+    translate: calc(var(--step-x) * 2) calc(var(--step-y) * 2);
     opacity: 1;
+    z-index: 1;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
   }
-
-  .tab:first-child {
-    color: var(--text);
+  /* It glides up under the sheet coming to the top and takes its level only once there */
+  70.67% {
+    translate: var(--step-x) var(--step-y);
+    z-index: 1;
   }
+  70.68%,
+  100% {
+    translate: var(--step-x) var(--step-y);
+    z-index: 2;
+  }
+}
 
-  .tab:first-child::after {
-    transform: none;
+/* No motion: the stack stays in its first state, the drawing on top */
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    animation: none;
   }
 }
 
@@ -382,12 +211,9 @@
     gap: var(--space-4);
   }
 
-  .tabs {
-    gap: var(--space-3);
-  }
-
-  .tab {
-    font-size: var(--text-sm);
+  .slider {
+    --step-x: 8px;
+    --step-y: 10px;
   }
 
   .actions {

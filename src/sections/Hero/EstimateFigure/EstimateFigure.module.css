@@ -1,39 +1,32 @@
-/* A still stack of sheets in one grid cell, offset in one direction: every next sheet lies
-   under the previous one, one step down and to the right. Margins (not transforms) make the
-   step, so all sheets are one size and the stack stays inside its slide; the vertical step is
-   the title block's height, so each sheet's title shows under the one above. --i is the
-   sheet's place from the front, --rest the number of sheets after it. */
-.deck {
+/* The estimate on its sheet: the section names, the open section's table and the note */
+.estimate {
   display: grid;
-  place-items: center;
-}
-
-/* The stack is smaller than the slide and centred in it; its height follows the tables */
-.stack {
-  --step-x: var(--space-3);
-  --step-y: 38px;
-  display: grid;
-  width: 80%;
-}
-
-.card {
-  grid-area: 1 / 1;
-  min-height: 0;
-  margin: calc(var(--i) * var(--step-y)) calc(var(--rest) * var(--step-x))
-    calc(var(--rest) * var(--step-y)) calc(var(--i) * var(--step-x));
-  /* A light fan, like cards spread in a hand: about a point below the stack the front sheet
-     turns left, the middle one stays straight, the back one turns right. (--i - --rest) / 2
-     runs from -1 to 1 for three sheets, 0 at the middle. The fan is still. */
-  --fan: calc((var(--i) - var(--rest)) / 2 * 2.5deg);
-  transform-origin: 50% 140%;
-  transform: rotate(var(--fan));
-}
-
-/* The table and the note under it, on the sheet */
-.body {
-  display: grid;
-  gap: var(--space-3);
+  align-content: start;
+  gap: var(--space-4);
   width: 100%;
+  height: 100%;
+}
+
+/* Section names in a row, like the sheet tabs of a spreadsheet; the open one is underlined */
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sections li {
+  padding-bottom: var(--space-2);
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+}
+
+.sections .open {
+  border-bottom-color: var(--accent);
+  color: var(--text);
 }
 
 .table {
@@ -45,13 +38,12 @@
 
 .table th,
 .table td {
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-2);
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
 .table th {
-  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -72,11 +64,4 @@
 .note {
   font-size: var(--text-xs);
   color: var(--muted);
-}
-
-/* Phone: the slide is narrow, the stack takes almost all of it */
-@media (max-width: 479px) {
-  .stack {
-    width: 94%;
-  }
 }

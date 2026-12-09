@@ -44,6 +44,7 @@ export const en: Content = {
     },
   },
   estimate: {
+    caption: "Work and material quantities from the drawing",
     columns: { item: "Item", unit: "Unit", qty: "Qty" },
     sheets: [
       {

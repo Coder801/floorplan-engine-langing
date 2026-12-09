@@ -27,7 +27,7 @@ export type Content = {
     primary: string;
     secondary: string;
     facts: string[];
-    /** The hero slider: its group name and the three tab labels, in slide order. */
+    /** The hero slider: its group name and the three slide names (in the title blocks). */
     slides: { label: string; plan: string; model: string; estimate: string };
   };
   /** Room names and labels on the drawing in the hero. */
@@ -49,9 +49,11 @@ export type Content = {
     /** Callouts on a lighting and a socket cable; route has the length with the local decimal sign. */
     cables: { light: CableNote; socket: CableNote };
   };
-  /** The estimate slide: an example estimate counted from the drawing, a deck of sheets
-   *  (rough-in works, finishing works, materials) that follow one another. */
+  /** The estimate slide: an example estimate counted from the drawing, in sections (rough-in
+   *  works, finishing works, materials); the first one is shown open. */
   estimate: {
+    /** What the sheet shows, in its title block after the slide's name. */
+    caption: string;
     columns: { item: string; unit: string; qty: string };
     sheets: { title: string; rows: { item: string; unit: string; qty: string }[] }[];
     note: string;

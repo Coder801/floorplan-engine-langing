@@ -51,20 +51,20 @@
   animation-delay: var(--enter);
 }
 
-/* Timed against the hero's `show` (one slide is a third of the cycle): in over 3.5% of the
-   cycle, kept until the slide is gone, hidden again from 33.5% so the next entrance starts
-   from nothing. A callout runs late by its --enter, so the start of its slide falls at the
-   end of its cycle: that end is hidden too. */
+/* Timed against the hero's `show` (one slide is on top for a third of the cycle): in over 3.5%
+   of the cycle, kept while the sheet fades out (33.33–37.33%), hidden from 40% so the next
+   turn starts from nothing. A callout runs late by its
+   --enter, so the start of its slide falls at the end of its cycle: that end is hidden too. */
 @keyframes callout-fade {
   0% {
     opacity: 0;
     animation-timing-function: ease-out;
   }
   3.5%,
-  33.4% {
+  40% {
     opacity: 1;
   }
-  33.5%,
+  40.1%,
   100% {
     opacity: 0;
   }

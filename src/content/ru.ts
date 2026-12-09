@@ -44,6 +44,7 @@ export const ru: Content = {
     },
   },
   estimate: {
+    caption: "Объёмы работ и материалов по чертежу",
     columns: { item: "Позиция", unit: "Ед.", qty: "Кол-во" },
     sheets: [
       {

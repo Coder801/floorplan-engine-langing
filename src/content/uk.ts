@@ -44,6 +44,7 @@ export const uk: Content = {
     },
   },
   estimate: {
+    caption: "Обсяги робіт і матеріалів за кресленням",
     columns: { item: "Позиція", unit: "Од.", qty: "К-сть" },
     sheets: [
       {
