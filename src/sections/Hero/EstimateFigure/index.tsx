@@ -1,22 +1,16 @@
 import type { Content } from "@/content";
 import styles from "./EstimateFigure.module.css";
 
-// The estimate slide: an estimate counted from the hero drawing, as one sheet. Its sections
-// (rough-in works, finishing works, materials) are named in a row over the table, the first one
-// open. Quantities only: prices depend on the crew, the landing does not invent them.
+// The estimate card of the hero collage: the first section of an estimate counted from the
+// hero drawing (rough-in works) as a small table, and the note under it. Quantities only:
+// prices depend on the crew, the landing does not invent them.
 export function EstimateFigure({ labels }: { labels: Content["estimate"] }) {
   const [open] = labels.sheets;
   if (!open) return null;
   return (
     <div className={styles.estimate}>
-      <ul className={styles.sections}>
-        {labels.sheets.map((sheet) => (
-          <li key={sheet.title} className={sheet === open ? styles.open : undefined}>
-            {sheet.title}
-          </li>
-        ))}
-      </ul>
       <table className={styles.table}>
+        <caption className={styles.section}>{open.title}</caption>
         <thead>
           <tr>
             <th scope="col">{labels.columns.item}</th>

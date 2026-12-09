@@ -17,7 +17,17 @@ export function PlanFigure({ labels }: { labels: Content["figure"] }) {
         <text x="10" y="220" transform="rotate(-90 10 220)">5 400</text>
       </g>
 
-      <g className={styles.routes}>
+      {/* The routes are drawn in through a mask: solid copies of them that draw themselves */}
+      <defs>
+        <mask id="plan-routes" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="440">
+          <g className={styles.routeMask}>
+            {ROUTES.map((d) => (
+              <path key={d} d={d} pathLength={1} />
+            ))}
+          </g>
+        </mask>
+      </defs>
+      <g className={styles.routes} mask="url(#plan-routes)">
         {ROUTES.map((d) => (
           <path key={d} d={d} />
         ))}
@@ -33,12 +43,12 @@ export function PlanFigure({ labels }: { labels: Content["figure"] }) {
       </g>
       <g className={styles.wallsOuter}>
         {WALLS_OUTER.map((d) => (
-          <path key={d} d={d} />
+          <path key={d} d={d} pathLength={1} />
         ))}
       </g>
       <g className={styles.wallsInner}>
         {WALLS_INNER.map((d) => (
-          <path key={d} d={d} />
+          <path key={d} d={d} pathLength={1} />
         ))}
       </g>
       <g className={styles.doors}>

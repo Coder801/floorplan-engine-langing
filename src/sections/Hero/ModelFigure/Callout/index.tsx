@@ -22,9 +22,9 @@ type Props = {
 // A callout over a cable on the 3D picture: a dot on the line and a card above it whose arrow
 // points at the dot. Fixed type size, ignores the mouse.
 export function Callout({ group, title, cable, route, kind, x, y, order = 0 }: Props) {
-  const anchor = { left: `${x}%`, top: `${y}%`, "--order": order } as CSSProperties;
+  const anchor = { left: `${x}%`, top: `${y}%` } as CSSProperties;
   return (
-    <span className={styles.anchor} data-kind={kind} style={anchor}>
+    <span className={styles.anchor} data-kind={kind} data-order={order} style={anchor}>
       <span className={styles.dot} />
       <span className={styles.card}>
         <span className={styles.title}>

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { APP_URL, SECTION } from "@/config/site";
 import { Button } from "@/ui/Button";
 import { Container } from "@/ui/Container";
@@ -8,25 +8,16 @@ import { EstimateFigure } from "./EstimateFigure";
 import styles from "./Hero.module.css";
 import { ModelFigure } from "./ModelFigure";
 import { PlanFigure } from "./PlanFigure";
-import { Sheet } from "./Sheet";
 
 // The first screen on drawing paper, one composition in two columns: the copy (eyebrow, title,
-// lead, actions, facts) on the left, the slider on the right; on narrow screens the slider drops
-// under the copy, so the primary action is reached before the drawing. The slider has no
-// controls: the drawing, the 3D model of the same flat and the estimate counted from it lie in
-// a stack of sheets, and the top one goes to the back in turn (a CSS animation, no client
-// script). Each sheet names itself and its place ("01/03") in its title block, and a progress
-// line runs along its bottom edge while it is on top. Hover pauses it, reduced motion keeps the
-// first sheet on top.
-const SLIDES = ["plan", "model", "estimate"] as const;
-
+// lead, actions, facts) on the left, the collage on the right; on narrow screens the collage
+// drops under the copy, so the primary action is reached before the drawing. The collage is
+// one run of the product: the wiring drawing draws itself right on the paper (no frame), then
+// the 3D model of the same flat and the estimate counted from it come in over it as cards. The
+// whole stage fades out and the run starts again (a CSS animation, no client script). Hover
+// pauses it, reduced motion shows the finished collage.
 export function Hero({ content }: SectionProps) {
   const { hero } = content;
-  const slides: Record<(typeof SLIDES)[number], { caption: string; bleed?: boolean; art: ReactNode }> = {
-    plan: { caption: content.figure.caption, art: <PlanFigure labels={content.figure} /> },
-    model: { caption: content.model.note, bleed: true, art: <ModelFigure labels={content.model} /> },
-    estimate: { caption: content.estimate.caption, art: <EstimateFigure labels={content.estimate} /> },
-  };
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -54,22 +45,34 @@ export function Hero({ content }: SectionProps) {
             ))}
           </ul>
         </div>
-        <div className={styles.slider} role="group" aria-label={hero.slides.label}>
-          {SLIDES.map((id, i) => (
-            <div key={id} className={styles.slide} style={{ "--i": i } as CSSProperties}>
-              <Sheet
-                title={hero.slides[id]}
-                caption={slides[id].caption}
-                index={i + 1}
-                count={SLIDES.length}
-                bleed={slides[id].bleed}
-              >
-                {slides[id].art}
-              </Sheet>
+        <div className={styles.stage} role="group" aria-label={hero.slides.label}>
+          <figure className={styles.plan}>
+            <Label index={1} title={hero.slides.plan} caption={content.figure.caption} />
+            <PlanFigure labels={content.figure} />
+          </figure>
+          <figure className={`${styles.card} ${styles.model}`}>
+            <Label index={2} title={hero.slides.model} />
+            <div className={styles.shot}>
+              <ModelFigure labels={content.model} />
             </div>
-          ))}
+          </figure>
+          <figure className={`${styles.card} ${styles.estimate}`}>
+            <Label index={3} title={hero.slides.estimate} />
+            <EstimateFigure labels={content.estimate} />
+          </figure>
         </div>
       </Container>
     </section>
+  );
+}
+
+// A piece's label: its number in the run, its name and, for the drawing, what it shows
+function Label({ index, title, caption }: { index: number; title: string; caption?: ReactNode }) {
+  return (
+    <figcaption className={styles.label}>
+      <span className={styles.number}>{String(index).padStart(2, "0")}</span>
+      <b>{title}</b>
+      {caption && <span className={styles.caption}>· {caption}</span>}
+    </figcaption>
   );
 }

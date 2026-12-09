@@ -1,16 +1,18 @@
-/* A zero-size point on the cable; the dot and the card are placed from it. In the hero slider
-   the callout comes in after its slide: it fades in while the card drops onto its place from
-   above, one callout after another (--order). The timing runs on the slide's phase, which the
-   hero passes down as --slide-delay; outside the slider the defaults keep it shown. */
+/* A zero-size point on the cable; the dot and the card are placed from it. On the hero's
+   timeline (--cycle) the callouts come in after the 3D card: each fades in while its card
+   drops onto its place from above, one after another (data-order). Outside the hero, and with
+   reduced motion, they are simply shown. */
 .anchor {
   --wire: var(--wire-light);
-  --enter: calc(var(--slide-delay, 0s) + 500ms + var(--order, 0) * 400ms);
   position: absolute;
   width: 0;
   height: 0;
   pointer-events: none;
-  animation: callout-fade var(--cycle, 15s) infinite;
-  animation-delay: var(--enter);
+  animation: callout-fade-0 var(--cycle, 16s) infinite;
+}
+
+.anchor[data-order="1"] {
+  animation-name: callout-fade-1;
 }
 
 .anchor[data-kind="socket"] {
@@ -47,36 +49,59 @@
   line-height: 1.45;
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 14px));
-  animation: callout-drop var(--cycle, 15s) infinite;
-  animation-delay: var(--enter);
+  animation: callout-drop-0 var(--cycle, 16s) infinite;
 }
 
-/* Timed against the hero's `show` (one slide is on top for a third of the cycle): in over 3.5%
-   of the cycle, kept while the sheet fades out (33.33–37.33%), hidden from 40% so the next
-   turn starts from nothing. A callout runs late by its
-   --enter, so the start of its slide falls at the end of its cycle: that end is hidden too. */
-@keyframes callout-fade {
-  0% {
+.anchor[data-order="1"] .card {
+  animation-name: callout-drop-1;
+}
+
+/* Times in % of the hero's cycle: the 3D card is in by 49%, the first callout comes in at
+   51–54%, the second at 54–57%; both stay to the end (the hero fades the stage out) */
+@keyframes callout-fade-0 {
+  0%,
+  51% {
     opacity: 0;
     animation-timing-function: ease-out;
   }
-  3.5%,
-  40% {
+  54%,
+  100% {
     opacity: 1;
   }
-  40.1%,
-  100% {
+}
+
+@keyframes callout-fade-1 {
+  0%,
+  54% {
     opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  57%,
+  100% {
+    opacity: 1;
   }
 }
 
 /* `translate` adds to the card's own transform, which keeps it centred above the anchor */
-@keyframes callout-drop {
-  0% {
+@keyframes callout-drop-0 {
+  0%,
+  51% {
     translate: 0 -12px;
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  3.5%,
+  54%,
+  100% {
+    translate: none;
+  }
+}
+
+@keyframes callout-drop-1 {
+  0%,
+  54% {
+    translate: 0 -12px;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  57%,
   100% {
     translate: none;
   }
@@ -84,8 +109,8 @@
 
 /* No motion: the callouts are simply shown */
 @media (prefers-reduced-motion: reduce) {
-  .anchor,
-  .card {
+  .anchor[data-order],
+  .anchor[data-order] .card {
     animation: none;
   }
 }

@@ -88,25 +88,206 @@
   fill: var(--signal);
 }
 
-/* Wiring routes: dashed, drawn in from the panel once on load */
+/* Wiring routes: dashed; the mask draws them in */
 .routes path {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.4;
   stroke-dasharray: 5 4;
-  animation: route-in 1.6s ease-out both;
 }
 
-.routes path:nth-child(2) { animation-delay: 0.15s; }
-.routes path:nth-child(3) { animation-delay: 0.3s; }
-.routes path:nth-child(4) { animation-delay: 0.45s; }
-.routes path:nth-child(5) { animation-delay: 0.6s; }
+.routeMask path {
+  fill: none;
+  stroke: white;
+  stroke-width: 8;
+  stroke-linecap: square;
+}
 
-@keyframes route-in {
-  from { opacity: 0; stroke-dashoffset: 90; }
-  to { opacity: 1; stroke-dashoffset: 0; }
+/* The drawing draws itself on the hero's timeline (--cycle, set by the hero; one run of the
+   collage). Times are in % of the cycle: outer walls 3–13%, inner walls 9–17%, windows and
+   doors 14–19%, dimensions and rooms 17–22%, sockets and switches 19–25%, the panel 22–25%,
+   routes 25–37%, and the lights pop in once the routes have reached them, 37–42%.
+   Each part keeps its last state to the end of the cycle; the hero fades the whole stage out
+   before the next run, so the reset is not seen. Walls draw with butt caps (a square cap on an
+   empty dash is a dot) and get their square corners once drawn. Without animation all of it
+   simply shows. */
+.wallsOuter path {
+  animation: draw-outer var(--cycle, 16s) infinite;
+}
+
+.wallsInner path {
+  animation: draw-inner var(--cycle, 16s) infinite;
+}
+
+.windows,
+.doors {
+  animation: fade-openings var(--cycle, 16s) infinite;
+}
+
+.dims,
+.rooms {
+  animation: fade-labels var(--cycle, 16s) infinite;
+}
+
+.points > g,
+.lights > g {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-points var(--cycle, 16s) infinite;
+}
+
+.lights > g {
+  animation-name: pop-lights;
+}
+
+/* `scale`, not `transform`: the points are placed by their transform attribute. The points
+   pop in one after another; a few hundred ms fit in the stage's fade-in */
+.points > g:nth-child(3n + 1),
+.lights > g:nth-child(odd) {
+  animation-delay: 0.08s;
+}
+
+.points > g:nth-child(3n + 2),
+.lights > g:nth-child(even) {
+  animation-delay: 0.16s;
+}
+
+.panel {
+  animation: fade-panel var(--cycle, 16s) infinite;
+}
+
+.routeMask path {
+  animation: draw-routes var(--cycle, 16s) infinite;
+}
+
+@keyframes draw-outer {
+  0%,
+  3% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: butt;
+    animation-timing-function: ease-in-out;
+  }
+  13% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    stroke-linecap: butt;
+  }
+  13.01%,
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    stroke-linecap: square;
+  }
+}
+
+@keyframes draw-inner {
+  0%,
+  9% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: butt;
+    animation-timing-function: ease-in-out;
+  }
+  17% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    stroke-linecap: butt;
+  }
+  17.01%,
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    stroke-linecap: square;
+  }
+}
+
+@keyframes fade-openings {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  19%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-labels {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  22%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-points {
+  0%,
+  19% {
+    opacity: 0;
+    scale: 0.4;
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  23%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes pop-lights {
+  0%,
+  37% {
+    opacity: 0;
+    scale: 0.4;
+    animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  41%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes fade-panel {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  25%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes draw-routes {
+  0%,
+  25% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation-timing-function: ease-in-out;
+  }
+  37%,
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .routes path { animation: none; }
+  .wallsOuter path,
+  .wallsInner path,
+  .windows,
+  .doors,
+  .dims,
+  .rooms,
+  .points > g,
+  .lights > g,
+  .panel,
+  .routeMask path {
+    animation: none;
+  }
 }
