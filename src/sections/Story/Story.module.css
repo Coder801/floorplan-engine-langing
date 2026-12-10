@@ -484,16 +484,12 @@
   font-weight: 500;
 }
 
-/* The estimate, chapter 6: a card over the dimmed drawing */
+/* The estimate, chapter 6: its sheets stacked over the dimmed drawing (EstimateFigure) */
 .estimate {
   position: absolute;
   right: 3%;
   bottom: 5%;
-  width: min(62%, 380px);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  width: min(72%, 470px);
   opacity: 0;
   visibility: hidden;
 }
@@ -589,13 +585,23 @@
   }
 
   .estimate {
-    width: 74%;
-    padding: var(--space-2) var(--space-3);
+    width: 84%;
   }
 
-  /* A phone sheet is small: the first rows are enough */
+  /* A phone sheet is small: the sheet in front and its first rows are enough */
+  .estimate [data-depth]:not([data-depth="0"]),
   .estimate tbody tr:nth-child(n + 4),
   .estimate p {
     display: none;
+  }
+
+  /* Alone, the sheet in front takes no step of the stack */
+  .estimate > div {
+    padding: 0;
+  }
+
+  .estimate [data-depth="0"] {
+    left: 0;
+    top: 0;
   }
 }

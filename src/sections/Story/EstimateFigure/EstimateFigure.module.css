@@ -1,12 +1,38 @@
-/* The estimate card: the section's table and the note under it */
+/* The estimate's sheets in one grid cell, top-aligned: the deepest at the top left, each nearer
+   one a step down and right, so a sheet behind shows its title, header and first row above the
+   one in front. --count comes from the component. */
 .estimate {
+  --step-x: 36px;
+  --step-y: 92px;
+  display: grid;
+  align-items: start;
+  /* Relative offsets take no room: reserve it for the sheets pushed down and right */
+  padding: 0 calc((var(--count) - 1) * var(--step-x)) calc((var(--count) - 1) * var(--step-y)) 0;
+}
+
+.sheet {
+  grid-area: 1 / 1;
   display: grid;
   gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  /* Offsets, not a transform: the story's motion animates the transform */
+  position: relative;
+  left: calc((var(--count) - 1 - var(--depth)) * var(--step-x));
+  top: calc((var(--count) - 1 - var(--depth)) * var(--step-y));
+  z-index: calc(10 - var(--depth));
+}
+
+/* A sheet behind is dimmer: the one in front is read first */
+.sheet:not([data-depth="0"]) {
+  background: var(--raise);
 }
 
 .section {
   padding-bottom: var(--space-2);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
   text-align: left;
   color: var(--text);
@@ -15,23 +41,23 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   --leading: var(--leading-tight);
 }
 
 .table th,
 .table td {
-  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  padding: 6px var(--space-3) 6px 0;
   white-space: nowrap;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
 .table th {
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--muted);
 }
 

@@ -93,11 +93,14 @@ function storyTimeline(root: HTMLElement) {
     .to(dimLines, { strokeDashoffset: 0, duration: 0.3, stagger: 0.006 }, 4.64)
     .to(part("model"), { opacity: 0, duration: 0.15 }, 4.7);
 
-  // 6 — the estimate comes out of the drawing
-  const rows = one("estimate")?.querySelectorAll("tbody tr") ?? [];
+  // 6 — the estimate comes out of the drawing: its sheets one by one, the back one first, then
+  // the rows of the sheet in front
+  const sheets = [...part("estimate-sheet")].reverse();
+  const rows = one("estimate")?.querySelectorAll('[data-depth="0"] tbody tr') ?? [];
   tl.to([...part("drawing"), ...part("dims")], { opacity: 0.3, duration: 0.2 }, 5.15)
-    .fromTo(part("estimate"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 5.2)
-    .fromTo(rows, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.1, stagger: 0.06 }, 5.4);
+    .set(part("estimate"), { autoAlpha: 1 }, 5.2)
+    .fromTo(sheets, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.08 }, 5.2)
+    .fromTo(rows, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.08, stagger: 0.04 }, 5.5);
 
   // The timeline is exactly CHAPTERS long, so time = chapters scrolled
   tl.set({}, {}, CHAPTERS);
