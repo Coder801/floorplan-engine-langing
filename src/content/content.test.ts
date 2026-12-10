@@ -38,6 +38,14 @@ describe("content", () => {
     expect(empty).toEqual([]);
   });
 
+  // The design sheet centres the room names in the gaps the furniture leaves (DesignSheet):
+  // a longer name runs into a wall or the bath tub.
+  it.each(LOCALES)("%s has room names that fit the design sheet", (locale) => {
+    const { hall, bath } = getContent(locale).figure;
+    expect(hall.length).toBeLessThanOrEqual(12);
+    expect(bath.length).toBeLessThanOrEqual(4);
+  });
+
   it.each(LOCALES)("%s does not spell the brand in Cyrillic", (locale) => {
     const text = JSON.stringify(getContent(locale));
     expect(text).not.toMatch(/Штроб/);

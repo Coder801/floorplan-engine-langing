@@ -4,21 +4,24 @@ import { Icon } from "@/ui/Icon";
 import { DOOR_GAPS, LIGHTS, SOCKETS, SWITCHES, WALLS_INNER, WALLS_OUTER, WINDOWS } from "../plan";
 import styles from "./ReadingLayer.module.css";
 
-// What the reading takes out of the design sheet, laid over it: a scan line passes, the walls,
-// openings and electrical points light up in the accent, a few of them get tags, and the
+// What the reading takes out of the design sheet, laid over it: a scan line passes and the walls
+// and openings light up behind it, then the electrical points light up in the accent, a few of them get tags, and the
 // engineer's checks come after. The story's timeline drives every part (data-part); without
 // script the layer stays hidden.
 
 // The tags, in plan units (../plan.ts), hung just inside the sheet so they never leave it: at the
-// living room's top wall, by its window and by a kitchen socket
+// living room's top wall (under its window, not over it), by the side window and by a kitchen socket
 const TAGS = [
-  { key: "wall", x: 190, y: 36, check: true },
+  { key: "wall", x: 190, y: 76, check: true },
   { key: "window", x: 104, y: 236, check: true },
   { key: "socket", x: 536, y: 196, check: false },
 ] as const;
 
 const at = (x: number, y: number) =>
-  ({ left: `${(x / 640) * 100}%`, top: `${(y / 440) * 100}%` }) as CSSProperties;
+  ({
+    left: `${(x / 640) * 100}%`,
+    top: `${(y / 440) * 100}%`,
+  }) as CSSProperties;
 
 export function ReadingLayer({ labels }: { labels: Content["story"]["reading"] }) {
   return (
@@ -29,25 +32,31 @@ export function ReadingLayer({ labels }: { labels: Content["story"]["reading"] }
             <stop offset="0" className={styles.scanFade} />
             <stop offset="1" className={styles.scanGlow} />
           </linearGradient>
+          {/* What the scan line has passed: the walls and openings show only above it */}
+          <clipPath id="reading-passed">
+            <rect data-part="scan-passed" x="0" y="0" width="640" height="0" />
+          </clipPath>
         </defs>
-        <g className={styles.walls} data-part="read-walls">
-          {[...WALLS_OUTER, ...WALLS_INNER].map((d) => (
-            <path key={d} d={d} pathLength={1} />
-          ))}
-        </g>
-        <g className={styles.openings} data-part="read-openings">
-          {WINDOWS.map(({ x, y, w, h }) => (
-            <rect key={`${x}-${y}`} x={x - 2} y={y - 2} width={w + 4} height={h + 4} />
-          ))}
-          {DOOR_GAPS.map(([x1, y1, x2, y2, t]) => (
-            <rect
-              key={`${x1}-${y1}`}
-              x={Math.min(x1, x2) - t / 2 - 2}
-              y={Math.min(y1, y2) - t / 2 - 2}
-              width={Math.abs(x2 - x1) + t + 4}
-              height={Math.abs(y2 - y1) + t + 4}
-            />
-          ))}
+        <g clipPath="url(#reading-passed)">
+          <g className={styles.walls} data-part="read-walls">
+            {[...WALLS_OUTER, ...WALLS_INNER].map((d) => (
+              <path key={d} d={d} pathLength={1} />
+            ))}
+          </g>
+          <g className={styles.openings} data-part="read-openings">
+            {WINDOWS.map(({ x, y, w, h }) => (
+              <rect key={`${x}-${y}`} x={x - 2} y={y - 2} width={w + 4} height={h + 4} />
+            ))}
+            {DOOR_GAPS.map(([x1, y1, x2, y2, t]) => (
+              <rect
+                key={`${x1}-${y1}`}
+                x={Math.min(x1, x2) - t / 2 - 2}
+                y={Math.min(y1, y2) - t / 2 - 2}
+                width={Math.abs(x2 - x1) + t + 4}
+                height={Math.abs(y2 - y1) + t + 4}
+              />
+            ))}
+          </g>
         </g>
         <g className={styles.points}>
           {[...SOCKETS, ...SWITCHES, ...LIGHTS].map(([x, y]) => (

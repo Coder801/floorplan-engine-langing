@@ -36,9 +36,9 @@
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.4;
+  /* Hidden until the timeline grows them; GSAP sets their transform origin itself (a CSS
+     transform-box on top would move them off their points) */
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 .scanFade {
@@ -67,7 +67,7 @@
   color: var(--accent-text);
   font-family: var(--font-code);
   font-size: var(--text-xs);
-  line-height: 1.5;
+  --leading: var(--leading-tight);
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 8px));
   opacity: 0;

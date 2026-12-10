@@ -4,19 +4,12 @@ import styles from "./PlanFigure.module.css";
 
 // An illustrative electrical drawing of the story's flat (../plan.ts), the way the Shtroba viewer
 // shows it — walls, doors, windows, points, lights, the panel and wiring routes. Same viewBox as
-// the design sheet and the 3D top view: the story turns one into the other.
+// the design sheet and the 3D top view: the story turns one into the other. Its dimensions are
+// the stage's own layer (../Dimensions), shared with the design sheet.
 
 export function PlanFigure({ labels }: { labels: Content["figure"] }) {
   return (
     <svg className={styles.svg} viewBox="0 0 640 440" role="img" aria-label={labels.caption}>
-      {/* Dimensions: 1 px = 15 mm */}
-      <g className={styles.dims}>
-        <path d="M40 18H340M340 18H600M40 12V24M340 12V24M600 12V24M18 40V400M12 40H24M12 400H24" />
-        <text x="190" y="12">4 500</text>
-        <text x="470" y="12">3 900</text>
-        <text x="10" y="220" transform="rotate(-90 10 220)">5 400</text>
-      </g>
-
       <g className={styles.routes}>
         {[...ROUTES, ...SOCKET_ROUTES].map((d) => (
           <path key={d} d={d} />

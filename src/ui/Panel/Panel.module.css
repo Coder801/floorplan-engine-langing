@@ -1,9 +1,11 @@
 /* A sheet over the page: pinned to the bottom, under the header's height, sliding up when it
-   opens and down when it closes. The page under it does not scroll while it is open. */
+   opens and down when it closes. The page under it does not scroll while it is open.
+   It is wider than the container by 2 minor cells a side, so its edges lie on the page grid's
+   lines and its content (a Section, centred) on the page's content edges. */
 .panel {
   position: fixed;
   inset: auto 0 0;
-  width: min(100%, 1280px);
+  width: min(100%, var(--container) + 2 * var(--space-7));
   height: calc(100svh - var(--header-h) - var(--space-4));
   margin: 0 auto;
   padding: 0;
@@ -67,7 +69,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) var(--gutter);
+  /* The name and the close button on the content's edges */
+  padding: var(--space-4) max(var(--gutter), (100% - var(--container)) / 2);
   border-bottom: 1px solid var(--line);
 }
 
@@ -113,9 +116,9 @@
   overscroll-behavior: contain;
 }
 
-/* The section inside: no band edges, less air above it */
+/* The section inside: no band edges, less air above it (as under a section's header) */
 .body > section {
-  padding-top: var(--space-7);
+  padding-top: var(--section-head);
   border: 0;
 }
 

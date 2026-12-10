@@ -54,7 +54,7 @@ Next 16 (App Router), React 19, TypeScript, CSS-модули, vitest. Сборк
 | --- | --- | --- |
 | `app/` | маршруты Next: `[lang]/layout.tsx`, `[lang]/page.tsx`, sitemap, robots, иконка | всё ниже |
 | `sections/` | секции страницы, порядок — список `SECTIONS` в `sections/index.ts` | `ui`, `content`, `config`, `i18n` |
-| `ui/` | атомы: `Button`, `Icon`, `Logo`, `Panel`, `Section`, `SectionHeader`, `Container` | `config` |
+| `ui/` | атомы: `Button`, `Icon`, `Logo`, `Panel`, `Ruler`, `Section`, `SectionHeader`, `Container` | `config` |
 | `content/` | тексты: тип `Content` и словари `uk`, `ru`, `en` | `i18n`, тип `IconName` из `ui` |
 | `theme/` | токены, базовые стили, шрифты | — |
 | `i18n/`, `config/` | языки и выбор языка; бренд, адреса, якоря | — |
@@ -76,6 +76,11 @@ Next 16 (App Router), React 19, TypeScript, CSS-модули, vitest. Сборк
    отступов и размеров; `fonts.ts` — шрифты через `next/font`. Тему, которая отличается
    цветами и шрифтами, подключают заменой значений здесь; компоненты не меняются. Имена
    токенов — контракт: новые можно добавлять, старые не переименовывать без правки всех модулей.
+   Ритм — тоже токены: ширины (`--container` — 10 клеток фоновой сетки по 120 px, `--narrow`,
+   `--measure-wide`, `--measure`), поле карточки (`--card-pad`, у призыва `--card-pad-lg`),
+   отступы секций (`--section-y` между секциями, `--section-head` под заголовком). Высота строки —
+   не `line-height`, а `--leading: var(--leading-text | --leading-tight | --leading-title)`:
+   `global.css` округляет её до 4 px у каждого элемента; `line-height: 1` — только у значков и цифр.
 2. **Разметка — секции.** Тема с другой разметкой: её блок переносится в новую секцию с теми
    же пропсами `SectionProps` и подставляется в `SECTIONS`. Текст остаётся в словарях, языки
    работают как раньше.

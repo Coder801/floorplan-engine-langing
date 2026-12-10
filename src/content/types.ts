@@ -29,6 +29,8 @@ export type Content = {
     primary: string;
     secondary: string;
     facts: string[];
+    /** The cue at the bottom of the first screen: scroll down to the story. */
+    scroll: string;
   };
   /** The scroll story under the first screen: the way of a project from the design sheet to
    *  the estimate. Each chapter is a screen of text; the stage beside it plays its scene. */
@@ -40,8 +42,8 @@ export type Content = {
     /** In order: input, reading, questions, model, drawings, estimate. `label` is the short
      *  name on the stage's step bar. */
     chapters: { label: string; title: string; text: string }[];
-    /** The illustrative design sheet: what it is, and the designer's finish notes. */
-    sheet: { caption: string; notes: { floor: string; kitchen: string; bath: string } };
+    /** The illustrative design sheet: what it is. */
+    sheet: { caption: string };
     /** Tags of the reading on the sheet and the engineer's stamp. */
     reading: { wall: string; window: string; socket: string; checked: string };
     /** Questions about what the design project does not say, with the answers. */

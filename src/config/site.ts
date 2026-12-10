@@ -16,5 +16,6 @@ export const SECTION = {
   audiences: "audiences",
   pricing: "pricing",
   faq: "faq",
+  principles: "principles",
   start: "start",
 } as const;

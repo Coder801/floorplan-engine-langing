@@ -1,0 +1,76 @@
+/* Fixed on the left edge, only where the margin beside the content has room, so nothing of the
+   page lies under it. Over the story's sticky navigator bar (z-index 2), under the footer (4) and the header (10). */
+.ruler {
+  display: none;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  width: 61px;
+  overflow: hidden;
+  pointer-events: none;
+  border-right: 1px solid var(--paper-major);
+}
+
+/* Its right border lies on a minor line of the page grid, which starts at the content's edge
+   (global.css): the first one at least 48 px from the screen's edge, so 48–71 px. */
+@supports (width: mod(10px, 3px)) {
+  .ruler {
+    width: calc(
+      var(--space-7) + 1px +
+        mod((100% - var(--container)) / 2 - var(--space-7), 24px)
+    );
+  }
+}
+
+/* At least 48 px between the ruler and the content: the container and 2 × 96 px */
+@media (min-width: 1392px) {
+  .ruler {
+    display: block;
+  }
+}
+
+.strip {
+  display: grid;
+  grid-auto-rows: 120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-image:
+    linear-gradient(var(--muted) 1px, transparent 1px),
+    linear-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size:
+    16px 120px,
+    8px 24px;
+  background-position:
+    right top,
+    right top;
+  background-repeat: repeat-y;
+}
+
+.strip li {
+  padding: var(--space-1) 0 0 var(--space-2);
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+  position: relative;
+  top: -8px;
+  text-align: right;
+  padding-right: 20px;
+}
+
+/* The grid's drift (global.css): 600 px up over the page's scroll */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strip {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-600px);
+  }
+}

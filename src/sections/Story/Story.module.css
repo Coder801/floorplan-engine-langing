@@ -1,7 +1,7 @@
-/* The first screen: centred copy, the stage peeking in under it. Then the track: with script
-   (data-motion on the section) it is as tall as the story's scroll, and its viewport sticks
-   under the header — the navigator on top, the stage in the middle, the chapter's caption under
-   it. Without script the viewport is plain flow: the still stage, then the captions as a list. */
+/* The first screen: centred copy. With script (data-motion on the section) it fills the screen
+   under the header but for the navigator, which waits at the bottom edge. Then the track: as
+   tall as the story's scroll, its viewport sticks under the header — the navigator flush
+   against it, the stage under the navigator, the chapters' cards scrolling over the stage. Without script the viewport is plain flow: the still stage, then the captions as a list. */
 .story {
   position: relative;
 }
@@ -12,7 +12,8 @@
   display: grid;
   justify-items: center;
   gap: var(--space-5);
-  max-width: 880px;
+  /* A Container: its padding is inside the width */
+  max-width: calc(var(--measure-wide) + 2 * var(--gutter));
   padding-top: var(--space-8);
   padding-bottom: var(--space-7);
   text-align: center;
@@ -42,7 +43,7 @@
 }
 
 .lead {
-  max-width: 640px;
+  max-width: var(--measure);
   font-size: var(--text-lead);
   font-weight: 500;
   color: var(--muted);
@@ -76,6 +77,71 @@
   color: var(--accent);
 }
 
+/* The scroll cue: only on the full-screen first screen (with script), on its bottom edge */
+.scrollCue {
+  display: none;
+}
+
+.story[data-motion] .hero {
+  position: relative;
+}
+
+.story[data-motion] .scrollCue {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  color: var(--muted);
+  transform: translateX(-50%);
+  transition: color 0.2s;
+}
+
+.story[data-motion] .scrollCue:hover {
+  color: var(--accent);
+}
+
+.mouse {
+  display: block;
+  width: 22px;
+  height: 34px;
+  border: 1.6px solid currentColor;
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.wheel {
+  display: block;
+  width: 3px;
+  height: 7px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: currentColor;
+  animation: scroll-wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  30% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    animation: none;
+  }
+}
+
 /* ——— The track: plain flow without script ——— */
 
 .viewport {
@@ -90,14 +156,13 @@
 
 .stage {
   width: 100%;
-  max-width: 960px;
+  max-width: var(--narrow);
   margin-inline: auto;
 }
 
 .captions {
   display: grid;
   gap: var(--space-8);
-  padding-bottom: var(--section-y);
 }
 
 /* A caption: the chapter's name and title on the left, its text on the right */
@@ -124,7 +189,8 @@
 }
 
 .chapterText {
-  padding-top: calc(var(--space-6) + var(--space-3));
+  /* Level with the title: the eyebrow's line (16 px text, 24 px line) and the head's gap */
+  padding-top: calc(var(--space-5) + var(--space-3));
   font-size: var(--text-lead);
   font-weight: 500;
   color: var(--muted);
@@ -132,22 +198,48 @@
 
 /* ——— The track pinned (script on) ——— */
 
-/* The viewport (navigator and stage) sticks under the header; the caption cards come after it
-   in the flow, pulled up by its height so they scroll over it. Each card sits in a slot of
+/* The navigator sticks under the header and the viewport (the stage) under the navigator; the
+   caption cards come after them in the flow, pulled up by the viewport's height so they scroll
+   over the stage and slide under the navigator. Each card sits in a slot of
    --stop (one scroll stop); a card is in focus — its chapter on the stage — when its slot's
-   middle is at 75% of the screen, as the scroll settles there. The story's scroll is 5 stops
+   middle is at 75% of the screen. The story's scroll is 5 stops
    (StoryMotion uses the same 90% of a screen, so the card before has left the screen). */
+.story[data-motion] {
+  --steps-h: 48px;
+}
+
+/* Its own formatting context: the captions' negative bottom margin shortens the track (where the
+   stage lets go) instead of collapsing through it */
 .story[data-motion] .track {
+  display: flow-root;
   --view: calc(100svh - var(--header-h));
   --stop: 90svh;
 }
 
-.story[data-motion] .viewport {
+/* At the top of the page the navigator lies on the screen's bottom edge; scrolling lifts it up
+   to the header, where it sticks with no gap */
+.story[data-motion] .hero {
+  min-height: calc(100svh - var(--header-h) - var(--steps-h));
+  align-content: center;
+  padding-block: var(--space-6);
+  /* room for the scroll cue on the bottom edge */
+  padding-bottom: calc(var(--space-8) + var(--space-4));
+}
+
+/* The navigator sticks to the header; the viewport (the stage) sticks under the navigator */
+.story[data-motion] .stepsBar {
   position: sticky;
   top: var(--header-h);
-  height: var(--view);
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--space-4);
+  z-index: 2;
+  height: var(--steps-h);
+  background: var(--bg);
+}
+
+.story[data-motion] .viewport {
+  position: sticky;
+  top: calc(var(--header-h) + var(--steps-h));
+  height: calc(var(--view) - var(--steps-h));
+  grid-template-rows: minmax(0, 1fr);
   padding-top: var(--space-4);
   padding-bottom: var(--space-5);
 }
@@ -168,9 +260,12 @@
   position: relative;
   z-index: 1;
   gap: 0;
-  margin-top: calc(var(--view) * -1);
-  padding-top: calc(75svh - var(--header-h) - var(--stop) / 2);
-  padding-bottom: calc(25svh - var(--stop) / 2);
+  margin-top: calc((var(--view) - var(--steps-h)) * -1);
+  padding-top: calc(75svh - var(--header-h) - var(--steps-h) - var(--stop) / 2);
+  /* The last slot's lower part hangs below the track (a margin: padding cannot be negative), so
+     the stage lets go when the last card is in focus and the next section follows at one
+     --section-y, not after an empty part of the slot */
+  margin-bottom: calc(25svh - var(--stop) / 2);
   pointer-events: none;
 }
 
@@ -186,19 +281,19 @@
 /* The card: head and text over the stage */
 .story[data-motion] .captionHead,
 .story[data-motion] .chapterText {
-  width: min(440px, 100%);
+  width: min(var(--narrow) / 2, 100%);
   background: var(--bg);
   border-inline: 1px solid var(--line);
   pointer-events: auto;
 }
 
 .story[data-motion] .captionHead {
-  padding: var(--space-5) var(--space-6) var(--space-3);
+  padding: var(--card-pad) var(--card-pad) var(--space-3);
   border-top: 1px solid var(--line);
 }
 
 .story[data-motion] .chapterText {
-  padding: 0 var(--space-6) var(--space-5);
+  padding: 0 var(--card-pad) var(--card-pad);
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow);
   font-size: var(--text-md);
@@ -283,23 +378,14 @@
   white-space: nowrap;
 }
 
-/* The sheet: drawing paper in the plan's proportions; every layer fills it */
+/* The sheet: clean paper in the plan's proportions, lying on the page's grid; every layer
+   fills it */
 .sheet {
   position: relative;
   width: 100%;
   aspect-ratio: 640 / 440;
   border: 1px solid var(--line);
-  background-color: var(--surface);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:
-    96px 96px,
-    96px 96px,
-    24px 24px,
-    24px 24px;
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -383,7 +469,7 @@
   background: var(--bg);
   box-shadow: var(--shadow);
   font-size: var(--text-sm);
-  line-height: 1.4;
+  --leading: var(--leading-tight);
   opacity: 0;
   visibility: hidden;
 }
@@ -422,14 +508,6 @@
   .chapterText {
     padding-top: 0;
     font-size: var(--text-md);
-  }
-
-  .story[data-motion] .captionHead {
-    padding: var(--space-4) var(--space-4) var(--space-2);
-  }
-
-  .story[data-motion] .chapterText {
-    padding: 0 var(--space-4) var(--space-4);
   }
 
   .story[data-motion] .chapterTitle {

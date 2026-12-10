@@ -7,6 +7,7 @@
 }
 
 html {
+  --leading: var(--leading-text);
   -webkit-text-size-adjust: 100%;
   /* The scrollbar keeps its room when a panel stops the page scrolling */
   scrollbar-gutter: stable;
@@ -21,19 +22,40 @@ html {
   }
 }
 
+/* Line height on the 4px grid: every element turns the inherited ratio (--leading, tokens.css)
+   into its own size, rounded to 4px. Set on every element, not inherited as a length, so a
+   smaller text inside a larger one gets its own line. Modules switch --leading; line-height: 1
+   on an icon or a figure is set on the element itself and wins. */
+*,
+::before,
+::after {
+  line-height: var(--leading);
+}
+
+@supports (line-height: round(1em, 4px)) {
+  *,
+  ::before,
+  ::after {
+    line-height: round(var(--leading) * 1em, 4px);
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--text-md);
-  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 /* The page lies on drawing paper: a grid behind everything, fading towards the edges. It is
-   fixed and drifts up slower than the page scrolls, so the content floats over it. */
+   fixed and drifts up slower than the page scrolls, so the content floats over it.
+   Its vertical lines start at the content's left edge (Container: centred, or the gutter on a
+   narrow screen), and the container is a whole number of major cells, so both edges of the
+   content lie on major lines. A layer's percentage position is a share of (box − cell), hence
+   the cell in each formula: 50% + (cell − container) / 2 is (box − container) / 2. */
 body::before {
   content: "";
   position: fixed;
@@ -41,16 +63,21 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    linear-gradient(var(--paper-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-major) 1px, transparent 1px),
+    linear-gradient(var(--paper-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-fine) 1px, transparent 1px);
   background-size:
     120px 120px,
     120px 120px,
     24px 24px,
     24px 24px;
-  background-position: center top;
+  background-position-x:
+    max(var(--gutter), 50% + (120px - var(--container)) / 2),
+    max(var(--gutter), 50% + (120px - var(--container)) / 2),
+    max(var(--gutter), 50% + (24px - var(--container)) / 2),
+    max(var(--gutter), 50% + (24px - var(--container)) / 2);
+  background-position-y: 0;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%);
 }
 
@@ -63,10 +90,10 @@ body::before {
   }
 }
 
-/* A whole number of major cells, so the grid does not jump */
+/* A whole number of major cells, so the grid does not jump. ui/Ruler drifts by the same */
 @keyframes paper-drift {
   to {
-    background-position: center -600px;
+    background-position-y: -600px;
   }
 }
 
@@ -85,7 +112,7 @@ figure {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  --leading: var(--leading-title);
   font-weight: 400;
   letter-spacing: -0.02em;
   text-wrap: balance;

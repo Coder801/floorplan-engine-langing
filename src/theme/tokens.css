@@ -37,6 +37,9 @@
   /* Drawing grids */
   --grid: rgb(16 16 16 / 0.04);
   --grid-major: rgb(16 16 16 / 0.08);
+  /* The page's grid (global.css): fainter than a drawing's */
+  --paper-fine: rgb(16 16 16 / 0.025);
+  --paper-major: rgb(16 16 16 / 0.07);
 
   /* The designer's sheet in the story: floor and furniture materials */
   --design-wood: #ecdcc6;
@@ -70,6 +73,9 @@
   --header-muted: #878787;
   --grid: rgb(255 255 255 / 0.04);
   --grid-major: rgb(255 255 255 / 0.08);
+  /* The page's grid (global.css): fainter than a drawing's */
+  --paper-fine: rgb(255 255 255 / 0.025);
+  --paper-major: rgb(255 255 255 / 0.07);
   --design-wood: #3a3128;
   --design-tile: #2a2f32;
   --design-fabric: #3d352f;
@@ -99,6 +105,9 @@
     --header-muted: #878787;
     --grid: rgb(255 255 255 / 0.04);
     --grid-major: rgb(255 255 255 / 0.08);
+    /* The page's grid (global.css): fainter than a drawing's */
+    --paper-fine: rgb(255 255 255 / 0.025);
+    --paper-major: rgb(255 255 255 / 0.07);
     --design-wood: #3a3128;
     --design-tile: #2a2f32;
     --design-fabric: #3d352f;
@@ -127,6 +136,14 @@
   /* The hero title: a short line, smaller than h1 so the drawing fits the first screen */
   --text-hero: clamp(32px, 2.4vw + 18px, 56px);
 
+  /* Line heights: three ratios. global.css sets every element's line-height to
+     round(var(--leading) * 1em, 4px), so a line is a whole number of 4px steps at any size
+     (16 → 24, 14 → 20, 12 → 16 with tight). A module switches the ratio with
+     --leading: var(--leading-tight), not with line-height. */
+  --leading-text: 1.5;
+  --leading-tight: 1.3;
+  --leading-title: 1.2;
+
   /* 4px grid */
   --space-1: 4px;
   --space-2: 8px;
@@ -136,8 +153,12 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 96px;
+  /* Between sections: one --section-y wherever two meet, header to content half of it */
   --section-y: clamp(64px, 8vw, 120px);
+  --section-head: calc(var(--section-y) / 2);
+  /* A card's inner padding; the large one is the closing call to action. Larger from 720 px. */
+  --card-pad: var(--space-5);
+  --card-pad-lg: var(--space-6);
 
   /* Square cards, pill buttons */
   --radius-sm: 2px;
@@ -160,7 +181,14 @@
   --backdrop: rgb(10 10 10 / 0.45);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --container: 1140px;
+  /* Widths. The container is 10 major cells of the page grid (global.css: 120 px), and the grid
+     starts at its left edge, so the content's edges lie on grid lines; --narrow is 8 cells,
+     centred in the container it is a cell in from each side. */
+  --container: 1200px;
+  --narrow: 960px;
+  /* Line lengths of text: headings and the hero, paragraphs */
+  --measure-wide: 840px;
+  --measure: 640px;
   --gutter: 16px;
   --header-h: 80px;
 }
@@ -168,5 +196,7 @@
 @media (min-width: 720px) {
   :root {
     --gutter: 32px;
+    --card-pad: var(--space-6);
+    --card-pad-lg: var(--space-7);
   }
 }

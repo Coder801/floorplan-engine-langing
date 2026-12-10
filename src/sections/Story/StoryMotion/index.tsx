@@ -2,11 +2,13 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { type ComponentProps, useRef } from "react";
+import { SECTION } from "@/config/site";
 import { model, modelChanged } from "../motion";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
 /** Chapters after the first screen; the timeline runs 0 → CHAPTERS, one unit per chapter. */
 const CHAPTERS = 6;
@@ -18,36 +20,63 @@ const CHAPTERS = 6;
 function storyTimeline(root: HTMLElement) {
   const part = (name: string) => gsap.utils.toArray<HTMLElement>(`[data-part="${name}"]`, root);
   const one = (name: string) => part(name)[0] ?? null;
-  const tl = gsap.timeline({ paused: true, defaults: { duration: 0.2, ease: "power1.inOut" }, onUpdate: modelChanged });
+  const tl = gsap.timeline({
+    paused: true,
+    defaults: { duration: 0.2, ease: "power1.inOut" },
+    onUpdate: modelChanged,
+  });
 
   // 1 — the design project is uploaded
   tl.fromTo(part("file"), { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0 }, 0.3)
     .fromTo(part("file-progress"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "none" }, 0.45);
 
-  // 2 — AI reads the sheet, the engineer checks
+  // 2 — AI reads the sheet, the engineer checks. The scan line passes first; the walls and
+  // openings show behind it (a clip that follows the line); the points, tags and checks come
+  // only once it has passed the whole sheet. All of it is over by 2, the chapter's own stop.
   const walls = one("read-walls")?.querySelectorAll("path") ?? [];
-  tl.to(part("file"), { autoAlpha: 0, duration: 0.1 }, 1.15)
-    .to(part("reading"), { opacity: 1, duration: 0.05 }, 1.2)
-    .fromTo(part("scan"), { y: 0, opacity: 1 }, { y: 504, duration: 0.6, ease: "none" }, 1.22)
-    .to(part("scan"), { opacity: 0, duration: 0.05 }, 1.8)
-    .to(part("furniture"), { opacity: 0.2, duration: 0.4 }, 1.3)
-    .to(part("floors"), { opacity: 0.4, duration: 0.4 }, 1.3)
-    .to(walls, { strokeDashoffset: 0, duration: 0.3, stagger: 0.02 }, 1.3)
-    .to(part("read-openings"), { opacity: 1, duration: 0.1 }, 1.6)
-    .fromTo(part("read-point"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.12, stagger: 0.012 }, 1.6)
-    .to(part("read-tag"), { opacity: 1, duration: 0.1, stagger: 0.05 }, 1.7)
-    .fromTo(part("read-check"), { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.08, stagger: 0.05 }, 1.86)
-    .fromTo(part("read-stamp"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.1 }, 1.88);
+  const scanEnd = 1.56;
+  tl.to(part("file"), { autoAlpha: 0, duration: 0.08 }, 1.08)
+    .to(part("reading"), { opacity: 1, duration: 0.04 }, 1.12)
+    .fromTo(part("scan"), { y: 0, opacity: 1 }, { y: 504, duration: scanEnd - 1.12, ease: "none" }, 1.12)
+    .fromTo(
+      part("scan-passed"),
+      { attr: { height: 0 } },
+      { attr: { height: 504 }, duration: scanEnd - 1.12, ease: "none" },
+      1.12,
+    )
+    .to(part("scan"), { opacity: 0, duration: 0.04 }, scanEnd)
+    .to(part("furniture"), { opacity: 0.2, duration: 0.35 }, 1.18)
+    .to(part("floors"), { opacity: 0.4, duration: 0.35 }, 1.18)
+    .set(walls, { strokeDashoffset: 0 }, 1.12)
+    .set(part("read-openings"), { opacity: 1 }, 1.12)
+    .fromTo(
+      part("read-point"),
+      // Grown from their centre: an SVG element scales from its corner by default, and the
+      // squares would fly in to their points
+      { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.1, stagger: 0.008 },
+      scanEnd + 0.02,
+    )
+    .to(part("read-tag"), { opacity: 1, duration: 0.08, stagger: 0.04 }, scanEnd + 0.14)
+    .fromTo(
+      part("read-check"),
+      { opacity: 0, scale: 0 },
+      { opacity: 1, scale: 1, duration: 0.06, stagger: 0.04 },
+      scanEnd + 0.24,
+    )
+    .fromTo(part("read-stamp"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.08 }, scanEnd + 0.28);
 
   // 3 — questions the project leaves open, and the answers
   tl.to([...part("read-tag"), ...part("read-stamp")], { opacity: 0, duration: 0.1 }, 2.15)
     .fromTo(part("question"), { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.15, stagger: 0.22 }, 2.25)
     .fromTo(part("answer"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, stagger: 0.22 }, 2.42);
 
+  const dimLines = one("dims")?.querySelectorAll("path") ?? [];
+
   // 4 — the walls rise into the 3D model, the camera turns, the wiring is laid
   tl.to(part("question"), { autoAlpha: 0, duration: 0.1, stagger: 0.03 }, 3.1)
     .to(part("model"), { opacity: 1, duration: 0.15 }, 3.2)
-    .to([...part("reading"), ...part("design")], { opacity: 0, duration: 0.15 }, 3.25)
+    .to([...part("reading"), ...part("design"), ...part("dims")], { opacity: 0, duration: 0.15 }, 3.25)
     .to(model, { rise: 1, duration: 0.4 }, 3.35)
     .to(model, { tilt: 1, duration: 0.5 }, 3.35)
     .to(model, { wires: 1, duration: 0.3, ease: "none" }, 3.7)
@@ -58,17 +87,197 @@ function storyTimeline(root: HTMLElement) {
     .to(model, { tilt: 0, duration: 0.4 }, 4.2)
     .to(model, { rise: 0, duration: 0.3 }, 4.4)
     .to(part("drawing"), { opacity: 1, duration: 0.15 }, 4.62)
+    // The dimensions are drawn in again over the drawing
+    .set(dimLines, { strokeDashoffset: 1 }, 4.6)
+    .set(part("dims"), { opacity: 1 }, 4.62)
+    .to(dimLines, { strokeDashoffset: 0, duration: 0.3, stagger: 0.006 }, 4.64)
     .to(part("model"), { opacity: 0, duration: 0.15 }, 4.7);
 
   // 6 — the estimate comes out of the drawing
   const rows = one("estimate")?.querySelectorAll("tbody tr") ?? [];
-  tl.to(part("drawing"), { opacity: 0.3, duration: 0.2 }, 5.15)
+  tl.to([...part("drawing"), ...part("dims")], { opacity: 0.3, duration: 0.2 }, 5.15)
     .fromTo(part("estimate"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 5.2)
     .fromTo(rows, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.1, stagger: 0.06 }, 5.4);
 
   // The timeline is exactly CHAPTERS long, so time = chapters scrolled
   tl.set({}, {}, CHAPTERS);
   return tl;
+}
+
+/** Seconds one slide takes: slow on purpose, so the scene it plays can be followed. */
+const SLIDE = 1.6;
+/** Pixels of wheel or swipe that make a gesture: less is a jitter and moves nothing. */
+const GESTURE = 40;
+/** Milliseconds without wheel events after which the next one starts a new gesture; until
+ *  then the events are the same gesture, or a trackpad's inertia after it. */
+const QUIET = 220;
+/** Pixels within which the scroll counts as standing at a stop. */
+const NEAR = 2;
+
+const KEYS: Record<string, 1 | -1> = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 };
+
+/** Wheel delta in pixels, whatever unit the browser reports it in. */
+const wheelPixels = (event: WheelEvent) =>
+  event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+
+/** The story as a slider. Between the first screen and the last chapter one gesture — a turn
+ *  of the wheel, a swipe, an arrow or page key — moves exactly one stop, as a slow scroll the
+ *  scene follows; whatever comes during the move, or as the same gesture's inertia, is
+ *  swallowed. Past the last chapter the scroll is free again, and scrolling back up into the
+ *  story lands on the last chapter. A scroll that ends between stops anyway (the scrollbar,
+ *  a fling on a phone) settles on the nearest one. With reduced motion the scroll stays free
+ *  and only go() is used, without animation.
+ *
+ *  Stops are scroll positions; a stop's index is its time on the story's timeline. A move
+ *  calls onMove(index) as it starts and onMove(null) when it ends or is interrupted: during
+ *  the move the scene is driven by the move, not by the scroll. */
+function storySlider(stops: () => number[], reduce: boolean, onMove: (index: number | null) => void) {
+  let moving = false;
+  // The move sets the scroll every frame: CSS smooth scrolling (global.css) would turn each
+  // step into a smooth scroll of its own, and the page would lag behind the move. ScrollTrigger
+  // puts smooth back inline after every refresh, so it is switched off for each move
+  const html = document.documentElement;
+  const stop = () => {
+    moving = false;
+    html.style.removeProperty("scroll-behavior");
+    onMove(null);
+  };
+  const go = (index: number) => {
+    const y = stops()[index];
+    if (y === undefined) return;
+    moving = !reduce;
+    html.style.scrollBehavior = "auto";
+    if (!reduce) onMove(index);
+    gsap.to(window, {
+      // A scroll the slider does not catch (the scrollbar) takes over from the move
+      scrollTo: { y, autoKill: true },
+      duration: reduce ? 0 : SLIDE,
+      ease: "power2.inOut",
+      overwrite: true,
+      onComplete: stop,
+      onInterrupt: stop,
+    });
+  };
+  const kill = () => {
+    gsap.killTweensOf(window);
+    html.style.removeProperty("scroll-behavior");
+  };
+  if (reduce) return { go, destroy: kill };
+
+  const lastIndex = () => stops().length - 1;
+  const last = () => stops().at(-1) ?? 0;
+  /** The index of the stop one step from here in the direction, or null outside the slider. */
+  const next = (dir: 1 | -1): number | null => {
+    const y = window.scrollY;
+    const list = stops();
+    if (list.length === 0) return null;
+    if (dir > 0) {
+      if (y >= last() - NEAR) return null;
+      const index = list.findIndex((at) => at > y + NEAR);
+      return index < 0 ? null : index;
+    }
+    if (y > last() + NEAR) return null;
+    for (let i = list.length - 1; i >= 0; i--) {
+      const at = list[i];
+      if (at !== undefined && at < y - NEAR) return i;
+    }
+    return null;
+  };
+
+  // The wheel: a gesture is a run of events without a QUIET gap; it moves one stop once it
+  // has gone GESTURE pixels, and the rest of the run is spent
+  let lastWheel = 0;
+  let sum = 0;
+  let spent = false;
+  const onWheel = (event: WheelEvent) => {
+    if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+    const now = performance.now();
+    if (now - lastWheel > QUIET) {
+      sum = 0;
+      spent = false;
+    }
+    lastWheel = now;
+    const delta = wheelPixels(event);
+    const dir = delta > 0 ? 1 : -1;
+    let to = next(dir);
+    // Back up from below: a scroll that would cross the last chapter stops on it
+    const y = window.scrollY;
+    if (to === null && dir < 0 && y > last() + NEAR && y + delta < last()) to = lastIndex();
+    if (to === null && !moving && !spent) return;
+    event.preventDefault();
+    if (moving || spent || to === null) return;
+    sum += delta;
+    if (Math.abs(sum) < GESTURE) return;
+    spent = true;
+    go(to);
+  };
+
+  // A swipe: one stop per touch, as soon as the finger has gone GESTURE pixels
+  let touchY: number | null = null;
+  let swiped = false;
+  const onTouchStart = (event: TouchEvent) => {
+    touchY = event.touches.length === 1 ? (event.touches[0]?.clientY ?? null) : null;
+    swiped = false;
+  };
+  const onTouchMove = (event: TouchEvent) => {
+    const y = event.touches[0]?.clientY;
+    if (touchY === null || y === undefined || event.touches.length > 1) return;
+    const dy = touchY - y;
+    const to = next(dy > 0 ? 1 : -1);
+    if (to === null && !moving && !swiped) return;
+    if (event.cancelable) event.preventDefault();
+    if (moving || swiped || to === null || Math.abs(dy) < GESTURE) return;
+    swiped = true;
+    go(to);
+  };
+
+  // Arrows, Page Up/Down and Space; not while typing, nor Space on a button
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    let dir = KEYS[event.key];
+    if (!dir) return;
+    if (event.key === " " && event.shiftKey) dir = -1;
+    const target = event.target as Element | null;
+    if (target?.closest("input, textarea, select, [contenteditable]")) return;
+    if (event.key === " " && target?.closest("button, [role='button']")) return;
+    const to = next(dir);
+    if (to === null && !moving) return;
+    event.preventDefault();
+    if (!moving && to !== null) go(to);
+  };
+
+  // A scroll that ended between stops settles on the nearest one
+  const settle = () => {
+    if (moving) return;
+    const y = window.scrollY;
+    if (y > last() + NEAR) return;
+    const list = stops();
+    let nearest = -1;
+    list.forEach((at, i) => {
+      const best = list[nearest];
+      if (best === undefined || Math.abs(at - y) < Math.abs(best - y)) nearest = i;
+    });
+    const at = list[nearest];
+    if (at !== undefined && Math.abs(at - y) > NEAR) go(nearest);
+  };
+
+  const active = { passive: false } as const;
+  window.addEventListener("wheel", onWheel, active);
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, active);
+  window.addEventListener("keydown", onKeyDown);
+  ScrollTrigger.addEventListener("scrollEnd", settle);
+  return {
+    go,
+    destroy: () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
+      ScrollTrigger.removeEventListener("scrollEnd", settle);
+      kill();
+    },
+  };
 }
 
 /** The story section; switches on the pinned layout (data-motion) and drives the stage from
@@ -93,10 +302,11 @@ export function StoryMotion(props: ComponentProps<"section">) {
         (context) => {
           const { reduce } = context.conditions ?? {};
           const tl = storyTimeline(element);
-          const snap = { directional: true, duration: { min: 0.25, max: 0.7 }, delay: 0.08, ease: "power2.inOut" };
 
           let intro: ScrollTrigger | null = null;
           let story: ScrollTrigger | null = null;
+          // While the slider moves, the move drives the scene, not the scroll
+          let sliding = false;
           const sync = () => {
             const time = (intro?.progress ?? 0) + (story?.progress ?? 0) * (CHAPTERS - 1);
             const active = time < 0.5 ? 0 : Math.round(time);
@@ -107,39 +317,62 @@ export function StoryMotion(props: ComponentProps<"section">) {
               step.style.setProperty("--fill", String(gsap.utils.clamp(0, 1, time - i)));
             });
             if (reduce) tl.time(active);
-            else gsap.to(tl, { time, duration: 0.6, ease: "power2.out", overwrite: true });
+            else if (!sliding)
+              gsap.to(tl, {
+                time,
+                duration: 0.15,
+                ease: "power2.out",
+                overwrite: true,
+              });
           };
-          // The first screen scrolls away: chapter 0 → 1, and the scroll settles at either end
+          // The first screen scrolls away: chapter 0 → 1
           intro = ScrollTrigger.create({
             trigger: track,
             start: 0,
             end: pinned,
-            snap: { snapTo: 1, ...snap },
             onUpdate: sync,
             onRefresh: sync,
           });
           // The stage is pinned (CSS sticky) and the cards pass over it: one stop per chapter
-          // (--stop in the CSS, 90% of a screen), the scroll settles on them
+          // (--stop in the CSS, 90% of a screen)
           story = ScrollTrigger.create({
             trigger: track,
             start: pinned,
             end: () => `+=${(CHAPTERS - 1) * 0.9 * window.innerHeight}`,
-            snap: { snapTo: 1 / (CHAPTERS - 1), ...snap },
             onUpdate: sync,
             onRefresh: sync,
           });
           sync();
 
-          // The navigator: scroll to the chapter's stop
-          const go = (event: Event) => {
-            const step = Number((event.currentTarget as HTMLElement).dataset.step);
-            if (!story || !step) return;
+          // A chapter is where its card is in focus; the slider's stops are the first screen
+          // and the chapters
+          const chapterStop = (step: number) =>
+            story ? story.start + ((step - 1) / (CHAPTERS - 1)) * (story.end - story.start) : 0;
+          const stops = () =>
+            story ? [0, ...Array.from({ length: CHAPTERS }, (_, i) => chapterStop(i + 1))] : [];
+
+          // A move plays the scene from where it is to the stop's chapter in the move's own time,
+          // evenly: it starts and ends with the scroll. By the scroll alone the scene would lag:
+          // the scroll eases in and out, and a chapter's scene plays mostly in the end of its
+          // stretch, where the scroll is slowing down
+          const slider = storySlider(stops, reduce === true, (index) => {
+            sliding = index !== null;
+            if (index === null) sync();
+            else gsap.to(tl, { time: index, duration: SLIDE, ease: "none", overwrite: true });
+          });
+
+          // The navigator, and every link to the story, go to a chapter's stop
+          const onClick = (event: MouseEvent) => {
+            const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(`a[href="#${SECTION.how}"]`);
+            if (!link || !story) return;
             event.preventDefault();
-            const top = story.start + ((step - 1) / (CHAPTERS - 1)) * (story.end - story.start);
-            window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+            slider.go(Number(link.dataset.step) || 1);
           };
-          steps.forEach((step) => step.addEventListener("click", go));
-          return () => steps.forEach((step) => step.removeEventListener("click", go));
+          document.addEventListener("click", onClick);
+          return () => {
+            document.removeEventListener("click", onClick);
+            slider.destroy();
+          };
         },
       );
       return () => element.removeAttribute("data-motion");

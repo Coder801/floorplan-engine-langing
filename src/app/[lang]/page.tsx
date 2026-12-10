@@ -3,6 +3,7 @@ import { getContent } from "@/content";
 import { isLocale } from "@/i18n/locales";
 import { Footer, Header, PANELS, SECTIONS } from "@/sections";
 import { Panel } from "@/ui/Panel";
+import { Ruler } from "@/ui/Ruler";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -10,6 +11,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const content = getContent(lang);
   return (
     <>
+      <Ruler />
       <Header content={content} locale={lang} />
       <main>
         {SECTIONS.map((Section, index) => (

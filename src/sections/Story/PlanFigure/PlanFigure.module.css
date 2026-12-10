@@ -8,17 +8,6 @@
   text-anchor: middle;
 }
 
-.dims path {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1;
-}
-
-.dims text {
-  font-size: 11px;
-  fill: var(--muted);
-}
-
 .wallsOuter path,
 .wallsInner path {
   fill: none;

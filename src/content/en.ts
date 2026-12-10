@@ -24,6 +24,7 @@ export const en: Content = {
     primary: "Upload a project",
     secondary: "How it works",
     facts: ["Free at launch", "Analysis within 1 working day"],
+    scroll: "Scroll down",
   },
   story: {
     label: "A project's way: from the design project to the estimate",
@@ -62,7 +63,6 @@ export const en: Content = {
     ],
     sheet: {
       caption: "A sample design project sheet: furniture layout and finishes",
-      notes: { floor: "Oak parquet", kitchen: "Porcelain tile 60×60", bath: "Tile 30×60" },
     },
     reading: { wall: "Wall · 4 500", window: "Window · 2 100", socket: "Socket", checked: "Checked by an engineer" },
     questions: [

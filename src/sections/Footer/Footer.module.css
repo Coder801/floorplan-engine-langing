@@ -1,6 +1,11 @@
+/* The page's own background, opaque, above ui/Ruler (z-index 3): the ruler ends where the
+   footer begins instead of running over it. */
 .footer {
+  position: relative;
+  z-index: 4;
   border-top: 1px solid var(--line);
   padding: var(--space-6) 0;
+  background: var(--bg);
 }
 
 .bar {

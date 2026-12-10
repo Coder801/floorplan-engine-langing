@@ -21,7 +21,7 @@
 
 .lg {
   height: 56px;
-  padding: 0 30px;
+  padding: 0 var(--space-6);
   font-size: var(--text-md);
 }
 

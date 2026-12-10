@@ -3,13 +3,13 @@ import { DOORS, LIGHTS, SOCKETS, SWITCHES, WALLS_INNER, WALLS_OUTER, WINDOWS } f
 import styles from "./DesignSheet.module.css";
 
 // An illustrative sheet of an interior design project: the furniture layout of the story's flat
-// (../plan.ts) with floors, furniture, the designer's notes and electrical marks, the way a
+// (../plan.ts) with floors, furniture and electrical marks, the way a
 // designer hands it over. Not a real project — real ones are private. Same viewBox as the
 // drawing (PlanFigure), so the reading and the 3D model land right on it.
 
-type Labels = { rooms: Content["figure"]; notes: Content["story"]["sheet"]["notes"]; caption: string };
+type Labels = { rooms: Content["figure"]; caption: string };
 
-export function DesignSheet({ rooms, notes, caption }: Labels) {
+export function DesignSheet({ rooms, caption }: Labels) {
   return (
     <svg className={styles.svg} viewBox="0 0 640 440" role="img" aria-label={caption}>
       <defs>
@@ -68,7 +68,7 @@ export function DesignSheet({ rooms, notes, caption }: Labels) {
         <path className={styles.seam} d="M444 272H476" />
         <rect className={styles.rug} x="386" y="368" width="40" height="22" rx="2" />
         {/* Bathroom: bath, basin, toilet */}
-        <rect className={styles.sink} x="554" y="248" width="42" height="104" rx="12" />
+        <rect className={styles.sink} x="562" y="248" width="34" height="104" rx="12" />
         <rect className={styles.sink} x="504" y="246" width="36" height="22" rx="7" />
         <rect className={styles.top} x="490" y="372" width="24" height="10" />
         <ellipse className={styles.sink} cx="502" cy="366" rx="9" ry="12" />
@@ -109,15 +109,11 @@ export function DesignSheet({ rooms, notes, caption }: Labels) {
         <text x="190" y="252" className={styles.area}>{rooms.livingArea}</text>
         <text x="480" y="94">{rooms.kitchen}</text>
         <text x="480" y="107" className={styles.area}>{rooms.kitchenArea}</text>
-        <text x="400" y="352">{rooms.hall}</text>
-        <text x="512" y="290">{rooms.bath}</text>
-      </g>
-
-      {/* The designer's finish notes, under the room names */}
-      <g className={styles.notes} data-part="design-notes">
-        <text x="190" y="268">{notes.floor}</text>
-        <text x="480" y="120">{notes.kitchen}</text>
-        <text x="512" y="304">{notes.bath}</text>
+        {/* Centred in their rooms, above their ceiling lights, in the gaps the furniture leaves: the hall's is ~130 wide
+            (wall to wall), the bath's ~38 (door swing to bath tub). content.test.ts keeps every
+            language's names short enough to fit. */}
+        <text x="410" y="304">{rooms.hall}</text>
+        <text x="540" y="292">{rooms.bath}</text>
       </g>
     </svg>
   );

@@ -1,8 +1,8 @@
 .header {
   display: grid;
   gap: var(--space-4);
-  max-width: 760px;
-  margin-bottom: var(--space-7);
+  max-width: var(--measure-wide);
+  margin-bottom: var(--section-head);
 }
 
 .center {
@@ -37,6 +37,7 @@
 }
 
 .lead {
+  max-width: var(--measure);
   font-size: var(--text-lg);
   color: var(--muted);
 }

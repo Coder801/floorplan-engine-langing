@@ -41,7 +41,6 @@
   font-family: var(--font-body);
   font-size: var(--text-callout);
   font-weight: 500;
-  line-height: 1.45;
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 14px));
 }

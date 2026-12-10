@@ -5,6 +5,7 @@ import { Icon } from "@/ui/Icon";
 import type { SectionProps } from "../types";
 import { Callout } from "./Callout";
 import { DesignSheet } from "./DesignSheet";
+import { Dimensions } from "./Dimensions";
 import { EstimateFigure } from "./EstimateFigure";
 import { ModelView } from "./ModelView";
 import { PlanFigure } from "./PlanFigure";
@@ -15,8 +16,8 @@ import { StoryMotion } from "./StoryMotion";
 const number = (index: number) => String(index).padStart(2, "0");
 
 // The first screen and the scroll story under it, as one section. The first screen is centred
-// copy with the stage peeking in under it. Scrolling pins the stage under the header with the
-// navigator over it: each stop of the scroll plays one chapter's scene — the design sheet
+// copy filling the screen, the navigator on its bottom edge. Scrolling lifts the navigator up to
+// the header and pins it there with the stage under it: each stop of the scroll plays one chapter's scene — the design sheet
 // is uploaded, read and checked, questions get answers, the walls rise into a 3D model with its
 // wiring, the model folds back into the electrical drawing, and the estimate comes out of it —
 // and the chapters' text cards scroll over the pinned stage, one stop per chapter. Every layer of the stage shares
@@ -53,27 +54,39 @@ export function Story({ content }: SectionProps) {
             </li>
           ))}
         </ul>
+        {/* The scroll cue: a mouse with a rolling wheel on the first screen's bottom edge, so it
+            is clear the page goes on; a click scrolls to the story */}
+        <a href={`#${SECTION.how}`} className={styles.scrollCue} aria-label={hero.scroll}>
+          <span className={styles.mouse} aria-hidden="true">
+            <span className={styles.wheel} />
+          </span>
+        </a>
       </Container>
 
       <div id={SECTION.how} className={styles.track} data-track>
+        {/* The navigator: the step in focus is marked, a click scrolls to a step. Sticky on its
+            own, over the cards, so a card leaving the screen slides under it */}
+        <div className={styles.stepsBar}>
+          <Container>
+            <nav className={styles.steps} aria-label={story.label}>
+              <ol>
+                {story.chapters.map((chapter, i) => (
+                  <li key={chapter.label}>
+                    <a href={`#${SECTION.how}`} data-step={i + 1}>
+                      <span className={styles.stepNumber}>{number(i + 1)}</span>
+                      <span className={styles.stepLabel}>{chapter.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </Container>
+        </div>
         <Container className={styles.viewport}>
-          {/* The navigator: the step in focus is marked, a click scrolls to a step */}
-          <nav className={styles.steps} aria-label={story.label}>
-            <ol>
-              {story.chapters.map((chapter, i) => (
-                <li key={chapter.label}>
-                  <a href={`#${SECTION.how}`} data-step={i + 1}>
-                    <span className={styles.stepNumber}>{number(i + 1)}</span>
-                    <span className={styles.stepLabel}>{chapter.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
           <div className={styles.stage} data-stage aria-hidden="true">
             <div className={styles.sheet}>
               <div className={styles.layer} data-part="design">
-                <DesignSheet rooms={content.figure} notes={story.sheet.notes} caption={story.sheet.caption} />
+                <DesignSheet rooms={content.figure} caption={story.sheet.caption} />
               </div>
               <ReadingLayer labels={story.reading} />
               <div className={`${styles.layer} ${styles.model}`} data-part="model">
@@ -81,6 +94,9 @@ export function Story({ content }: SectionProps) {
               </div>
               <div className={`${styles.layer} ${styles.drawing}`} data-part="drawing">
                 <PlanFigure labels={content.figure} />
+              </div>
+              <div className={styles.layer} data-part="dims">
+                <Dimensions />
               </div>
               <div className={styles.callouts}>
                 <span className={styles.anchor} data-anchor="light" data-part="callout">
