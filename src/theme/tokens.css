@@ -34,6 +34,8 @@
   --signal: #8a5d00;
   --signal-soft: #fdf1cf;
   --marker: #ffd400;
+  /* The wall outlines of the 3D model (story step 4): the red-orange pencil in light */
+  --model-edge: #e63c00;
 
   /* The header bar: ink in light, the product's side panel in dark */
   --header-bg: #14213a;
@@ -76,6 +78,7 @@
   --signal: #e3b341;
   --signal-soft: #33290f;
   --marker: #ffd400;
+  --model-edge: #d4d4d4;
   --header-bg: #191a1b;
   --header-text: #d4d4d4;
   --header-muted: #8c8c8c;
@@ -110,6 +113,7 @@
     --signal: #e3b341;
     --signal-soft: #33290f;
     --marker: #ffd400;
+    --model-edge: #d4d4d4;
     --header-bg: #191a1b;
     --header-text: #d4d4d4;
     --header-muted: #8c8c8c;

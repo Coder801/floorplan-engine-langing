@@ -18,7 +18,7 @@ function readPalette(element: HTMLElement): Palette {
   const token = (name: string) => style.getPropertyValue(name).trim();
   return {
     wall: token("--surface"),
-    edge: token("--text"),
+    edge: token("--model-edge"),
     floor: token("--raise"),
     light: token("--wire-light"),
     socket: token("--wire-socket"),
