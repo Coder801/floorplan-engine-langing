@@ -17,6 +17,7 @@ export const en: Content = {
     language: "Language",
     sections: "Page sections",
   },
+  theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
   hero: {
     eyebrow: "Technical documentation for renovation",
     title: "From a design project to drawings and an estimate",

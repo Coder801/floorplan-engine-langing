@@ -1,0 +1,80 @@
+/* Over everything on the page, in the scheme's colours (the theme script has run by now) */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text);
+  /* Without script: leave on its own (splash.ts gives up earlier, at SPLASH_MAX_MS) */
+  animation: splash-fade 0.3s ease-out 4s forwards;
+}
+
+.mark {
+  width: 99px;
+  height: 88px;
+  overflow: visible;
+}
+
+.corner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.letters {
+  fill: currentColor;
+  animation: splash-breathe 1.6s ease-in-out infinite;
+}
+
+/* Leaving: the corners are erased along their path, then the screen fades */
+.splash[data-state="out"] {
+  animation: splash-fade 0.3s ease-out 0.55s forwards;
+}
+
+.splash[data-state="out"] .corner {
+  animation: splash-erase 0.6s linear forwards;
+}
+
+.splash[data-state="out"] .letters {
+  animation: none;
+}
+
+/* Seen earlier in this session */
+.splash[data-state="skip"] {
+  display: none;
+}
+
+@keyframes splash-erase {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes splash-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes splash-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letters,
+  .splash[data-state="out"] .corner {
+    animation: none;
+  }
+
+  .splash[data-state="out"] {
+    animation-delay: 0s;
+  }
+}

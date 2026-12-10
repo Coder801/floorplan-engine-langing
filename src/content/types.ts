@@ -22,6 +22,8 @@ export type Content = {
     language: string;
     sections: string;
   };
+  /** The header's colour scheme button: what each choice is called (the current one is announced) */
+  theme: { system: string; light: string; dark: string };
   hero: {
     eyebrow: string;
     title: string;

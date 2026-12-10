@@ -1,0 +1,40 @@
+/* A round button on the dark bar, the size of the phone menu's */
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--header-muted);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--header-text);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Only the current choice shows; display: none also hides the others from screen readers */
+.state {
+  display: none;
+}
+
+:global(:root:not([data-theme])) .state[data-state="system"],
+:global(:root[data-theme="light"]) .state[data-state="light"],
+:global(:root[data-theme="dark"]) .state[data-state="dark"] {
+  display: grid;
+}
+
+/* The label is for screen readers; sighted visitors get it as the title */
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

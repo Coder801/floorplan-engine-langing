@@ -8,6 +8,7 @@ import { PANELS } from "../panels";
 import type { SectionProps } from "../types";
 import styles from "./Header.module.css";
 import { MobileMenu } from "./MobileMenu";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LANGUAGE = {
   uk: { short: "UA", name: "Українська" },
@@ -62,6 +63,7 @@ export function Header({ content, locale }: SectionProps) {
         </nav>
         <div className={styles.tools}>
           {languages}
+          <ThemeToggle labels={content.theme} />
           {/* Outlined, not filled: the filled accent pill is the hero's primary action */}
           <Button href={APP_URL} variant="secondary" className={styles.signIn}>
             {nav.signIn}

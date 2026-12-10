@@ -54,7 +54,8 @@ export function ModelView({ alt }: { alt: string }) {
     };
   }, []);
 
-  // The theme follows the system: re-read the colours when it switches
+  // Re-read the colours when the scheme switches: by the system or by the header's button
+  // (data-theme on <html>)
   useEffect(() => {
     const element = frame.current;
     if (!element) return;
@@ -63,7 +64,12 @@ export function ModelView({ alt }: { alt: string }) {
     update();
     setStage(element.closest<HTMLElement>("[data-stage]"));
     scheme.addEventListener("change", update);
-    return () => scheme.removeEventListener("change", update);
+    const forced = new MutationObserver(update);
+    forced.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => {
+      scheme.removeEventListener("change", update);
+      forced.disconnect();
+    };
   }, []);
 
   return (

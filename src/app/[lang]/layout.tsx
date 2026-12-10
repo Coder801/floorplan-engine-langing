@@ -5,6 +5,8 @@ import { BRAND, SITE_URL } from "@/config/site";
 import { getContent } from "@/content";
 import { isLocale, LOCALES } from "@/i18n/locales";
 import { fontVariables } from "@/theme/fonts";
+import { THEME_SCRIPT } from "@/theme/theme";
+import { Splash } from "@/ui/Splash";
 import "@/theme/tokens.css";
 import "@/theme/global.css";
 
@@ -35,11 +37,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-// The browser chrome matches the dark header bar (--header-bg) in both schemes.
+// The browser chrome matches the header bar (--header-bg) of the system's scheme.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#101010" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#14213a" },
+    { media: "(prefers-color-scheme: dark)", color: "#191a1b" },
   ],
 };
 
@@ -47,8 +49,16 @@ export default async function RootLayout({ children, params }: Params & { childr
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={fontVariables}>
-      <body>{children}</body>
+    // data-theme is set by THEME_SCRIPT before React hydrates: the DOM's value wins
+    <html lang={lang} className={fontVariables} suppressHydrationWarning>
+      <head>
+        {/* A saved light or dark choice (the header's ThemeToggle) before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <Splash />
+        {children}
+      </body>
     </html>
   );
 }
