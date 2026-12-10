@@ -8,6 +8,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* The scrollbar keeps its room when a panel stops the page scrolling */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   /* Anchors land below the sticky header */
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
@@ -28,6 +30,44 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* The page lies on drawing paper: a grid behind everything, fading towards the edges. It is
+   fixed and drifts up slower than the page scrolls, so the content floats over it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      animation: paper-drift linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* A whole number of major cells, so the grid does not jump */
+@keyframes paper-drift {
+  to {
+    background-position: center -600px;
+  }
 }
 
 h1,

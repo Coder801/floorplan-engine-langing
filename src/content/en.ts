@@ -13,6 +13,7 @@ export const en: Content = {
     pricing: "Analysis",
     faq: "FAQ",
     signIn: "Sign in",
+    close: "Close",
     language: "Language",
     sections: "Page sections",
   },
@@ -23,7 +24,52 @@ export const en: Content = {
     primary: "Upload a project",
     secondary: "How it works",
     facts: ["Free at launch", "Analysis within 1 working day"],
-    slides: { label: "What you get", plan: "Drawing", model: "3D model", estimate: "Estimate" },
+  },
+  story: {
+    label: "A project's way: from the design project to the estimate",
+    file: "design-project.pdf",
+    chapters: [
+      {
+        label: "Input",
+        title: "One entry point — your design project",
+        text: "Half of the decisions usually get lost between the designer and the crew: the electrician recounts the points, the estimator guesses. We take the design project as the single source of truth: a vector PDF, a scan or photo of a drawing, a photo of the room with dimensions, or a text description.",
+      },
+      {
+        label: "Reading",
+        title: "AI reads, an engineer checks",
+        text: "AI takes the walls, openings and electrical points from the project. Our design engineer reviews the analysis against the source and helps get it right. Within one working day.",
+      },
+      {
+        label: "Questions",
+        title: "What the project leaves out, we ask",
+        text: "Heights, doors, the panel: whatever the design project does not say, we ask about instead of making it up. Every assumption is marked. Your part is just the answers.",
+      },
+      {
+        label: "Model",
+        title: "One model of the whole flat",
+        text: "The analysis and your answers build a volume model: walls, openings, points and cable routes. You see where the wiring goes before the plaster is on.",
+      },
+      {
+        label: "Drawings",
+        title: "Drawings from the same model",
+        text: "The floor plan, electrical, lighting, routes and elevations are built by the calculation engine, without AI. Change a dimension and every sheet updates at once.",
+      },
+      {
+        label: "Estimate",
+        title: "The estimate is counted from the drawing",
+        text: "Material and labour quantities by stage and the scope of work for the crew, in the browser and in PDF. Prices come from your crew's rates.",
+      },
+    ],
+    sheet: {
+      caption: "A sample design project sheet: furniture layout and finishes",
+      notes: { floor: "Oak parquet", kitchen: "Porcelain tile 60×60", bath: "Tile 30×60" },
+    },
+    reading: { wall: "Wall · 4 500", window: "Window · 2 100", socket: "Socket", checked: "Checked by an engineer" },
+    questions: [
+      { q: "Ceiling height?", a: "2.70 m" },
+      { q: "Where does the panel go?", a: "In the hall, by the door" },
+      { q: "Bathroom door?", a: "Hinged, 70 cm" },
+    ],
   },
   figure: {
     caption: "An electrical plan built from a design project",
@@ -37,7 +83,6 @@ export const en: Content = {
   },
   model: {
     caption: "A volume model of the same flat",
-    note: "Walls, openings and electrical points from the same plan",
     cables: {
       light: { title: "Living room lighting", cable: "VVGng-LS 3×1.5 mm²", route: "ceiling run · 3.0 m" },
       socket: { title: "Living room sockets", cable: "VVGng-LS 3×2.5 mm²", route: "ceiling run · 7.8 m" },
@@ -79,53 +124,6 @@ export const en: Content = {
       },
     ],
     note: "An example. Quantities come from the drawing, prices from your crew's rates.",
-  },
-  idea: {
-    eyebrow: "The idea",
-    title: "One entry point instead of ten recounts",
-    lead:
-      "Half of the decisions usually get lost between the designer and the crew: the electrician recounts the points, the estimator guesses, and a socket gets moved after the plaster is on. We take the design project as the single source of truth and derive everything else from it.",
-    input: {
-      label: "In",
-      title: "Interior design project",
-      text: "A vector PDF, a scan or photo of a drawing, a photo of the room with dimensions, or a text description.",
-    },
-    outputs: {
-      label: "Out",
-      items: [
-        "Floor plan with dimensions",
-        "Electrical: points, circuits, panel",
-        "Lighting and switch plan",
-        "Wiring routes",
-        "Plumbing",
-        "Wall and ceiling elevations",
-        "Estimate of materials and labour",
-        "Scope of work for the crew",
-      ],
-    },
-  },
-  steps: {
-    eyebrow: "How it works",
-    title: "Four steps from interior to work plan",
-    lead: "You draw nothing. Your part is the design project and answers to whatever it leaves open.",
-    items: [
-      {
-        title: "Upload the design project",
-        text: "A PDF, a scan, a photo of a drawing or a photo of the room with dimensions written on it. Several files at once are fine.",
-      },
-      {
-        title: "AI reads, an engineer checks",
-        text: "AI takes the walls, openings and points from the project; our design engineer reviews the analysis against the source. Within one working day.",
-      },
-      {
-        title: "Answer the questions",
-        text: "What the project leaves out, we ask about instead of making it up: heights, doors, the panel. Every assumption is marked.",
-      },
-      {
-        title: "Get the set in your workspace",
-        text: "Drawings, estimate and scope of work in the browser and in PDF. The crew works by this plan.",
-      },
-    ],
   },
   deliverables: {
     eyebrow: "What you get",

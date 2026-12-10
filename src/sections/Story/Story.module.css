@@ -1,0 +1,523 @@
+/* The first screen: centred copy, the stage peeking in under it. Then the track: with script
+   (data-motion on the section) it is as tall as the story's scroll, and its viewport sticks
+   under the header — the navigator on top, the stage in the middle, the chapter's caption under
+   it. Without script the viewport is plain flow: the still stage, then the captions as a list. */
+.story {
+  position: relative;
+}
+
+/* ——— The first screen ——— */
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  max-width: 880px;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-7);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--marker);
+  transform: rotate(45deg);
+}
+
+.title {
+  font-size: var(--text-h1);
+}
+
+.lead {
+  max-width: 640px;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.facts svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* ——— The track: plain flow without script ——— */
+
+.viewport {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.steps {
+  display: none;
+}
+
+.stage {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.captions {
+  display: grid;
+  gap: var(--space-8);
+  padding-bottom: var(--section-y);
+}
+
+/* A caption: the chapter's name and title on the left, its text on the right */
+.caption {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: var(--space-3) var(--space-8);
+}
+
+.captionHead {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.chapterNumber {
+  font-family: var(--font-code);
+  color: var(--accent);
+}
+
+.chapterTitle {
+  font-size: var(--text-h2);
+}
+
+.chapterText {
+  padding-top: calc(var(--space-6) + var(--space-3));
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ——— The track pinned (script on) ——— */
+
+/* The viewport (navigator and stage) sticks under the header; the caption cards come after it
+   in the flow, pulled up by its height so they scroll over it. Each card sits in a slot of
+   --stop (one scroll stop); a card is in focus — its chapter on the stage — when its slot's
+   middle is at 75% of the screen, as the scroll settles there. The story's scroll is 5 stops
+   (StoryMotion uses the same 90% of a screen, so the card before has left the screen). */
+.story[data-motion] .track {
+  --view: calc(100svh - var(--header-h));
+  --stop: 90svh;
+}
+
+.story[data-motion] .viewport {
+  position: sticky;
+  top: var(--header-h);
+  height: var(--view);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+/* The stage takes what is left and the sheet fits in it in the plan's proportions */
+.story[data-motion] .stage {
+  max-width: none;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.story[data-motion] .sheet {
+  width: min(100cqw, 100cqh * 640 / 440);
+}
+
+.story[data-motion] .captions {
+  position: relative;
+  z-index: 1;
+  gap: 0;
+  margin-top: calc(var(--view) * -1);
+  padding-top: calc(75svh - var(--header-h) - var(--stop) / 2);
+  padding-bottom: calc(25svh - var(--stop) / 2);
+  pointer-events: none;
+}
+
+/* A slot: the card in its middle, on the left */
+.story[data-motion] .caption {
+  height: var(--stop);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: 0;
+}
+
+/* The card: head and text over the stage */
+.story[data-motion] .captionHead,
+.story[data-motion] .chapterText {
+  width: min(440px, 100%);
+  background: var(--bg);
+  border-inline: 1px solid var(--line);
+  pointer-events: auto;
+}
+
+.story[data-motion] .captionHead {
+  padding: var(--space-5) var(--space-6) var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.story[data-motion] .chapterText {
+  padding: 0 var(--space-6) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: var(--text-md);
+}
+
+.story[data-motion] .chapterTitle {
+  font-size: clamp(24px, 1.4vw + 14px, 34px);
+}
+
+/* Wide: the sheet moves right, the cards pass over its left side */
+@media (min-width: 960px) {
+  .story[data-motion] .stage {
+    justify-items: end;
+  }
+
+  .story[data-motion] .sheet {
+    width: min(86cqw, 100cqh * 640 / 440);
+  }
+}
+
+/* The navigator: six steps across the top, the one in focus marked */
+.story[data-motion] .steps {
+  display: block;
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Each step's top edge is a piece of one progress bar: a track and its fill (--fill, 0–1, set
+   by StoryMotion as the story scrolls), so the six together show how far the story has gone */
+.steps a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.steps a::before,
+.steps a::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.steps a::after {
+  background: var(--accent);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+
+.steps a:hover {
+  color: var(--text);
+}
+
+.steps a[aria-current] {
+  color: var(--text);
+}
+
+.stepNumber {
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+}
+
+.steps a[aria-current] .stepNumber {
+  color: var(--accent);
+}
+
+.stepLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sheet: drawing paper in the plan's proportions; every layer fills it */
+.sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 440;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  box-shadow: var(--shadow);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hidden at rest: the timeline brings them in */
+.model,
+.drawing {
+  opacity: 0;
+}
+
+.callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Moved onto its cable by the 3D model (a transform); shown by the timeline */
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+
+/* The uploaded file, chapter 1 */
+.file {
+  position: absolute;
+  left: 3%;
+  top: 5%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 200px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.file svg {
+  color: var(--accent);
+}
+
+.progress {
+  grid-column: 1 / -1;
+  height: 3px;
+  background: var(--line);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* Questions, chapter 3: cards down the right side */
+.questions {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  width: min(54%, 300px);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.question {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.answer {
+  justify-self: start;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* The estimate, chapter 6: a card over the dimmed drawing */
+.estimate {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  width: min(62%, 380px);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ——— Narrow ——— */
+
+@media (max-width: 959px) {
+  .caption {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapterText {
+    padding-top: 0;
+    font-size: var(--text-md);
+  }
+
+  .story[data-motion] .captionHead {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .story[data-motion] .chapterText {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .story[data-motion] .chapterTitle {
+    font-size: var(--text-h3);
+  }
+
+  /* The stage keeps to the top: the cards stop under it */
+  .story[data-motion] .stage {
+    place-items: start center;
+  }
+
+  /* No room for six names: numbers, and the name of the step in focus, which takes more room */
+  .steps ol {
+    display: flex;
+  }
+
+  .steps li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .steps li:has([aria-current]) {
+    flex-grow: 2.6;
+  }
+
+  .steps a:not([aria-current]) .stepLabel {
+    display: none;
+  }
+
+  .stepLabel {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero {
+    gap: var(--space-4);
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-6);
+  }
+
+  .title {
+    font-size: var(--text-hero);
+  }
+
+  .lead {
+    font-size: var(--text-md);
+  }
+
+  .actions {
+    justify-self: stretch;
+  }
+
+  .actions > a {
+    flex: 1 1 100%;
+  }
+
+  .sheet {
+    --text-callout: 10px;
+  }
+
+  /* Two cards do not fit side by side on a phone sheet: the socket line keeps only its dot */
+  .anchor[data-anchor="socket"] [data-kind] > span:last-child {
+    display: none;
+  }
+
+  .file {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .question {
+    padding: var(--space-1) var(--space-2);
+    font-size: 11px;
+  }
+
+  .answer {
+    font-size: 10px;
+  }
+
+  .estimate {
+    width: 74%;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* A phone sheet is small: the first rows are enough */
+  .estimate tbody tr:nth-child(n + 4),
+  .estimate p {
+    display: none;
+  }
+}

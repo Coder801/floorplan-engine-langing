@@ -1,4 +1,6 @@
-// The illustrative flat of the hero's drawing (PlanFigure), at 1 px = 15 mm. Not real data.
+// The illustrative flat of the story, at 1 px = 15 mm, not real data. One geometry for every
+// layer of the stage — the design sheet, the reading, the 3D model and the drawing — so the
+// layers line up when one turns into the next.
 
 export const WALLS_OUTER = [
   "M40 40H120", "M260 40H420", "M540 40H600V400H430", "M380 400H40V300", "M40 160V40",
@@ -22,3 +24,13 @@ export const SOCKETS: [number, number, number][] = [
 export const LIGHTS: [number, number][] = [[190, 200], [470, 140], [410, 320], [540, 320]];
 export const SWITCHES: [number, number][] = [[328, 362], [442, 252], [468, 352]];
 export const ROUTES = ["M372 270V200H199", "M361 262V140H461", "M374 290H410V311", "M419 320H531", "M361 290V362H332"];
+/** Socket lines: from the panel along the ceiling, down to the living room sockets. */
+export const SOCKET_ROUTES = ["M350 284H300V60", "M300 112H60V100"];
+/** The door gaps in the walls, for the lintels of the 3D model: [x1, y1, x2, y2] on the wall's
+ *  axis and the wall's thickness, as in WALLS_* (outer 8, inner 4). */
+export const DOOR_GAPS: [number, number, number, number, number][] = [
+  [340, 300, 340, 350, 4], // living
+  [380, 240, 430, 240, 4], // kitchen
+  [480, 300, 480, 340, 4], // bath
+  [380, 400, 430, 400, 8], // entrance
+];

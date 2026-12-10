@@ -3,6 +3,8 @@ import { LOCALES } from "@/i18n/locales";
 import { Button } from "@/ui/Button";
 import { Container } from "@/ui/Container";
 import { Logo } from "@/ui/Logo";
+import { panelId } from "@/ui/Panel";
+import { PANELS } from "../panels";
 import type { SectionProps } from "../types";
 import styles from "./Header.module.css";
 import { MobileMenu } from "./MobileMenu";
@@ -15,13 +17,21 @@ const LANGUAGE = {
 
 export function Header({ content, locale }: SectionProps) {
   const { nav } = content;
-  const links = [
-    [SECTION.how, nav.how],
-    [SECTION.deliverables, nav.deliverables],
-    [SECTION.audiences, nav.audiences],
-    [SECTION.pricing, nav.pricing],
-    [SECTION.faq, nav.faq],
-  ] as const;
+  // "How it works" is on the page; the rest open over it in panels (PANELS)
+  const items = (
+    <>
+      <li>
+        <a href={`#${SECTION.how}`}>{nav.how}</a>
+      </li>
+      {PANELS.map(({ id, label }) => (
+        <li key={id}>
+          <button type="button" popoverTarget={panelId(id)}>
+            {nav[label]}
+          </button>
+        </li>
+      ))}
+    </>
+  );
 
   const languages = (
     <ul className={styles.languages} aria-label={nav.language}>
@@ -48,13 +58,7 @@ export function Header({ content, locale }: SectionProps) {
           <Logo />
         </a>
         <nav className={styles.nav} aria-label={nav.sections}>
-          <ul>
-            {links.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ul>
+          <ul>{items}</ul>
         </nav>
         <div className={styles.tools}>
           {languages}
@@ -62,20 +66,12 @@ export function Header({ content, locale }: SectionProps) {
           <Button href={APP_URL} variant="secondary" className={styles.signIn}>
             {nav.signIn}
           </Button>
-          {/* Phone: the section links fold into a menu */}
+          {/* Phone: the section links and buttons fold into a menu */}
           <MobileMenu className={styles.menu} label={nav.sections}>
-            <ul>
-              {links.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`}>{label}</a>
-                </li>
-              ))}
-            </ul>
+            <ul>{items}</ul>
           </MobileMenu>
         </div>
       </Container>
-      {/* How far the page is read: a CSS scroll-driven bar along the bottom edge */}
-      <span className={styles.progress} aria-hidden="true" />
     </header>
   );
 }

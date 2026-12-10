@@ -1,0 +1,75 @@
+/* A zero-size point on the cable; the dot and the card are placed from it. Whoever lays the
+   callout over a picture times its entrance (the story's timeline). */
+.anchor {
+  --wire: var(--wire-light);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.anchor[data-kind="socket"] {
+  --wire: var(--wire-socket);
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wire);
+  transform: translate(-50%, -50%);
+}
+
+/* Centred above the anchor, 14px between the card and the point */
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--wire);
+  border-radius: var(--radius-callout);
+  background: var(--callout-bg);
+  box-shadow: var(--callout-shadow);
+  font-family: var(--font-body);
+  font-size: var(--text-callout);
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+
+/* The arrow: a square turned 45° with only its right and bottom border, so it continues the
+   card's frame; its tip sticks out 6px below the card */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid var(--wire);
+  border-bottom: 1px solid var(--wire);
+  background: var(--callout-bg);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.title {
+  color: var(--wire);
+  font-weight: 600;
+}
+
+.cable {
+  color: var(--callout-text);
+}
+
+.route {
+  color: var(--callout-muted);
+}

@@ -1,4 +1,4 @@
-import { APP_URL } from "@/config/site";
+import { APP_URL, SECTION } from "@/config/site";
 import { Button } from "@/ui/Button";
 import { Container } from "@/ui/Container";
 import type { SectionProps } from "../types";
@@ -7,7 +7,7 @@ import styles from "./Cta.module.css";
 export function Cta({ content }: SectionProps) {
   const { cta } = content;
   return (
-    <section className={styles.cta} aria-labelledby="cta-title">
+    <section id={SECTION.start} className={styles.cta} aria-labelledby="cta-title">
       <Container>
         <div className={styles.panel}>
           <div className={styles.copy}>

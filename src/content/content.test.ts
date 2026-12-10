@@ -10,8 +10,8 @@ const lengths = (locale: (typeof LOCALES)[number]) => {
   return {
     facts: c.hero.facts.length,
     estimate: c.estimate.sheets.map((sheet) => sheet.rows.length),
-    outputs: c.idea.outputs.items.length,
-    steps: c.steps.items.length,
+    chapters: c.story.chapters.length,
+    questions: c.story.questions.length,
     deliverables: c.deliverables.items.map((item) => item.icon),
     audiences: c.audiences.items.map((item) => [item.kind, item.points.length, item.cta === null]),
     plans: c.pricing.plans.map((plan) => [plan.points.length, plan.timing === null, plan.cta === null]),

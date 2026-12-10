@@ -54,14 +54,14 @@ Next 16 (App Router), React 19, TypeScript, CSS-модули, vitest. Сборк
 | --- | --- | --- |
 | `app/` | маршруты Next: `[lang]/layout.tsx`, `[lang]/page.tsx`, sitemap, robots, иконка | всё ниже |
 | `sections/` | секции страницы, порядок — список `SECTIONS` в `sections/index.ts` | `ui`, `content`, `config`, `i18n` |
-| `ui/` | атомы: `Button`, `Icon`, `Logo`, `Section`, `SectionHeader`, `Container` | `config` |
+| `ui/` | атомы: `Button`, `Icon`, `Logo`, `Panel`, `Section`, `SectionHeader`, `Container` | `config` |
 | `content/` | тексты: тип `Content` и словари `uk`, `ru`, `en` | `i18n`, тип `IconName` из `ui` |
 | `theme/` | токены, базовые стили, шрифты | — |
 | `i18n/`, `config/` | языки и выбор языка; бренд, адреса, якоря | — |
 
 - Секция получает `{ content, locale }` (`SectionProps`) и больше ничего: данные только из словаря.
 - Компонент — папка с `index.tsx` и `<Имя>.module.css`; вспомогательный компонент секции —
-  вложенная папка (`Hero/PlanFigure/`).
+  вложенная папка (`Story/PlanFigure/`).
 - Ссылки — обычные `<a>`: страница одна, переходы — якоря и внешнее приложение.
 - Тесты — рядом с кодом, `*.test.ts`, на чистые функции и данные (словари, токены).
 - Доступность: у секции `aria-labelledby` на свой `h2`, у иконок `aria-hidden`, у чертежа — `aria-label`.
@@ -93,8 +93,8 @@ Next 16 (App Router), React 19, TypeScript, CSS-модули, vitest. Сборк
 - Неизвестный язык в адресе (`/de`) — переадресация `proxy.ts` на язык браузера.
 - `prefers-reduced-motion`: анимация трасс на чертеже, смена слайдов и плавная прокрутка
   выключаются.
-- Без JavaScript страница читается целиком: меню и FAQ — на `<details>`, слайдер hero — на
-  радиокнопках и CSS.
+- Без JavaScript страница читается целиком: меню и FAQ — на `<details>`, главы истории — обычный
+  текст, сцена стоит на листе дизайнера. Анимация скролла — только поверх готового HTML.
 
 ## Эталон для рефакторинга
 

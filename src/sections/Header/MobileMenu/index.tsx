@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// The phone menu: <details> opens it without script; this only closes it after a link is
-// chosen, on Escape and on a click outside. The only client component of the page.
+// The phone menu: <details> opens it without script; this only closes it after a link or a
+// panel button is chosen, on Escape and on a click outside.
 export function MobileMenu({ className, label, children }: { className?: string; label: string; children: ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -28,7 +28,7 @@ export function MobileMenu({ className, label, children }: { className?: string;
       ref={ref}
       className={className}
       onClick={(event) => {
-        if ((event.target as HTMLElement).closest("a") && ref.current) ref.current.open = false;
+        if ((event.target as HTMLElement).closest("a, button") && ref.current) ref.current.open = false;
       }}
     >
       <summary aria-label={label}>

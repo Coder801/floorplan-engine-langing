@@ -1,10 +1,10 @@
 import type { Content } from "@/content";
-import { DOORS, LIGHTS, ROUTES, SOCKETS, SWITCHES, WALLS_INNER, WALLS_OUTER, WINDOWS } from "../plan";
+import { DOORS, LIGHTS, ROUTES, SOCKET_ROUTES, SOCKETS, SWITCHES, WALLS_INNER, WALLS_OUTER, WINDOWS } from "../plan";
 import styles from "./PlanFigure.module.css";
 
-// An illustrative electrical drawing of the hero flat (../plan.ts), the way the Shtroba viewer
-// shows it — walls, doors, windows, points, lights, the panel and wiring routes. The hero lays
-// it on a sheet.
+// An illustrative electrical drawing of the story's flat (../plan.ts), the way the Shtroba viewer
+// shows it — walls, doors, windows, points, lights, the panel and wiring routes. Same viewBox as
+// the design sheet and the 3D top view: the story turns one into the other.
 
 export function PlanFigure({ labels }: { labels: Content["figure"] }) {
   return (
@@ -17,18 +17,8 @@ export function PlanFigure({ labels }: { labels: Content["figure"] }) {
         <text x="10" y="220" transform="rotate(-90 10 220)">5 400</text>
       </g>
 
-      {/* The routes are drawn in through a mask: solid copies of them that draw themselves */}
-      <defs>
-        <mask id="plan-routes" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="440">
-          <g className={styles.routeMask}>
-            {ROUTES.map((d) => (
-              <path key={d} d={d} pathLength={1} />
-            ))}
-          </g>
-        </mask>
-      </defs>
-      <g className={styles.routes} mask="url(#plan-routes)">
-        {ROUTES.map((d) => (
+      <g className={styles.routes}>
+        {[...ROUTES, ...SOCKET_ROUTES].map((d) => (
           <path key={d} d={d} />
         ))}
       </g>

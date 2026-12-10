@@ -6,7 +6,7 @@ import styles from "./Principles.module.css";
 export function Principles({ content }: SectionProps) {
   const { principles } = content;
   return (
-    <Section id="principles" tone="raised">
+    <Section id="principles">
       <SectionHeader id="principles-title" eyebrow={principles.eyebrow} title={principles.title} />
       <dl className={styles.grid}>
         {principles.items.map((item) => (

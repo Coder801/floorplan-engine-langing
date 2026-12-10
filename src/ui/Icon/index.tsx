@@ -10,6 +10,7 @@ const PATHS = {
   sheet: "M4 3h16v18H4zM4 8h16M4 13h16M4 18h16M10 3v18",
   file: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  close: "M6 6l12 12M18 6L6 18",
   arrow: "M5 12h14M13 6l6 6-6 6",
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
 } as const;

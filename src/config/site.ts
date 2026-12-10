@@ -3,8 +3,8 @@
 /** The product name: a brand, Latin on every language, never in the dictionaries. */
 export const BRAND = "Shtroba";
 
-/** The Shtroba app: sign-in and upload buttons lead there. Not set — to the analysis section. */
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "#pricing";
+/** The Shtroba app: sign-in and upload buttons lead there. Not set — to the closing call to action. */
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "#start";
 
 /** The landing's own address: canonical links and hreflang. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -16,4 +16,5 @@ export const SECTION = {
   audiences: "audiences",
   pricing: "pricing",
   faq: "faq",
+  start: "start",
 } as const;

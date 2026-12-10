@@ -1,0 +1,119 @@
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.svg text {
+  font-family: var(--font-body);
+  text-anchor: middle;
+}
+
+/* Floors */
+.wood {
+  fill: var(--design-wood);
+}
+
+.tile {
+  fill: var(--design-tile);
+}
+
+.joint {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+/* Furniture: a thin outline, filled by material */
+.furniture * {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.fabric,
+.fabric * {
+  fill: var(--design-fabric);
+}
+
+.top {
+  fill: var(--surface);
+}
+
+.rug {
+  fill: var(--accent-soft);
+}
+
+.seam {
+  fill: none;
+}
+
+.plant {
+  fill: var(--design-plant);
+}
+
+.sink {
+  fill: var(--bg);
+}
+
+.fridge {
+  fill: var(--raise);
+}
+
+.hob circle {
+  fill: none;
+}
+
+/* Walls poché, as a designer draws them */
+.walls path {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: square;
+}
+
+.outer {
+  stroke-width: 8;
+}
+
+.inner {
+  stroke-width: 4;
+}
+
+.openings rect {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.openings path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.marks * {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+
+.marks .lamp {
+  stroke-dasharray: 2 2;
+}
+
+.rooms text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.rooms .area {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+.notes text {
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--muted);
+}

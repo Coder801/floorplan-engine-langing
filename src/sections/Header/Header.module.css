@@ -28,7 +28,12 @@
   gap: var(--space-5);
 }
 
-.nav a {
+.nav :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
   font-size: var(--text-md);
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -36,16 +41,16 @@
   text-decoration: none;
 }
 
-.nav a:hover {
+.nav :is(a, button):hover {
   color: var(--header-text);
 }
 
-.menu li a {
+.menu li :is(a, button) {
   font-size: var(--text-sm);
   text-decoration: none;
 }
 
-.menu li a:hover {
+.menu li :is(a, button):hover {
   color: var(--accent);
 }
 
@@ -133,10 +138,16 @@
   box-shadow: var(--shadow);
 }
 
-.menu li a {
+.menu li :is(a, button) {
   display: block;
+  width: 100%;
   padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
   color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 @media (max-width: 1023px) {
@@ -157,32 +168,5 @@
   /* The sign-in button stays in the hero and the CTA; the bar keeps languages and the menu */
   .tools > a {
     display: none;
-  }
-}
-
-/* Reading progress: an accent line along the bottom edge of the bar that grows with the page
-   scroll. Scroll-driven CSS animation, no script; browsers without it show no bar. */
-.progress {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .progress {
-    display: block;
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    pointer-events: none;
-    animation: read linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-@keyframes read {
-  to {
-    transform: scaleX(1);
   }
 }

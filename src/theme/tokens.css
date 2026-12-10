@@ -38,6 +38,12 @@
   --grid: rgb(16 16 16 / 0.04);
   --grid-major: rgb(16 16 16 / 0.08);
 
+  /* The designer's sheet in the story: floor and furniture materials */
+  --design-wood: #ecdcc6;
+  --design-tile: #e4e8ea;
+  --design-fabric: #d8cbbf;
+  --design-plant: #b4c7a4;
+
   --shadow: 0 1px 2px rgb(16 16 16 / 0.04), 0 12px 32px rgb(16 16 16 / 0.06);
   color-scheme: light;
 }
@@ -64,6 +70,10 @@
   --header-muted: #878787;
   --grid: rgb(255 255 255 / 0.04);
   --grid-major: rgb(255 255 255 / 0.08);
+  --design-wood: #3a3128;
+  --design-tile: #2a2f32;
+  --design-fabric: #3d352f;
+  --design-plant: #34412e;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
@@ -89,7 +99,11 @@
     --header-muted: #878787;
     --grid: rgb(255 255 255 / 0.04);
     --grid-major: rgb(255 255 255 / 0.08);
-      --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+    --design-wood: #3a3128;
+    --design-tile: #2a2f32;
+    --design-fabric: #3d352f;
+    --design-plant: #34412e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
     color-scheme: dark;
   }
 }
@@ -141,6 +155,10 @@
   --callout-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
   --radius-callout: 8px;
   --text-callout: 13px;
+
+  /* Sections over the page (ui/Panel): the dimmed page behind and the sheet's motion */
+  --backdrop: rgb(10 10 10 / 0.45);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
   --container: 1140px;
   --gutter: 16px;

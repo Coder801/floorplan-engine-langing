@@ -17,6 +17,8 @@ export type Content = {
     pricing: string;
     faq: string;
     signIn: string;
+    /** Closes a section opened over the page */
+    close: string;
     language: string;
     sections: string;
   };
@@ -27,10 +29,25 @@ export type Content = {
     primary: string;
     secondary: string;
     facts: string[];
-    /** The hero slider: its group name and the three slide names (in the title blocks). */
-    slides: { label: string; plan: string; model: string; estimate: string };
   };
-  /** Room names and labels on the drawing in the hero. */
+  /** The scroll story under the first screen: the way of a project from the design sheet to
+   *  the estimate. Each chapter is a screen of text; the stage beside it plays its scene. */
+  story: {
+    /** The stage's name for screen readers. */
+    label: string;
+    /** The uploaded file's name on the stage, in the first chapter. */
+    file: string;
+    /** In order: input, reading, questions, model, drawings, estimate. `label` is the short
+     *  name on the stage's step bar. */
+    chapters: { label: string; title: string; text: string }[];
+    /** The illustrative design sheet: what it is, and the designer's finish notes. */
+    sheet: { caption: string; notes: { floor: string; kitchen: string; bath: string } };
+    /** Tags of the reading on the sheet and the engineer's stamp. */
+    reading: { wall: string; window: string; socket: string; checked: string };
+    /** Questions about what the design project does not say, with the answers. */
+    questions: { q: string; a: string }[];
+  };
+  /** Room names and labels on the drawing and the design sheet. */
   figure: {
     caption: string;
     kitchen: string;
@@ -42,30 +59,20 @@ export type Content = {
     livingArea: string;
     kitchenArea: string;
   };
-  /** The 3D slide: a volume model of the same flat. */
+  /** The 3D model of the same flat. */
   model: {
     caption: string;
-    note: string;
     /** Callouts on a lighting and a socket cable; route has the length with the local decimal sign. */
     cables: { light: CableNote; socket: CableNote };
   };
-  /** The estimate slide: an example estimate counted from the drawing, in sections (rough-in
-   *  works, finishing works, materials); the first one is shown open. */
+  /** An example estimate counted from the drawing, in sections (rough-in works, finishing works,
+   *  materials); the story shows the first one. */
   estimate: {
-    /** What the sheet shows, in its title block after the slide's name. */
     caption: string;
     columns: { item: string; unit: string; qty: string };
     sheets: { title: string; rows: { item: string; unit: string; qty: string }[] }[];
     note: string;
   };
-  idea: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    input: { label: string; title: string; text: string };
-    outputs: { label: string; items: string[] };
-  };
-  steps: { eyebrow: string; title: string; lead: string; items: Card[] };
   deliverables: { eyebrow: string; title: string; lead: string; items: IconCard[] };
   audiences: {
     eyebrow: string;

@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { isLocale } from "@/i18n/locales";
-import { Footer, Header, SECTIONS } from "@/sections";
+import { Footer, Header, PANELS, SECTIONS } from "@/sections";
+import { Panel } from "@/ui/Panel";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -16,6 +17,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         ))}
       </main>
       <Footer content={content} locale={lang} />
+      {PANELS.map(({ id, label, Section }) => (
+        <Panel key={id} section={id} label={content.nav[label]} close={content.nav.close}>
+          <Section content={content} locale={lang} />
+        </Panel>
+      ))}
     </>
   );
 }

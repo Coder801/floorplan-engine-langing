@@ -1,0 +1,134 @@
+import { APP_URL, SECTION } from "@/config/site";
+import { Button } from "@/ui/Button";
+import { Container } from "@/ui/Container";
+import { Icon } from "@/ui/Icon";
+import type { SectionProps } from "../types";
+import { Callout } from "./Callout";
+import { DesignSheet } from "./DesignSheet";
+import { EstimateFigure } from "./EstimateFigure";
+import { ModelView } from "./ModelView";
+import { PlanFigure } from "./PlanFigure";
+import { ReadingLayer } from "./ReadingLayer";
+import styles from "./Story.module.css";
+import { StoryMotion } from "./StoryMotion";
+
+const number = (index: number) => String(index).padStart(2, "0");
+
+// The first screen and the scroll story under it, as one section. The first screen is centred
+// copy with the stage peeking in under it. Scrolling pins the stage under the header with the
+// navigator over it: each stop of the scroll plays one chapter's scene — the design sheet
+// is uploaded, read and checked, questions get answers, the walls rise into a 3D model with its
+// wiring, the model folds back into the electrical drawing, and the estimate comes out of it —
+// and the chapters' text cards scroll over the pinned stage, one stop per chapter. Every layer of the stage shares
+// one geometry (plan.ts), so one turns into the next where it stands.
+//
+// All of it is server HTML. Without script the captions are a plain list under a still stage
+// (the design sheet); StoryMotion switches on the pinned layout and drives it. The stage repeats
+// the captions in pictures, so it is hidden from screen readers.
+export function Story({ content }: SectionProps) {
+  const { hero, story } = content;
+  const { light, socket } = content.model.cables;
+
+  return (
+    <StoryMotion className={styles.story} aria-labelledby="hero-title">
+      <Container className={styles.hero}>
+        <p className={styles.eyebrow}>{hero.eyebrow}</p>
+        <h1 id="hero-title" className={styles.title}>
+          {hero.title}
+        </h1>
+        <p className={styles.lead}>{hero.lead}</p>
+        <div className={styles.actions}>
+          <Button href={APP_URL} size="lg" arrow>
+            {hero.primary}
+          </Button>
+          <Button href={`#${SECTION.how}`} size="lg" variant="secondary">
+            {hero.secondary}
+          </Button>
+        </div>
+        <ul className={styles.facts}>
+          {hero.facts.map((fact) => (
+            <li key={fact}>
+              <Icon name="check" size={18} />
+              {fact}
+            </li>
+          ))}
+        </ul>
+      </Container>
+
+      <div id={SECTION.how} className={styles.track} data-track>
+        <Container className={styles.viewport}>
+          {/* The navigator: the step in focus is marked, a click scrolls to a step */}
+          <nav className={styles.steps} aria-label={story.label}>
+            <ol>
+              {story.chapters.map((chapter, i) => (
+                <li key={chapter.label}>
+                  <a href={`#${SECTION.how}`} data-step={i + 1}>
+                    <span className={styles.stepNumber}>{number(i + 1)}</span>
+                    <span className={styles.stepLabel}>{chapter.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className={styles.stage} data-stage aria-hidden="true">
+            <div className={styles.sheet}>
+              <div className={styles.layer} data-part="design">
+                <DesignSheet rooms={content.figure} notes={story.sheet.notes} caption={story.sheet.caption} />
+              </div>
+              <ReadingLayer labels={story.reading} />
+              <div className={`${styles.layer} ${styles.model}`} data-part="model">
+                <ModelView alt={content.model.caption} />
+              </div>
+              <div className={`${styles.layer} ${styles.drawing}`} data-part="drawing">
+                <PlanFigure labels={content.figure} />
+              </div>
+              <div className={styles.callouts}>
+                <span className={styles.anchor} data-anchor="light" data-part="callout">
+                  <Callout group="QF1" kind="light" {...light} />
+                </span>
+                <span className={styles.anchor} data-anchor="socket" data-part="callout">
+                  <Callout group="QF3" kind="socket" {...socket} />
+                </span>
+              </div>
+
+              <div className={styles.file} data-part="file">
+                <Icon name="file" size={20} />
+                <span>{story.file}</span>
+                <span className={styles.progress}>
+                  <span data-part="file-progress" />
+                </span>
+              </div>
+              <ol className={styles.questions}>
+                {story.questions.map(({ q, a }) => (
+                  <li key={q} className={styles.question} data-part="question">
+                    <span>{q}</span>
+                    <b className={styles.answer} data-part="answer">
+                      {a}
+                    </b>
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.estimate} data-part="estimate">
+                <EstimateFigure labels={content.estimate} />
+              </div>
+            </div>
+          </div>
+        </Container>
+
+        <Container className={styles.captions}>
+          {story.chapters.map((chapter, i) => (
+            <article key={chapter.label} className={styles.caption} data-part="caption">
+              <div className={styles.captionHead}>
+                <p className={styles.eyebrow}>
+                  <span className={styles.chapterNumber}>{number(i + 1)}</span> {chapter.label}
+                </p>
+                <h2 className={styles.chapterTitle}>{chapter.title}</h2>
+              </div>
+              <p className={styles.chapterText}>{chapter.text}</p>
+            </article>
+          ))}
+        </Container>
+      </div>
+    </StoryMotion>
+  );
+}
