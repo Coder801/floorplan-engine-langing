@@ -3,43 +3,49 @@
  * var(--…) from here, so a theme is swapped by replacing src/theme/ (docs/development.md, "Темы").
  *
  * Light or dark follows the system, as in the Shtroba viewer: prefers-color-scheme, and
- * data-theme="light|dark" on <html> forces one (no switch on the page yet).
- * The palette follows the "Hoomah" architecture template (Figma Community, free): white and
- * warm-grey surfaces, near-black ink, an orange accent and amber markers; the header is dark
- * in both schemes.
+ * data-theme="light|dark" on <html> forces one (the header's ThemeToggle,
+ * src/theme/theme.ts).
+ * The colours are the Shtroba viewer's (../floorplan-engine/web/src/shared/styles/_tokens.scss):
+ * light is "vatman", cold white drafting paper with blue-black ink; dark is VS Code's
+ * "Dark 2026". Yellow marks the main action only, the red-orange pencil (blue in dark) is the
+ * accent; the header is dark in both schemes.
  */
 
 :root {
   /* Surfaces and text */
   --bg: #ffffff;
-  --surface: #f7f7f7;
-  --raise: #ebe8e5;
-  --text: #101010;
-  --muted: #383838;
-  --line: #dadada;
-  --line-strong: #878787;
+  --surface: #f5f7fa;
+  --raise: #ebeff4;
+  --text: #14213a;
+  --muted: #5a667e;
+  --line: #ccd4de;
+  --line-strong: #a9b3c2;
 
-  /* Accents: --accent for actions and wiring, --signal the electrical points on drawings,
+  /* The main action only: the product's marking yellow (--signal there) */
+  --action: #ffd400;
+  --action-hover: #f0c400;
+  --action-text: #14213a;
+  /* Accents: --accent for links, outlines and wiring (the product's --hl, the red-orange
+     pencil), --signal the electrical points on drawings (the product's --warn),
      --marker the diamond before eyebrows */
-  --accent: #ff814a;
-  --accent-hover: #f26a2e;
-  --accent-text: #101010;
-  --accent-soft: #ffede4;
-  --signal: #d98a00;
-  --signal-soft: #fff3db;
-  --marker: #ffc24b;
+  --accent: #e63c00;
+  --accent-text: #ffffff;
+  --accent-soft: #ffe7dc;
+  --signal: #8a5d00;
+  --signal-soft: #fdf1cf;
+  --marker: #ffd400;
 
-  /* The dark header bar */
-  --header-bg: #101010;
-  --header-text: #ffffff;
-  --header-muted: #878787;
+  /* The header bar: ink in light, the product's side panel in dark */
+  --header-bg: #14213a;
+  --header-text: #f5f7fa;
+  --header-muted: #8c9ab0;
 
   /* Drawing grids */
-  --grid: rgb(16 16 16 / 0.04);
-  --grid-major: rgb(16 16 16 / 0.08);
+  --grid: rgb(20 33 58 / 0.05);
+  --grid-major: rgb(20 33 58 / 0.1);
   /* The page's grid (global.css): fainter than a drawing's */
-  --paper-fine: rgb(16 16 16 / 0.025);
-  --paper-major: rgb(16 16 16 / 0.07);
+  --paper-fine: rgb(20 33 58 / 0.03);
+  --paper-major: rgb(20 33 58 / 0.08);
 
   /* The designer's sheet in the story: floor and furniture materials */
   --design-wood: #ecdcc6;
@@ -47,30 +53,32 @@
   --design-fabric: #d8cbbf;
   --design-plant: #b4c7a4;
 
-  --shadow: 0 1px 2px rgb(16 16 16 / 0.04), 0 12px 32px rgb(16 16 16 / 0.06);
+  --shadow: 0 1px 2px rgb(20 33 58 / 0.05), 0 12px 32px rgb(20 33 58 / 0.08);
   color-scheme: light;
 }
 
 /* Plain CSS has no mixins: the dark set is written twice (forced and by the system), keep the
    two equal — src/theme/theme.test.ts compares them. */
 :root[data-theme="dark"] {
-  --bg: #101010;
-  --surface: #191919;
-  --raise: #232323;
-  --text: #f7f7f7;
-  --muted: #b4b4b4;
-  --line: #2b2b2b;
-  --line-strong: #5a5a5a;
-  --accent: #ff814a;
-  --accent-hover: #ff9a6c;
-  --accent-text: #101010;
-  --accent-soft: #3a2318;
-  --signal: #ffc24b;
-  --signal-soft: #33280f;
-  --marker: #ffc24b;
-  --header-bg: #0a0a0a;
-  --header-text: #ffffff;
-  --header-muted: #878787;
+  --bg: #121314;
+  --surface: #191a1b;
+  --raise: #202122;
+  --text: #d4d4d4;
+  --muted: #8c8c8c;
+  --line: #2a2b2c;
+  --line-strong: #4a4d51;
+  --action: #ffd400;
+  --action-hover: #ffe04d;
+  --action-text: #121314;
+  --accent: #48a0c7;
+  --accent-text: #121314;
+  --accent-soft: #1d3946;
+  --signal: #e3b341;
+  --signal-soft: #33290f;
+  --marker: #ffd400;
+  --header-bg: #191a1b;
+  --header-text: #d4d4d4;
+  --header-muted: #8c8c8c;
   --grid: rgb(255 255 255 / 0.04);
   --grid-major: rgb(255 255 255 / 0.08);
   /* The page's grid (global.css): fainter than a drawing's */
@@ -86,23 +94,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101010;
-    --surface: #191919;
-    --raise: #232323;
-    --text: #f7f7f7;
-    --muted: #b4b4b4;
-    --line: #2b2b2b;
-    --line-strong: #5a5a5a;
-    --accent: #ff814a;
-    --accent-hover: #ff9a6c;
-    --accent-text: #101010;
-    --accent-soft: #3a2318;
-    --signal: #ffc24b;
-    --signal-soft: #33280f;
-    --marker: #ffc24b;
-    --header-bg: #0a0a0a;
-    --header-text: #ffffff;
-    --header-muted: #878787;
+    --bg: #121314;
+    --surface: #191a1b;
+    --raise: #202122;
+    --text: #d4d4d4;
+    --muted: #8c8c8c;
+    --line: #2a2b2c;
+    --line-strong: #4a4d51;
+    --action: #ffd400;
+    --action-hover: #ffe04d;
+    --action-text: #121314;
+    --accent: #48a0c7;
+    --accent-text: #121314;
+    --accent-soft: #1d3946;
+    --signal: #e3b341;
+    --signal-soft: #33290f;
+    --marker: #ffd400;
+    --header-bg: #191a1b;
+    --header-text: #d4d4d4;
+    --header-muted: #8c8c8c;
     --grid: rgb(255 255 255 / 0.04);
     --grid-major: rgb(255 255 255 / 0.08);
     /* The page's grid (global.css): fainter than a drawing's */

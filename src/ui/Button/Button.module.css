@@ -26,12 +26,12 @@
 }
 
 .primary {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--action);
+  color: var(--action-text);
 }
 
 .primary:hover {
-  background: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .secondary {
