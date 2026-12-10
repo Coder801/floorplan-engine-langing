@@ -63,25 +63,31 @@ export function Story({ content }: SectionProps) {
         </a>
       </Container>
 
+      {/* The navigator: the step in focus is marked, a click scrolls to a step. Sticky on its
+          own, over the cards, so a card leaving the screen slides under it. It sits outside the
+          track and, with script, the section lays out no box of its own (display: contents), so
+          it stays under the header past the story, until the footer. Its line runs from the
+          screen's left edge to its right: a lead-in before step 1 and a tail after step 6 */}
+      <div className={styles.stepsBar}>
+        <Container>
+          <nav className={styles.steps} aria-label={story.label}>
+            <span className={styles.edge} data-edge="lead" aria-hidden="true" />
+            <ol>
+              {story.chapters.map((chapter, i) => (
+                <li key={chapter.label}>
+                  <a href={`#${SECTION.how}`} data-step={i + 1}>
+                    <span className={styles.stepNumber}>{number(i + 1)}</span>
+                    <span className={styles.stepLabel}>{chapter.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <span className={styles.edge} data-edge="tail" aria-hidden="true" />
+          </nav>
+        </Container>
+      </div>
+
       <div id={SECTION.how} className={styles.track} data-track>
-        {/* The navigator: the step in focus is marked, a click scrolls to a step. Sticky on its
-            own, over the cards, so a card leaving the screen slides under it */}
-        <div className={styles.stepsBar}>
-          <Container>
-            <nav className={styles.steps} aria-label={story.label}>
-              <ol>
-                {story.chapters.map((chapter, i) => (
-                  <li key={chapter.label}>
-                    <a href={`#${SECTION.how}`} data-step={i + 1}>
-                      <span className={styles.stepNumber}>{number(i + 1)}</span>
-                      <span className={styles.stepLabel}>{chapter.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </Container>
-        </div>
         <Container className={styles.viewport}>
           <div className={styles.stage} data-stage aria-hidden="true">
             <div className={styles.sheet}>

@@ -204,8 +204,16 @@
    --stop (one scroll stop); a card is in focus — its chapter on the stage — when its slot's
    middle is at 75% of the screen. The story's scroll is 5 stops
    (StoryMotion uses the same 90% of a screen, so the card before has left the screen). */
+/* With script the section lays out no box (display: contents): the navigator's sticky range is
+   then the page's main, so it stays under the header past the story, until the footer. Anchors
+   on the page land under it, not behind it */
 .story[data-motion] {
+  display: contents;
+}
+
+:global(html):has(.story[data-motion]) {
   --steps-h: 48px;
+  scroll-padding-top: calc(var(--header-h) + var(--steps-h) + var(--space-4));
 }
 
 /* Its own formatting context: the captions' negative bottom margin shortens the track (where the
@@ -233,6 +241,8 @@
   z-index: 2;
   height: var(--steps-h);
   background: var(--bg);
+  /* cqw: the edges of the line reach the bar's (the screen's) edges */
+  container-type: inline-size;
 }
 
 .story[data-motion] .viewport {
@@ -316,6 +326,7 @@
 
 /* The navigator: six steps across the top, the one in focus marked */
 .story[data-motion] .steps {
+  position: relative;
   display: block;
 }
 
@@ -326,7 +337,8 @@
 }
 
 /* Each step's top edge is a piece of one progress bar: a track and its fill (--fill, 0–1, set
-   by StoryMotion as the story scrolls), so the six together show how far the story has gone */
+   by StoryMotion as the page scrolls). With the lead-in from the screen's left edge and the tail
+   to its right edge the eight show how far the page has gone */
 .steps a {
   position: relative;
   display: flex;
@@ -339,6 +351,24 @@
   transition: color 0.2s;
 }
 
+/* The lead-in and the tail: from the navigator's side to the screen's edge, a gap short */
+.edge {
+  position: absolute;
+  top: 0;
+  width: calc(50cqw - 50% - var(--space-2));
+  height: 3px;
+}
+
+.edge[data-edge="lead"] {
+  right: calc(100% + var(--space-2));
+}
+
+.edge[data-edge="tail"] {
+  left: calc(100% + var(--space-2));
+}
+
+.edge::before,
+.edge::after,
 .steps a::before,
 .steps a::after {
   content: "";
@@ -349,6 +379,7 @@
   background: var(--line);
 }
 
+.edge::after,
 .steps a::after {
   background: var(--accent);
   transform: scaleX(var(--fill, 0));

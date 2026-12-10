@@ -296,8 +296,13 @@ export function StoryMotion(props: ComponentProps<"section">) {
       if (!element || !track) return;
       element.setAttribute("data-motion", "");
       const steps = gsap.utils.toArray<HTMLAnchorElement>("[data-step]", element);
-      const header = () => parseFloat(getComputedStyle(element).getPropertyValue("--header-h")) || 0;
-      const pinned = () => `top ${header()}px`;
+      const lead = element.querySelector<HTMLElement>('[data-edge="lead"]');
+      const tail = element.querySelector<HTMLElement>('[data-edge="tail"]');
+      const footer = document.querySelector<HTMLElement>("footer");
+      const css = (name: string) => parseFloat(getComputedStyle(element).getPropertyValue(name)) || 0;
+      // The track starts under the navigator: the stage is pinned when the track's top reaches
+      // the navigator's bottom
+      const pinned = () => `top ${css("--header-h") + css("--steps-h")}px`;
 
       gsap.matchMedia().add(
         // matchMedia runs the setup only while some condition matches: "all" always does
@@ -308,17 +313,25 @@ export function StoryMotion(props: ComponentProps<"section">) {
 
           let intro: ScrollTrigger | null = null;
           let story: ScrollTrigger | null = null;
+          let after: ScrollTrigger | null = null;
+          let end: ScrollTrigger | null = null;
           // While the slider moves, the move drives the scene, not the scroll
           let sliding = false;
           const sync = () => {
             const time = (intro?.progress ?? 0) + (story?.progress ?? 0) * (CHAPTERS - 1);
             const active = time < 0.5 ? 0 : Math.round(time);
+            // The navigator is the page's progress, left to right: the lead-in fills while the
+            // first screen scrolls away (time 0 → 1), step n while the story goes from chapter n
+            // to n + 1, the last step from the last chapter to the footer, the tail over the footer
+            const fill = (bar: HTMLElement | null, value: number) =>
+              bar?.style.setProperty("--fill", String(gsap.utils.clamp(0, 1, value)));
+            fill(lead, intro?.progress ?? 0);
             steps.forEach((step, i) => {
               if (i + 1 === active) step.setAttribute("aria-current", "step");
               else step.removeAttribute("aria-current");
-              // The navigator is the story's progress: step i fills while time goes i → i + 1
-              step.style.setProperty("--fill", String(gsap.utils.clamp(0, 1, time - i)));
+              fill(step, i + 1 < CHAPTERS ? time - 1 - i : (after?.progress ?? 0));
             });
+            fill(tail, end?.progress ?? 0);
             if (reduce) tl.time(active);
             else if (!sliding)
               gsap.to(tl, {
@@ -345,6 +358,25 @@ export function StoryMotion(props: ComponentProps<"section">) {
             onUpdate: sync,
             onRefresh: sync,
           });
+          if (footer) {
+            // Past the story: from the last chapter until the footer shows on the screen's bottom
+            after = ScrollTrigger.create({
+              trigger: track,
+              start: () => story?.end ?? 0,
+              endTrigger: footer,
+              end: "top bottom",
+              onUpdate: sync,
+              onRefresh: sync,
+            });
+            // The footer: from its top on the screen's bottom to the end of the page
+            end = ScrollTrigger.create({
+              trigger: footer,
+              start: "top bottom",
+              end: "max",
+              onUpdate: sync,
+              onRefresh: sync,
+            });
+          }
           sync();
 
           // A chapter is where its card is in focus; the slider's stops are the first screen
