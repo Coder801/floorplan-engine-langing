@@ -205,12 +205,14 @@
   --measure-wide: 840px;
   --measure: 640px;
   --gutter: 16px;
-  --header-h: 80px;
+  /* Lower on a phone: the pinned story needs the screen's height */
+  --header-h: 64px;
 }
 
 @media (min-width: 720px) {
   :root {
     --gutter: 32px;
+    --header-h: 80px;
     --card-pad: var(--space-6);
     --card-pad-lg: var(--space-7);
   }
