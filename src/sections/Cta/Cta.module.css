@@ -31,3 +31,16 @@
 .copy p {
   color: var(--muted);
 }
+
+/* A phone: the card's padding shrinks and the button takes the whole width; its label does not
+   wrap, so at 320 px it would not fit beside the padding */
+@media (max-width: 599px) {
+  .panel {
+    padding: var(--card-pad);
+  }
+
+  .panel > a {
+    flex: 1 1 100%;
+    padding-inline: var(--space-4);
+  }
+}
