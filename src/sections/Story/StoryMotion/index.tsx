@@ -303,6 +303,8 @@ export function StoryMotion(props: ComponentProps<"section">) {
       // The track starts under the navigator: the stage is pinned when the track's top reaches
       // the navigator's bottom
       const pinned = () => `top ${css("--header-h") + css("--steps-h")}px`;
+      const caption = element.querySelector<HTMLElement>('[data-part="caption"]');
+      const stopLength = () => caption?.offsetHeight || 0.9 * window.innerHeight;
 
       gsap.matchMedia().add(
         // matchMedia runs the setup only while some condition matches: "all" always does
@@ -349,12 +351,14 @@ export function StoryMotion(props: ComponentProps<"section">) {
             onUpdate: sync,
             onRefresh: sync,
           });
-          // The stage is pinned (CSS sticky) and the cards pass over it: one stop per chapter
-          // (--stop in the CSS, 90% of a screen)
+          // The stage is pinned (CSS sticky) and the cards pass over it: one stop per chapter,
+          // a caption slot's height (--stop in the CSS, 90svh). Measured, not 0.9 × innerHeight:
+          // on a phone innerHeight grows as the address bar hides, while svh does not, and the
+          // cards would drift away from their scenes
           story = ScrollTrigger.create({
             trigger: track,
             start: pinned,
-            end: () => `+=${(CHAPTERS - 1) * 0.9 * window.innerHeight}`,
+            end: () => `+=${(CHAPTERS - 1) * stopLength()}`,
             onUpdate: sync,
             onRefresh: sync,
           });
