@@ -15,6 +15,9 @@ import { StoryMotion } from "./StoryMotion";
 
 const number = (index: number) => String(index).padStart(2, "0");
 
+/** Runs as the section is parsed: data-motion on the section (StoryMotion keeps it on) */
+const MOTION_SCRIPT = `document.currentScript.parentElement.setAttribute("data-motion","")`;
+
 // The first screen and the scroll story under it, as one section. The first screen is centred
 // copy filling the screen, the navigator on its bottom edge. Scrolling lifts the navigator up to
 // the header and pins it there with the stage under it: each stop of the scroll plays one chapter's scene — the design sheet
@@ -32,6 +35,10 @@ export function Story({ content }: SectionProps) {
 
   return (
     <StoryMotion className={styles.story} aria-labelledby="hero-title">
+      {/* The pinned layout from the first paint, not from hydration: switched on after it, the
+          first screen grew to the screen's height under the visitor's eyes and the stage jumped
+          down. Only with script, as before: without it the page stays a plain list */}
+      <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       <Container className={styles.hero}>
         <p className={styles.eyebrow}>{hero.eyebrow}</p>
         <h1 id="hero-title" className={styles.title}>

@@ -456,5 +456,6 @@ export function StoryMotion(props: ComponentProps<"section">) {
     { scope: root },
   );
 
-  return <section ref={root} {...props} />;
+  // data-motion is already on in the server's HTML by Story's inline script: not a mismatch
+  return <section ref={root} {...props} suppressHydrationWarning />;
 }
