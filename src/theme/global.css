@@ -52,6 +52,10 @@ body {
 
 /* The page lies on drawing paper: a grid behind everything, fading towards the edges. It is
    fixed and drifts up slower than the page scrolls, so the content floats over it.
+   The drift is a transform of a layer 600 px taller than the screen, and the fade is a still
+   layer over it (body::after), not a mask: so the browser only moves the grid's layer as the
+   page scrolls. A drifting background-position with a mask repainted the whole screen on
+   every frame of the scroll.
    Its vertical lines start at the content's left edge (Container: centred, or the gutter on a
    narrow screen), and the container is a whole number of major cells, so both edges of the
    content lie on major lines. A layer's percentage position is a share of (box − cell), hence
@@ -59,7 +63,9 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* lvh: as tall as the screen with the phone's address bar hidden; + the drift */
+  height: calc(100lvh + 600px);
   z-index: -1;
   pointer-events: none;
   background-image:
@@ -78,7 +84,17 @@ body::before {
     max(var(--gutter), 50% + (24px - var(--container)) / 2),
     max(var(--gutter), 50% + (24px - var(--container)) / 2);
   background-position-y: 0;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%);
+}
+
+/* The fade towards the screen's edges: the page's colour over the grid, still as it drifts.
+   The same ellipse a mask would cut, as paint: clear in the middle, opaque at the edges */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 35%, var(--bg) 100%);
 }
 
 @supports (animation-timeline: scroll()) {
@@ -86,6 +102,7 @@ body::before {
     body::before {
       animation: paper-drift linear both;
       animation-timeline: scroll(root);
+      will-change: transform;
     }
   }
 }
@@ -93,7 +110,7 @@ body::before {
 /* A whole number of major cells, so the grid does not jump. ui/Ruler drifts by the same */
 @keyframes paper-drift {
   to {
-    background-position-y: -600px;
+    transform: translateY(-600px);
   }
 }
 
