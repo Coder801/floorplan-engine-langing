@@ -19,47 +19,61 @@
   flex: none;
 }
 
+/* ——— The items: three panels, in the middle of the bar ——— */
+
 .nav {
   flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .nav ul {
   display: flex;
-  gap: var(--space-5);
+  gap: var(--space-2);
 }
 
-.nav :is(a, button) {
-  padding: 0;
+.nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 var(--space-3);
   border: 0;
+  border-radius: var(--radius-sm);
   background: none;
   cursor: pointer;
   font-family: inherit;
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--header-muted);
-  text-decoration: none;
+  transition: color 0.15s;
 }
 
-.nav :is(a, button):hover {
+.nav button:hover {
   color: var(--header-text);
 }
 
-.menuItems :is(a, button) {
-  font-size: var(--text-sm);
-  text-decoration: none;
+/* "Opens a sheet from below": quiet until the item is pointed at */
+.chevron {
+  flex: none;
+  opacity: 0.6;
+  transition: opacity 0.15s, transform 0.15s;
 }
 
-.menuItems :is(a, button):hover {
-  color: var(--accent);
+.nav button:hover .chevron {
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .tools {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin-left: auto;
 }
+
+/* ——— Sign in, and past the first screen the upload button in its place ——— */
 
 /* The secondary button recoloured for the dark bar (its own colours follow the page scheme) */
 .tools .signIn {
@@ -72,6 +86,30 @@
   color: var(--accent);
 }
 
+.tools .upload {
+  display: none;
+}
+
+/* PastHero marks the page once the first screen's buttons are gone */
+:global(html[data-past-hero]) .tools .signIn {
+  display: none;
+}
+
+:global(html[data-past-hero]) .tools .upload {
+  display: inline-flex;
+  animation: swap-in 0.25s ease-out;
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ——— Languages ——— */
+
+/* A row of codes: in the phone menu */
 .languages {
   display: flex;
   gap: var(--space-1);
@@ -94,6 +132,84 @@
   color: var(--header-text);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
+
+/* In the bar: the current language, and the three under it */
+.langMenu {
+  position: relative;
+}
+
+.langMenu summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--header-muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
+}
+
+.langMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.langMenu summary:hover,
+.langMenu[open] summary {
+  color: var(--header-text);
+}
+
+.langMenu summary svg {
+  transition: transform 0.15s;
+}
+
+.langMenu[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.langList {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  display: grid;
+  gap: var(--space-1);
+  min-width: 180px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.langList a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.langList a:hover {
+  color: var(--accent);
+}
+
+.langList a[aria-current] {
+  background: var(--raise);
+}
+
+.langCode {
+  width: 2ch;
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* ——— The phone menu ——— */
 
 .menu {
   display: none;
@@ -142,16 +258,33 @@
   gap: var(--space-1);
 }
 
-.menuItems li :is(a, button) {
-  display: block;
+.menuItems li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
   width: 100%;
   padding: var(--space-2) var(--space-3);
   border: 0;
   background: none;
   color: var(--text);
   font-family: inherit;
+  font-size: var(--text-sm);
   text-align: left;
   cursor: pointer;
+}
+
+.menuItems li button:hover {
+  color: var(--accent);
+}
+
+.menuItems .chevron {
+  color: var(--muted);
+}
+
+/* The languages and the theme in the menu: only where the bar has no room for them */
+.menuSettings {
+  display: none;
 }
 
 @media (max-width: 1023px) {
@@ -169,30 +302,15 @@
     gap: var(--space-2);
   }
 
-  /* The sign-in button stays in the hero and the CTA; the bar keeps languages and the menu */
+  /* The bar keeps the mark and the menu: sign-in and upload are on the first screen and the CTA */
   .tools > a {
     display: none;
   }
-}
 
-/* The narrowest phones (320 px): packed tighter */
-@media (max-width: 359px) {
-  .bar {
-    gap: var(--space-2);
+  :global(html[data-past-hero]) .tools .upload {
+    display: none;
   }
 
-  .tools {
-    gap: var(--space-1);
-  }
-
-}
-
-/* The languages and the theme in the menu: only where the bar has no room for them */
-.menuSettings {
-  display: none;
-}
-
-@media (max-width: 479px) {
   /* The mark alone: the name stays for screen readers */
   .home [data-name] {
     position: absolute;
@@ -203,7 +321,7 @@
     white-space: nowrap;
   }
 
-  .tools > :is(.languages, .theme) {
+  .tools > :is(.langMenu, .theme) {
     display: none;
   }
 
@@ -235,5 +353,22 @@
   .menuSettings .theme:hover {
     border-color: var(--accent);
     color: var(--accent);
+  }
+}
+
+/* The narrowest phones (320 px): packed tighter */
+@media (max-width: 359px) {
+  .bar {
+    gap: var(--space-2);
+  }
+
+  .tools {
+    gap: var(--space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-past-hero]) .tools .upload {
+    animation: none;
   }
 }

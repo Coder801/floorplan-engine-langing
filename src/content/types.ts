@@ -10,10 +10,9 @@ export type CableNote = { title: string; cable: string; route: string };
 
 export type Content = {
   meta: { title: string; description: string };
+  /** The header: the names of the panels it opens (PANELS), the sign-in and the menus. */
   nav: {
-    how: string;
     deliverables: string;
-    audiences: string;
     pricing: string;
     faq: string;
     signIn: string;

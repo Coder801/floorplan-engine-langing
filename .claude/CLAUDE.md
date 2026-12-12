@@ -85,7 +85,7 @@ Slash-команды: `/commit`, `/review`, `/release` (в `.claude/commands/`).
 - API Next сверяй с документацией его версии в `node_modules/next/dist/docs/`, а не по памяти:
   в 16-й много несовместимых изменений. `AGENTS.md` от `next dev` выключен (`agentRules: false`).
 - Компоненты — серверные. Клиентский (`"use client"`) — только если без него нельзя; сейчас это
-  `MobileMenu`, `ThemeToggle`, `Story/StoryMotion` (GSAP) и `Story/ModelView` (three.js, грузится лениво).
+  `MobileMenu`, `ThemeToggle`, `Header/PastHero`, `Panel/PanelGuard`, `Story/StoryMotion` (GSAP) и `Story/ModelView` (three.js, грузится лениво).
 - Цвета, шрифты, отступы, радиусы — только токены из `src/theme/tokens.css`. В модулях
   компонентов нет ни одного hex-цвета: на этом держится смена темы.
 - Компонент — папка `ИмяКомпонента/` с `index.tsx` и `ИмяКомпонента.module.css`.

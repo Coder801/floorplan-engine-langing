@@ -1,13 +1,16 @@
-import { APP_URL, SECTION } from "@/config/site";
-import { LOCALES } from "@/i18n/locales";
+import type { ReactNode } from "react";
+import { APP_URL } from "@/config/site";
+import { LOCALES, type Locale } from "@/i18n/locales";
 import { Button } from "@/ui/Button";
 import { Container } from "@/ui/Container";
+import { Icon } from "@/ui/Icon";
 import { Logo } from "@/ui/Logo";
 import { panelId } from "@/ui/Panel";
 import { PANELS } from "../panels";
 import type { SectionProps } from "../types";
 import styles from "./Header.module.css";
 import { MobileMenu } from "./MobileMenu";
+import { PastHero } from "./PastHero";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LANGUAGE = {
@@ -16,38 +19,34 @@ const LANGUAGE = {
   en: { short: "EN", name: "English" },
 } as const;
 
+// The open panel's item is marked: the panels are native popovers, so the state is in CSS
+// (:popover-open), one selector per panel. The colours are tokens: the bar is dark in both schemes
+const openItemCss = `${PANELS.map(({ id }) => `html:has(#${panelId(id)}:popover-open) [data-nav] [popovertarget="${panelId(id)}"]`).join(",\n")} {
+  color: var(--header-text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}`;
+
 export function Header({ content, locale }: SectionProps) {
   const { nav } = content;
-  // "How it works" is on the page; the rest open over it in panels (PANELS)
-  const items = (
-    <>
-      <li>
-        <a href={`#${SECTION.how}`}>{nav.how}</a>
-      </li>
-      {PANELS.map(({ id, label }) => (
-        <li key={id}>
-          <button type="button" popoverTarget={panelId(id)}>
-            {nav[label]}
-          </button>
-        </li>
-      ))}
-    </>
-  );
+  // Three items, all of them panels over the page; the story's step bar under the header is
+  // the way through the page itself. The chevron says "opens a sheet"
+  const items = PANELS.map(({ id, label }) => (
+    <li key={id}>
+      <button type="button" popoverTarget={panelId(id)}>
+        {nav[label]}
+        <Icon name="up" size={14} className={styles.chevron} />
+      </button>
+    </li>
+  ));
 
-  // Twice on the page: in the bar, and on a phone in the menu instead
-  const languages = (
+  // The codes in a row: in the phone menu, where there is room for all three
+  const languageRow = (
     <ul className={styles.languages} aria-label={nav.language}>
       {LOCALES.map((code) => (
         <li key={code}>
-          <a
-            href={`/${code}`}
-            hrefLang={code}
-            lang={code}
-            title={LANGUAGE[code].name}
-            aria-current={code === locale ? "true" : undefined}
-          >
+          <LanguageLink code={code} locale={locale}>
             {LANGUAGE[code].short}
-          </a>
+          </LanguageLink>
         </li>
       ))}
     </ul>
@@ -55,28 +54,54 @@ export function Header({ content, locale }: SectionProps) {
 
   return (
     <header className={styles.header}>
+      <PastHero />
+      <style>{openItemCss}</style>
       <Container className={styles.bar}>
         <a href={`/${locale}`} className={styles.home}>
           <Logo />
         </a>
-        <nav className={styles.nav} aria-label={nav.sections}>
+        <nav className={styles.nav} aria-label={nav.sections} data-nav>
           <ul>{items}</ul>
         </nav>
         <div className={styles.tools}>
-          {languages}
+          {/* The bar: the current language with a list of all three under it */}
+          <MobileMenu
+            className={styles.langMenu}
+            label={nav.language}
+            summary={
+              <>
+                <span lang={locale}>{LANGUAGE[locale].short}</span>
+                <Icon name="down" size={14} />
+              </>
+            }
+          >
+            <ul className={styles.langList}>
+              {LOCALES.map((code) => (
+                <li key={code}>
+                  <LanguageLink code={code} locale={locale}>
+                    <span className={styles.langCode}>{LANGUAGE[code].short}</span>
+                    {LANGUAGE[code].name}
+                  </LanguageLink>
+                </li>
+              ))}
+            </ul>
+          </MobileMenu>
           <ThemeToggle labels={content.theme} className={styles.theme} />
-          {/* Outlined, not filled: the filled accent pill is the hero's primary action */}
+          {/* "Sign in" while the first screen's buttons are in sight; past them the filled
+              upload button takes its place (PastHero) */}
           <Button href={APP_URL} variant="secondary" className={styles.signIn}>
             {nav.signIn}
           </Button>
-          {/* Phone: the section links and buttons fold into a menu; on the narrowest screens
-              (an iPhone) the languages and the theme go into it too, and the bar keeps only
-              the mark and the menu */}
+          <Button href={APP_URL} arrow className={styles.upload}>
+            {content.hero.primary}
+          </Button>
+          {/* Phone: the items fold into a menu; on the narrowest screens (an iPhone) the
+              languages and the theme go into it too, and the bar keeps only the mark and the menu */}
           <MobileMenu className={styles.menu} label={nav.sections}>
             <div className={styles.menuPanel}>
               <ul className={styles.menuItems}>{items}</ul>
               <div className={styles.menuSettings} data-keep-open>
-                {languages}
+                {languageRow}
                 <ThemeToggle labels={content.theme} className={styles.theme} />
               </div>
             </div>
@@ -84,5 +109,19 @@ export function Header({ content, locale }: SectionProps) {
         </div>
       </Container>
     </header>
+  );
+}
+
+function LanguageLink({ code, locale, children }: { code: Locale; locale: Locale; children: ReactNode }) {
+  return (
+    <a
+      href={`/${code}`}
+      hrefLang={code}
+      lang={code}
+      title={LANGUAGE[code].name}
+      aria-current={code === locale ? "true" : undefined}
+    >
+      {children}
+    </a>
   );
 }

@@ -7,10 +7,8 @@ export const en: Content = {
       "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. Free at launch: the project is analysed by software built by design engineers.",
   },
   nav: {
-    how: "How it works",
     deliverables: "What you get",
-    audiences: "Who it's for",
-    pricing: "Analysis",
+    pricing: "Pricing",
     faq: "FAQ",
     signIn: "Sign in",
     close: "Close",

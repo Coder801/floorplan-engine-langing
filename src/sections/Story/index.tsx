@@ -38,7 +38,8 @@ export function Story({ content }: SectionProps) {
           {hero.title}
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
-        <div className={styles.actions}>
+        {/* data-hero-actions: once they leave the screen, the header shows the upload button */}
+        <div className={styles.actions} data-hero-actions>
           <Button href={APP_URL} size="lg" arrow>
             {hero.primary}
           </Button>

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { isLocale } from "@/i18n/locales";
 import { Footer, Header, PANELS, SECTIONS } from "@/sections";
-import { Panel } from "@/ui/Panel";
+import { Panel, PanelGuard } from "@/ui/Panel";
 import { Ruler } from "@/ui/Ruler";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -19,9 +19,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         ))}
       </main>
       <Footer content={content} locale={lang} />
-      {PANELS.map(({ id, label, Section }) => (
+      <PanelGuard />
+      {PANELS.map(({ id, label, Sections }) => (
         <Panel key={id} section={id} label={content.nav[label]} close={content.nav.close}>
-          <Section content={content} locale={lang} />
+          {Sections.map((Section, index) => (
+            <Section key={index} content={content} locale={lang} />
+          ))}
         </Panel>
       ))}
     </>

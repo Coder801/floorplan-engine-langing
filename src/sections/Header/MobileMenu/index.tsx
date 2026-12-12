@@ -2,10 +2,21 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// The phone menu: <details> opens it without script; this only closes it after a link or a
-// panel button is chosen, on Escape and on a click outside. A control inside [data-keep-open]
-// (the theme button) leaves it open, so its effect is seen.
-export function MobileMenu({ className, label, children }: { className?: string; label: string; children: ReactNode }) {
+// A drop-down on <details>: the phone menu and the language menu. <details> opens it without
+// script; this only closes it after a link or a panel button is chosen, on Escape and on a click
+// outside. A control inside [data-keep-open] (the theme button) leaves it open, so its effect is
+// seen. Without `summary` the button is the three bars of a menu.
+export function MobileMenu({
+  className,
+  label,
+  summary,
+  children,
+}: {
+  className?: string;
+  label: string;
+  summary?: ReactNode;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -34,9 +45,7 @@ export function MobileMenu({ className, label, children }: { className?: string;
         if (target.closest("a, button") && ref.current) ref.current.open = false;
       }}
     >
-      <summary aria-label={label}>
-        <span />
-      </summary>
+      <summary aria-label={label}>{summary ?? <span />}</summary>
       {children}
     </details>
   );
