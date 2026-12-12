@@ -5,8 +5,10 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
+  /* How much of the page has loaded (splash.ts). Without script the mark shows whole */
+  --progress: 1;
   /* Without script: leave on its own (splash.ts gives up earlier, at SPLASH_MAX_MS) */
   animation: splash-fade 0.3s ease-out 4s forwards;
 }
@@ -22,8 +24,9 @@
   stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: square;
+  /* Drawn in along its path as the page loads */
   stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
+  stroke-dashoffset: calc(1 - var(--progress));
 }
 
 .letters {
@@ -31,13 +34,21 @@
   animation: splash-breathe 1.6s ease-in-out infinite;
 }
 
-/* Leaving: the corners are erased along their path, then the screen fades */
+/* Leaving: the background fades and the page shows; the mark flies onto the header's logo
+   (--fly-*, splash.ts), taking the bar's colour, and fades there */
 .splash[data-state="out"] {
-  animation: splash-fade 0.3s ease-out 0.55s forwards;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color 0.4s ease-out;
+  animation: splash-fade 0.2s ease-out 0.6s forwards;
 }
 
-.splash[data-state="out"] .corner {
-  animation: splash-erase 0.6s linear forwards;
+.splash[data-state="out"] .mark {
+  color: var(--header-text);
+  transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(var(--fly-s, 1));
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    color 0.6s ease-out;
 }
 
 .splash[data-state="out"] .letters {
@@ -47,12 +58,6 @@
 /* Seen earlier in this session */
 .splash[data-state="skip"] {
   display: none;
-}
-
-@keyframes splash-erase {
-  to {
-    stroke-dashoffset: -1;
-  }
 }
 
 @keyframes splash-fade {
@@ -68,10 +73,15 @@
   }
 }
 
+/* Reduced motion: no breathing and no flight; the splash only fades */
 @media (prefers-reduced-motion: reduce) {
-  .letters,
-  .splash[data-state="out"] .corner {
+  .letters {
     animation: none;
+  }
+
+  .splash[data-state="out"] .mark {
+    transform: none;
+    transition: none;
   }
 
   .splash[data-state="out"] {
