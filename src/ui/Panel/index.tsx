@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Icon } from "@/ui/Icon";
 import styles from "./Panel.module.css";
 
+export { PanelGuard } from "./PanelGuard";
+
 /** The id of the panel that holds a section: buttons open it with popovertarget. */
 export const panelId = (section: string) => `${section}-panel`;
 

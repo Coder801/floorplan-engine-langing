@@ -36,6 +36,10 @@
 }
 
 .panel::backdrop {
+  /* Under the header, which stays in sight and live while a panel is open (the panel itself is
+     already under it). ::backdrop inherits custom properties in current browsers; the fallback
+     is the phone's header height */
+  top: var(--header-h, 64px);
   background: transparent;
   backdrop-filter: blur(0);
   transition:
@@ -120,6 +124,11 @@
 .body > section {
   padding-top: var(--section-head);
   border: 0;
+}
+
+/* A panel may hold more than one section ("What you get" and "Who it is for"): a line between */
+.body > section + section {
+  border-top: 1px solid var(--line);
 }
 
 /* Its parts come up after the sheet, one after another */
