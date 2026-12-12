@@ -1,7 +1,14 @@
+/* The four principles in one block, like the story's cards: page ground, a hairline frame and
+   the shadow, so they read as one set off the grid */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
 }
 
 .item {
@@ -30,5 +37,6 @@
 @media (max-width: 559px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }

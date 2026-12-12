@@ -45,12 +45,12 @@
   color: var(--header-text);
 }
 
-.menu li :is(a, button) {
+.menuItems :is(a, button) {
   font-size: var(--text-sm);
   text-decoration: none;
 }
 
-.menu li :is(a, button):hover {
+.menuItems :is(a, button):hover {
   color: var(--accent);
 }
 
@@ -123,12 +123,11 @@
   box-shadow: 0 -5px 0 var(--header-text), 0 5px 0 var(--header-text);
 }
 
-.menu ul {
+.menuPanel {
   position: absolute;
   right: 0;
   top: calc(100% + var(--space-2));
   display: grid;
-  gap: var(--space-1);
   min-width: 220px;
   padding: var(--space-2);
   border: 1px solid var(--line);
@@ -138,7 +137,12 @@
   box-shadow: var(--shadow);
 }
 
-.menu li :is(a, button) {
+.menuItems {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.menuItems li :is(a, button) {
   display: block;
   width: 100%;
   padding: var(--space-2) var(--space-3);
@@ -171,7 +175,7 @@
   }
 }
 
-/* The narrowest phones (320 px): logo, languages, theme and menu fit only packed tighter */
+/* The narrowest phones (320 px): packed tighter */
 @media (max-width: 359px) {
   .bar {
     gap: var(--space-2);
@@ -181,11 +185,55 @@
     gap: var(--space-1);
   }
 
-  .languages {
-    gap: 0;
+}
+
+/* The languages and the theme in the menu: only where the bar has no room for them */
+.menuSettings {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  /* The mark alone: the name stays for screen readers */
+  .home [data-name] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .languages a {
-    padding-inline: 6px;
+  .tools > :is(.languages, .theme) {
+    display: none;
+  }
+
+  .menuSettings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding: var(--space-3) var(--space-3) var(--space-1);
+    border-top: 1px solid var(--line);
+  }
+
+  /* On the light menu sheet, not the dark bar */
+  .menuSettings .languages a {
+    color: var(--muted);
+  }
+
+  .menuSettings .languages a:hover,
+  .menuSettings .languages a[aria-current] {
+    color: var(--text);
+  }
+
+  .menuSettings .theme {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+
+  .menuSettings .theme:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }

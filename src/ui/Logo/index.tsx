@@ -18,7 +18,10 @@ export function Logo() {
           fill="currentColor"
         />
       </svg>
-      <span className={styles.name}>{BRAND}</span>
+      {/* data-name: a narrow header hides the name from sight, not from screen readers */}
+      <span className={styles.name} data-name>
+        {BRAND}
+      </span>
     </span>
   );
 }

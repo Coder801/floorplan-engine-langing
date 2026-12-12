@@ -34,6 +34,7 @@ export function Header({ content, locale }: SectionProps) {
     </>
   );
 
+  // Twice on the page: in the bar, and on a phone in the menu instead
   const languages = (
     <ul className={styles.languages} aria-label={nav.language}>
       {LOCALES.map((code) => (
@@ -63,14 +64,22 @@ export function Header({ content, locale }: SectionProps) {
         </nav>
         <div className={styles.tools}>
           {languages}
-          <ThemeToggle labels={content.theme} />
+          <ThemeToggle labels={content.theme} className={styles.theme} />
           {/* Outlined, not filled: the filled accent pill is the hero's primary action */}
           <Button href={APP_URL} variant="secondary" className={styles.signIn}>
             {nav.signIn}
           </Button>
-          {/* Phone: the section links and buttons fold into a menu */}
+          {/* Phone: the section links and buttons fold into a menu; on the narrowest screens
+              (an iPhone) the languages and the theme go into it too, and the bar keeps only
+              the mark and the menu */}
           <MobileMenu className={styles.menu} label={nav.sections}>
-            <ul>{items}</ul>
+            <div className={styles.menuPanel}>
+              <ul className={styles.menuItems}>{items}</ul>
+              <div className={styles.menuSettings} data-keep-open>
+                {languages}
+                <ThemeToggle labels={content.theme} className={styles.theme} />
+              </div>
+            </div>
           </MobileMenu>
         </div>
       </Container>

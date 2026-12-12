@@ -30,7 +30,7 @@ function storyTimeline(root: HTMLElement) {
   tl.fromTo(part("file"), { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0 }, 0.3)
     .fromTo(part("file-progress"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "none" }, 0.45);
 
-  // 2 — AI reads the sheet, the engineer checks. The scan line passes first; the walls and
+  // 2 — AI reads the sheet, the engine checks. The scan line passes first; the walls and
   // openings show behind it (a clip that follows the line); the points, tags and checks come
   // only once it has passed the whole sheet. All of it is over by 2, the chapter's own stop.
   const walls = one("read-walls")?.querySelectorAll("path") ?? [];
@@ -187,13 +187,25 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
     return null;
   };
 
+  // A panel over the page (ui/Panel, a popover) is open: the page stays put (its CSS locks the
+  // scroll) and every gesture belongs to the panel. Without this the slider would swallow the
+  // panel's own scroll and move the page under it: a script scroll ignores overflow: hidden
+  const covered = () => {
+    try {
+      return document.querySelector(":popover-open") !== null;
+    } catch {
+      // A browser without popovers has no panels open
+      return false;
+    }
+  };
+
   // The wheel: a gesture is a run of events without a QUIET gap; it moves one stop once it
   // has gone GESTURE pixels, and the rest of the run is spent
   let lastWheel = 0;
   let sum = 0;
   let spent = false;
   const onWheel = (event: WheelEvent) => {
-    if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+    if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX) || covered()) return;
     const now = performance.now();
     if (now - lastWheel > QUIET) {
       sum = 0;
@@ -224,7 +236,7 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
   };
   const onTouchMove = (event: TouchEvent) => {
     const y = event.touches[0]?.clientY;
-    if (touchY === null || y === undefined || event.touches.length > 1) return;
+    if (touchY === null || y === undefined || event.touches.length > 1 || covered()) return;
     const dy = touchY - y;
     const to = next(dy > 0 ? 1 : -1);
     if (to === null && !moving && !swiped) return;
@@ -236,7 +248,7 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
 
   // Arrows, Page Up/Down and Space; not while typing, nor Space on a button
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || covered()) return;
     let dir = KEYS[event.key];
     if (!dir) return;
     if (event.key === " " && event.shiftKey) dir = -1;
@@ -251,7 +263,7 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
 
   // A scroll that ended between stops settles on the nearest one
   const settle = () => {
-    if (moving) return;
+    if (moving || covered()) return;
     const y = window.scrollY;
     if (y > last() + NEAR) return;
     const list = stops();
@@ -303,8 +315,24 @@ export function StoryMotion(props: ComponentProps<"section">) {
       // The track starts under the navigator: the stage is pinned when the track's top reaches
       // the navigator's bottom
       const pinned = () => `top ${css("--header-h") + css("--steps-h")}px`;
-      const caption = element.querySelector<HTMLElement>('[data-part="caption"]');
+      const captions = gsap.utils.toArray<HTMLElement>('[data-part="caption"]', element);
+      const caption = captions[0];
       const stopLength = () => caption?.offsetHeight || 0.9 * window.innerHeight;
+
+      // Every card as tall as the tallest: each text gets the room left under its own head
+      // (--text-min; the phone layout uses it), so the heads stand at one place on every slide
+      const evenCards = () => {
+        const cards = captions.map((slot) => {
+          const [head, text] = Array.from(slot.children) as HTMLElement[];
+          text?.style.removeProperty("--text-min");
+          return { text, head: head?.offsetHeight ?? 0 };
+        });
+        const tallest = Math.max(...cards.map(({ text, head }) => head + (text?.offsetHeight ?? 0)));
+        cards.forEach(({ text, head }) => text?.style.setProperty("--text-min", `${tallest - head}px`));
+      };
+      evenCards();
+      void document.fonts?.ready.then(evenCards);
+      window.addEventListener("resize", evenCards);
 
       gsap.matchMedia().add(
         // matchMedia runs the setup only while some condition matches: "all" always does
@@ -414,7 +442,16 @@ export function StoryMotion(props: ComponentProps<"section">) {
           };
         },
       );
-      return () => element.removeAttribute("data-motion");
+      // The scroll cue goes once the page leaves its very top (CSS: data-scrolled)
+      const onScroll = () => element.toggleAttribute("data-scrolled", window.scrollY > 0);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        window.removeEventListener("resize", evenCards);
+        window.removeEventListener("scroll", onScroll);
+        element.removeAttribute("data-motion");
+        element.removeAttribute("data-scrolled");
+      };
     },
     { scope: root },
   );

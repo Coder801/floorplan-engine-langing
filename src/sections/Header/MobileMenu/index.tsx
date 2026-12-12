@@ -3,7 +3,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 // The phone menu: <details> opens it without script; this only closes it after a link or a
-// panel button is chosen, on Escape and on a click outside.
+// panel button is chosen, on Escape and on a click outside. A control inside [data-keep-open]
+// (the theme button) leaves it open, so its effect is seen.
 export function MobileMenu({ className, label, children }: { className?: string; label: string; children: ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -28,7 +29,9 @@ export function MobileMenu({ className, label, children }: { className?: string;
       ref={ref}
       className={className}
       onClick={(event) => {
-        if ((event.target as HTMLElement).closest("a, button") && ref.current) ref.current.open = false;
+        const target = event.target as HTMLElement;
+        if (target.closest("[data-keep-open]") && !target.closest("a")) return;
+        if (target.closest("a, button") && ref.current) ref.current.open = false;
       }}
     >
       <summary aria-label={label}>

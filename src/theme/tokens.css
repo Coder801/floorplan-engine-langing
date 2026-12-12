@@ -56,7 +56,10 @@
   --design-fabric: #d8cbbf;
   --design-plant: #b4c7a4;
 
-  --shadow: 0 1px 2px rgb(20 33 58 / 0.05), 0 12px 32px rgb(20 33 58 / 0.08);
+  /* Three layers: a contact edge, a near shade and a long soft one, so cards and sheets stand
+     off the white page */
+  --shadow: 0 1px 2px rgb(20 33 58 / 0.08), 0 4px 12px rgb(20 33 58 / 0.06),
+    0 18px 44px rgb(20 33 58 / 0.14);
   color-scheme: light;
 }
 

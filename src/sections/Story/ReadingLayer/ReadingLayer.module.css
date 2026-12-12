@@ -85,7 +85,7 @@
   opacity: 0;
 }
 
-/* The engineer's stamp in the sheet's corner */
+/* The "matched to the source" stamp in the sheet's corner */
 .stamp {
   position: absolute;
   right: var(--space-3);

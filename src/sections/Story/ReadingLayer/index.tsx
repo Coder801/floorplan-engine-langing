@@ -6,7 +6,7 @@ import styles from "./ReadingLayer.module.css";
 
 // What the reading takes out of the design sheet, laid over it: a scan line passes and the walls
 // and openings light up behind it, then the electrical points light up in the accent, a few of them get tags, and the
-// engineer's checks come after. The story's timeline drives every part (data-part); without
+// checks against the source come after. The story's timeline drives every part (data-part); without
 // script the layer stays hidden.
 
 // The tags, in plan units (../plan.ts), hung just inside the sheet so they never leave it: at the

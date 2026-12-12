@@ -4,7 +4,7 @@ export const en: Content = {
   meta: {
     title: "Drawings, estimate and scope of work from a design project",
     description:
-      "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. Free at launch: AI reads the project, a design engineer reviews the analysis.",
+      "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. Free at launch: the project is analysed by software built by design engineers.",
   },
   nav: {
     how: "How it works",
@@ -21,7 +21,7 @@ export const en: Content = {
   hero: {
     eyebrow: "Technical documentation for renovation",
     title: "From a design project to drawings and an estimate",
-    lead: "AI reads your design project, an engineer checks it — the crew works from a ready plan.",
+    lead: "Software built by design engineers reads your design project — the crew works from a ready plan.",
     primary: "Upload a project",
     secondary: "How it works",
     facts: ["Free at launch", "Analysis within 1 working day"],
@@ -34,12 +34,15 @@ export const en: Content = {
       {
         label: "Input",
         title: "One entry point — your design project",
-        text: "Half of the decisions usually get lost between the designer and the crew: the electrician recounts the points, the estimator guesses. We take the design project as the single source of truth: a vector PDF, a scan or photo of a drawing, a photo of the room with dimensions, or a text description.",
+        text: [
+          "Half of the decisions usually get lost between the designer and the crew: the electrician recounts the points, the estimator guesses.",
+          "We take the design project as the single source of truth: a vector PDF, a scan or photo of a drawing, a photo of the room with dimensions, or a text description.",
+        ],
       },
       {
         label: "Reading",
-        title: "AI reads, an engineer checks",
-        text: "AI takes the walls, openings and electrical points from the project. Our design engineer reviews the analysis against the source and helps get it right. Within one working day.",
+        title: "AI reads, the engine checks",
+        text: "AI takes the walls, openings and electrical points from the project, and the calculation engine checks them: the walls close and the dimensions agree. The rules of the analysis were written by design engineers from real sites. Within one working day.",
       },
       {
         label: "Questions",
@@ -65,7 +68,7 @@ export const en: Content = {
     sheet: {
       caption: "A sample design project sheet: furniture layout and finishes",
     },
-    reading: { wall: "Wall · 4 500", window: "Window · 2 100", socket: "Socket", checked: "Checked by an engineer" },
+    reading: { wall: "Wall · 4 500", window: "Window · 2 100", socket: "Socket", checked: "Matched to the source" },
     questions: [
       { q: "Ceiling height?", a: "2.70 m" },
       { q: "Where does the panel go?", a: "In the hall, by the door" },
@@ -180,16 +183,16 @@ export const en: Content = {
   pricing: {
     eyebrow: "Project analysis",
     title: "Free at launch",
-    lead: "For now, AI analyses every project under the eye of our design engineer. A paid version with editable files comes later.",
+    lead: "For now, the analysis is free. A paid version with editable files comes later.",
     plans: [
       {
         tag: "Now",
         name: "Free version",
         price: "Free",
-        text: "Upload the design project: AI analyses it, our engineer checks it and puts the set into your workspace.",
+        text: "Upload the design project: the software analyses it and puts the set into your workspace.",
         points: [
-          "A design engineer reviews the analysis",
-          "The engineer asks about what the project leaves out",
+          "Analysis rules written by design engineers",
+          "What the project leaves out, we ask in your workspace",
           "Sheets in the browser and in PDF, marked “free version”",
         ],
         timing: "Within 1 working day",
@@ -215,7 +218,7 @@ export const en: Content = {
     eyebrow: "Principles",
     title: "How we check the drawings",
     items: [
-      { title: "Dimensions only from the source", text: "Neither AI nor the engineer guesses by eye or counts tiles. No dimension means a question." },
+      { title: "Dimensions only from the source", text: "The software never guesses by eye or counts tiles. No dimension means a question." },
       { title: "We don't fudge numbers", text: "If the walls don't close, we show the gap and ask which dimension is wrong." },
       { title: "Assumptions are visible", text: "Anything not taken from the project is marked on the sheet and in the list of assumptions." },
       { title: "One model, every sheet", text: "Drawings and estimate are drawn by a calculation engine, not a neural network: one model, sheets that never disagree." },
@@ -231,11 +234,11 @@ export const en: Content = {
       },
       {
         q: "Does a neural network draw the drawings?",
-        a: "No. AI reads the design project and takes the dimensions, openings and points from it. The drawings, estimate and scope of work are built by a calculation engine that checks that the walls close and the dimensions agree. A design engineer reviews the analysis and points out what the project is missing.",
+        a: "No. AI reads the design project and takes the dimensions, openings and points from it. The drawings, estimate and scope of work are built by a calculation engine that checks that the walls close and the dimensions agree. The rules of the analysis were written by design engineers to take the routine off their own hands: carrying dimensions over, closing walls, measuring cable.",
       },
       {
         q: "Why use you if I can analyse the project with AI myself?",
-        a: "You can, and it will do for a rough idea. But our analysis has been worked out on dozens of real projects and tested with installers on site. It covers what a design project leaves out: breaker ratings by load and cable, RCDs per circuit, point heights from the floor, routes by the standards. A plain AI chat does not close the walls or measure cable along the routes; with us, a design engineer reviews the analysis.",
+        a: "You can, and it will do for a rough idea. But our analysis has been worked out on dozens of real projects and tested with installers on site. It covers what a design project leaves out: breaker ratings by load and cable, RCDs per circuit, point heights from the floor, routes by the standards. A plain AI chat does not close the walls or measure cable along the routes; our software was built by engineers to do exactly that.",
       },
       {
         q: "What files can I upload?",
@@ -247,7 +250,7 @@ export const en: Content = {
       },
       {
         q: "How long does the analysis take?",
-        a: "Up to one working day: AI analyses the project and our design engineer reviews it. You get an email when the set is ready.",
+        a: "Up to one working day. You get an email when the set is ready.",
       },
       {
         q: "What about personal data?",
@@ -259,7 +262,7 @@ export const en: Content = {
       },
       {
         q: "What if something is missing from the project?",
-        a: "We ask questions right in the project. You answer in your workspace, the engineer accepts the answer, AI puts it into the model, the engine checks it and the sheets are rebuilt.",
+        a: "We ask questions right in the project. You answer in your workspace, the answer goes into the model, the engine checks it and the sheets are rebuilt.",
       },
       {
         q: "What if I'm a studio?",
@@ -269,7 +272,7 @@ export const en: Content = {
   },
   cta: {
     title: "Send a design project, get a work plan",
-    text: "Free: AI analyses the project, an engineer checks it, within a working day.",
+    text: "Free: the software analyses the project within a working day.",
     button: "Upload a project",
   },
   footer: {

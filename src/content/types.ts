@@ -42,11 +42,11 @@ export type Content = {
     /** The uploaded file's name on the stage, in the first chapter. */
     file: string;
     /** In order: input, reading, questions, model, drawings, estimate. `label` is the short
-     *  name on the stage's step bar. */
-    chapters: { label: string; title: string; text: string }[];
+     *  name on the stage's step bar; `text` is one paragraph or a list of them. */
+    chapters: { label: string; title: string; text: string | readonly string[] }[];
     /** The illustrative design sheet: what it is. */
     sheet: { caption: string };
-    /** Tags of the reading on the sheet and the engineer's stamp. */
+    /** Tags of the reading on the sheet and the "matched to the source" stamp. */
     reading: { wall: string; window: string; socket: string; checked: string };
     /** Questions about what the design project does not say, with the answers. */
     questions: { q: string; a: string }[];

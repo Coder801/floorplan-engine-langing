@@ -95,7 +95,13 @@
   padding: var(--space-2);
   color: var(--muted);
   transform: translateX(-50%);
-  transition: color 0.2s;
+  transition: color 0.2s, opacity 0.3s, visibility 0.3s;
+}
+
+/* Gone as soon as the page is scrolled (data-scrolled, StoryMotion); back at the very top */
+.story[data-scrolled] .scrollCue {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .story[data-motion] .scrollCue:hover {
@@ -118,21 +124,17 @@
   margin: 6px auto 0;
   border-radius: 2px;
   background: currentColor;
-  animation: scroll-wheel 1.8s ease-in-out infinite;
+  animation: scroll-wheel 1.6s ease-in-out infinite;
 }
 
+/* Always shown: the wheel only travels down and back */
 @keyframes scroll-wheel {
-  0% {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  30% {
-    opacity: 1;
-  }
-  80%,
+  0%,
   100% {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
   }
 }
 
@@ -186,6 +188,10 @@
 
 .chapterTitle {
   font-size: var(--text-h2);
+}
+
+.chapterText p + p {
+  margin-top: var(--space-3);
 }
 
 .chapterText {
@@ -300,12 +306,17 @@
 .story[data-motion] .captionHead {
   padding: var(--card-pad) var(--card-pad) var(--space-3);
   border-top: 1px solid var(--line);
+  /* One card in two boxes: each casts the shadow, clipped where they meet, so neither shades
+     the other */
+  box-shadow: var(--shadow);
+  clip-path: inset(-64px -64px 0 -64px);
 }
 
 .story[data-motion] .chapterText {
   padding: 0 var(--card-pad) var(--card-pad);
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow);
+  clip-path: inset(0 -64px -64px -64px);
   font-size: var(--text-md);
 }
 
@@ -546,26 +557,11 @@
     place-items: start center;
   }
 
-  /* No room for six names: numbers, and the name of the step in focus, which takes more room */
-  .steps ol {
-    display: flex;
-  }
-
-  .steps li {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .steps li:has([aria-current]) {
-    flex-grow: 2.6;
-  }
-
+  /* No room for six names: the numbers, and the name of the step in focus. The steps keep
+     equal widths: they are the progress bar's pieces, and a piece that widened with the step
+     in focus would make the whole bar jump at every chapter */
   .steps a:not([aria-current]) .stepLabel {
     display: none;
-  }
-
-  .stepLabel {
-    overflow: visible;
   }
 }
 
@@ -637,6 +633,17 @@
   .story[data-motion] .caption {
     align-content: end;
     padding-bottom: calc(var(--stop) / 2 - 25svh + var(--space-4));
+  }
+
+  /* Every card as tall as the tallest (--text-min, measured by StoryMotion), so the chapter's
+     head stands at the same place on every slide, not higher or lower with the text's length */
+  .story[data-motion] .chapterText {
+    min-height: var(--text-min, 0);
+  }
+
+  /* No room for names on a phone: the card under the stage names its chapter */
+  .stepLabel {
+    display: none;
   }
 
   /* As wide as the sheet allows: the table's rows do not wrap */

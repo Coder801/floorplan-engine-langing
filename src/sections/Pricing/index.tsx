@@ -6,7 +6,7 @@ import { SectionHeader } from "@/ui/SectionHeader";
 import type { SectionProps } from "../types";
 import styles from "./Pricing.module.css";
 
-// The launch plans: the free version (analysis by an engineer) and the paid one that comes later.
+// The launch plans: the free version and the paid one that comes later.
 // No numbers here: the paid price is not set yet. A plan without timing or cta is not launched.
 export function Pricing({ content }: SectionProps) {
   const { pricing } = content;

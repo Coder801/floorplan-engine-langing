@@ -146,7 +146,11 @@ export function Story({ content }: SectionProps) {
                 </p>
                 <h2 className={styles.chapterTitle}>{chapter.title}</h2>
               </div>
-              <p className={styles.chapterText}>{chapter.text}</p>
+              <div className={styles.chapterText}>
+                {(typeof chapter.text === "string" ? [chapter.text] : chapter.text).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </article>
           ))}
         </Container>
