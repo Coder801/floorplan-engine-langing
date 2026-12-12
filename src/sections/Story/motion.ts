@@ -18,7 +18,14 @@ export function onModelChange(callback: (() => void) | null) {
   draw = callback ?? (() => {});
 }
 
-/** The timeline moved the model: draw a frame (the canvas draws on demand only). */
+// The values of the frame drawn last
+let drawn = { ...model };
+
+/** The timeline moved: draw a frame (the canvas draws on demand only), but only if the model
+ *  itself moved. The timeline updates on every frame of every chapter, and the model stands
+ *  still in most of them (hidden, or held): redrawing it there cost a full WebGL frame each. */
 export function modelChanged() {
+  if (model.rise === drawn.rise && model.tilt === drawn.tilt && model.wires === drawn.wires) return;
+  drawn = { ...model };
   draw();
 }
