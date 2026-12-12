@@ -232,13 +232,20 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
   let swiped = false;
   const onTouchStart = (event: TouchEvent) => {
     touchY = event.touches.length === 1 ? (event.touches[0]?.clientY ?? null) : null;
+    touching = true;
     swiped = false;
   };
   const onTouchMove = (event: TouchEvent) => {
     const y = event.touches[0]?.clientY;
     if (touchY === null || y === undefined || event.touches.length > 1 || covered()) return;
     const dy = touchY - y;
-    const to = next(dy > 0 ? 1 : -1);
+    const dir = dy > 0 ? 1 : -1;
+    let to = next(dir);
+    // Back up from below: a swipe up within a screen under the last chapter lands on it. Left
+    // to the browser, the fling's inertia carries the page past the last chapter, and it
+    // settles on a stop only once the inertia has died down, seconds later
+    const at = window.scrollY;
+    if (to === null && dir < 0 && at > last() + NEAR && at - last() < window.innerHeight) to = lastIndex();
     if (to === null && !moving && !swiped) return;
     if (event.cancelable) event.preventDefault();
     if (moving || swiped || to === null || Math.abs(dy) < GESTURE) return;
@@ -261,6 +268,20 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
     if (!moving && to !== null) go(to);
   };
 
+  // A fling's inertia, after the finger has left: crossing the last chapter upwards, the page
+  // lands on it at once instead of drifting on into the story and settling seconds later
+  let touching = false;
+  let lastY = window.scrollY;
+  const onTouchEnd = (event: TouchEvent) => {
+    touching = event.touches.length > 0;
+  };
+  const onScroll = () => {
+    const y = window.scrollY;
+    const crossed = lastY > last() + NEAR && y <= last() + NEAR;
+    lastY = y;
+    if (crossed && !moving && !touching && !covered() && touchY !== null) go(lastIndex());
+  };
+
   // A scroll that ended between stops settles on the nearest one
   const settle = () => {
     if (moving || covered()) return;
@@ -280,6 +301,9 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
   window.addEventListener("wheel", onWheel, active);
   window.addEventListener("touchstart", onTouchStart, { passive: true });
   window.addEventListener("touchmove", onTouchMove, active);
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("keydown", onKeyDown);
   ScrollTrigger.addEventListener("scrollEnd", settle);
   return {
@@ -288,6 +312,9 @@ function storySlider(stops: () => number[], reduce: boolean, onMove: (index: num
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
       ScrollTrigger.removeEventListener("scrollEnd", settle);
       kill();
