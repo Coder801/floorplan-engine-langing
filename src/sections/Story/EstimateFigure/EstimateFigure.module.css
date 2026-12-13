@@ -17,7 +17,7 @@
   padding: var(--space-3) var(--space-4) var(--space-4);
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-2);
   /* Offsets, not a transform: the story's motion animates the transform */
   position: relative;
   left: calc((var(--count) - 1 - var(--depth)) * var(--step-x));

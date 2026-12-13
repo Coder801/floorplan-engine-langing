@@ -13,8 +13,9 @@
   padding: var(--card-pad);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
+  /* No shadow: the plans lie on the panel's sheet, which already floats; the strong border
+     frames them */
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .plan > a {
@@ -33,7 +34,7 @@
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .head h3 {

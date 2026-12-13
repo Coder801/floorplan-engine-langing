@@ -20,7 +20,8 @@
 
 .copy {
   display: grid;
-  gap: var(--space-3);
+  /* Title to text as under a section's header */
+  gap: var(--space-4);
   max-width: var(--measure);
 }
 
@@ -29,7 +30,7 @@
 }
 
 .copy p {
-  color: var(--muted);
+  color: var(--accent-soft-muted);
 }
 
 /* A phone: the card's padding shrinks and the button takes the whole width; its label does not

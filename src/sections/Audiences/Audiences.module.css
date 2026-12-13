@@ -16,6 +16,8 @@
 
 .card > a {
   justify-self: start;
+  /* The button stands off the list as in a pricing card (--space-5), not at the rows' gap */
+  margin-top: var(--space-2);
 }
 
 .tag {
@@ -30,7 +32,7 @@
 
 .studio .tag {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .home .tag {

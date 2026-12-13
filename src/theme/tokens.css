@@ -24,6 +24,8 @@
   /* The main action only: the product's marking yellow (--signal there) */
   --action: #ffd400;
   --action-hover: #f0c400;
+  /* Pressed: a step darker than hover, so a tap shows */
+  --action-press: #dcb300;
   --action-text: #14213a;
   /* Accents: --accent for links, outlines and wiring (the product's --hl, the red-orange
      pencil), --signal the electrical points on drawings (the product's --warn),
@@ -31,6 +33,11 @@
   --accent: #e63c00;
   --accent-text: #ffffff;
   --accent-soft: #ffe7dc;
+  /* Accent-coloured text (tags, hovers, numbers): darker than --accent, which stays for lines,
+     fills and icons, so small text keeps 4.5:1 on --bg, --surface and --accent-soft */
+  --accent-ink: #c43400;
+  /* Secondary text on --accent-soft (the closing call to action) */
+  --accent-soft-muted: var(--muted);
   --signal: #8a5d00;
   --signal-soft: #fdf1cf;
   --marker: #ffd400;
@@ -42,6 +49,10 @@
   --header-bg: #14213a;
   --header-text: #f5f7fa;
   --header-muted: #8c9ab0;
+  /* Whatever floats over the page: the story's cards, questions and file, the panel's sheet,
+     the header's drop-downs. In light it is the page's white; in dark a step lighter than the
+     page, since a shadow alone does not show on a dark ground */
+  --elevated: var(--bg);
 
   /* Drawing grids */
   --grid: rgb(20 33 58 / 0.05);
@@ -56,10 +67,14 @@
   --design-fabric: #d8cbbf;
   --design-plant: #b4c7a4;
 
-  /* Three layers: a contact edge, a near shade and a long soft one, so cards and sheets stand
-     off the white page */
-  --shadow: 0 1px 2px rgb(20 33 58 / 0.08), 0 4px 12px rgb(20 33 58 / 0.06),
+  /* Elevation, three steps. 1 — cards that lie on the page (principles, pricing, the story's
+     sheet): a contact edge and a near shade. 2 — what floats over content (the story's cards,
+     questions, the file, drop-downs): plus a long soft shade. Sheet — the panel rising from the
+     bottom edge: cast upwards */
+  --shadow-1: 0 1px 2px rgb(20 33 58 / 0.08), 0 4px 12px rgb(20 33 58 / 0.06);
+  --shadow-2: 0 1px 2px rgb(20 33 58 / 0.08), 0 4px 12px rgb(20 33 58 / 0.06),
     0 18px 44px rgb(20 33 58 / 0.14);
+  --shadow-sheet: 0 -1px 2px rgb(20 33 58 / 0.06), 0 -16px 48px rgb(20 33 58 / 0.16);
   color-scheme: light;
 }
 
@@ -75,10 +90,13 @@
   --line-strong: #4a4d51;
   --action: #ffd400;
   --action-hover: #ffe04d;
+  --action-press: #f0c400;
   --action-text: #121314;
   --accent: #48a0c7;
   --accent-text: #121314;
   --accent-soft: #1d3946;
+  --accent-ink: #5cb0d6;
+  --accent-soft-muted: var(--text);
   --signal: #e3b341;
   --signal-soft: #33290f;
   --marker: #ffd400;
@@ -86,6 +104,7 @@
   --header-bg: #191a1b;
   --header-text: #d4d4d4;
   --header-muted: #8c8c8c;
+  --elevated: #202122;
   --grid: rgb(255 255 255 / 0.04);
   --grid-major: rgb(255 255 255 / 0.08);
   /* The page's grid (global.css): fainter than a drawing's */
@@ -95,7 +114,10 @@
   --design-tile: #2a2f32;
   --design-fabric: #3d352f;
   --design-plant: #34412e;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+  /* A hairline light ring: on a dark ground the edge, not the shade, lifts what floats */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.06), 0 -16px 48px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
 
@@ -110,10 +132,13 @@
     --line-strong: #4a4d51;
     --action: #ffd400;
     --action-hover: #ffe04d;
+    --action-press: #f0c400;
     --action-text: #121314;
     --accent: #48a0c7;
     --accent-text: #121314;
     --accent-soft: #1d3946;
+    --accent-ink: #5cb0d6;
+    --accent-soft-muted: var(--text);
     --signal: #e3b341;
     --signal-soft: #33290f;
     --marker: #ffd400;
@@ -121,6 +146,7 @@
     --header-bg: #191a1b;
     --header-text: #d4d4d4;
     --header-muted: #8c8c8c;
+    --elevated: #202122;
     --grid: rgb(255 255 255 / 0.04);
     --grid-major: rgb(255 255 255 / 0.08);
     /* The page's grid (global.css): fainter than a drawing's */
@@ -130,7 +156,10 @@
     --design-tile: #2a2f32;
     --design-fabric: #3d352f;
     --design-plant: #34412e;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.3);
+    /* A hairline light ring: on a dark ground the edge, not the shade, lifts what floats */
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
+    --shadow-2: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.45);
+    --shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.06), 0 -16px 48px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
 }
@@ -150,6 +179,8 @@
   --text-sm: 16px;
   --text-md: 18px;
   --text-lg: 22px;
+  /* The brand name beside the mark (ui/Logo) */
+  --text-logo: 20px;
   --text-lead: clamp(20px, 0.6vw + 16px, 26px);
   --text-h3: 28px;
   --text-h2: clamp(32px, 2.4vw + 18px, 52px);
@@ -188,6 +219,8 @@
   --radius: 0;
   --radius-lg: 0;
   --radius-pill: 999px;
+  /* The panel's sheet: its top corners only */
+  --radius-sheet: 8px;
 
   /* Callouts over the 3D screenshot: it is dark in both schemes, so these are too. Wire
      colours as in the Shtroba viewer: lighting warm yellow, sockets neutral grey. */
@@ -204,6 +237,19 @@
   --backdrop: rgb(10 10 10 / 0.45);
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
+  /* Motion. Fast — colours and borders on hover; base — small moves (a chevron, a press, a
+     swap, an answer opening); sheet — the panel and its backdrop. Shortened to nothing under
+     prefers-reduced-motion (below) */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-sheet: 600ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  /* A pressed control sinks; a button's arrow leans forward on hover */
+  --press-shift: 1px;
+  --nudge: 2px;
+  /* The current item's mark: a line under it (the header's items and languages) */
+  --mark-current: inset 0 -2px 0 var(--accent);
+
   /* Widths. The container is 10 major cells of the page grid (global.css: 120 px), and the grid
      starts at its left edge, so the content's edges lie on grid lines; --narrow is 8 cells,
      centred in the container it is a cell in from each side. */
@@ -215,6 +261,18 @@
   --gutter: 16px;
   /* Lower on a phone: the pinned story needs the screen's height */
   --header-h: 64px;
+}
+
+/* No motion: transitions end at once (a hair above 0, so transitionend and the panel's
+   display: allow-discrete still fire) and controls do not move when pressed or hovered */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-sheet: 0.01ms;
+    --press-shift: 0px;
+    --nudge: 0px;
+  }
 }
 
 @media (min-width: 720px) {
