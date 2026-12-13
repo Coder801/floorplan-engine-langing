@@ -237,6 +237,10 @@ export const en: Content = {
         a: "Up to one working day. We'll email you.",
       },
       {
+        q: "Do I need a password?",
+        a: "No. You sign in with a one-time code sent to your email, or through Telegram. We don't ask for your name or address: only an email or the phone from Telegram, for signing in and project emails.",
+      },
+      {
         q: "What about personal data?",
         a: "Better remove names, phones and the address before uploading. We don't carry them into the drawings or estimate.",
       },
