@@ -190,13 +190,10 @@
   font-size: var(--text-h2);
 }
 
-.chapterText p + p {
-  margin-top: var(--space-3);
-}
-
 .chapterText {
-  /* Level with the title: the eyebrow's line (16 px text, 24 px line) and the head's gap */
-  padding-top: calc(var(--space-5) + var(--space-3));
+  /* Level with the title: the eyebrow's line (--text-md: 18 px text, 28 px line) and the
+     head's gap */
+  padding-top: calc(var(--space-5) + var(--space-1) + var(--space-3));
   font-size: var(--text-lead);
   font-weight: 500;
   color: var(--muted);
@@ -321,7 +318,7 @@
 }
 
 .story[data-motion] .chapterTitle {
-  font-size: clamp(24px, 1.4vw + 14px, 34px);
+  font-size: var(--text-chapter);
 }
 
 /* Wide: the sheet moves right, the cards pass over its left side */
@@ -589,7 +586,7 @@
   }
 
   .sheet {
-    --text-callout: 10px;
+    --text-callout: var(--text-3xs);
   }
 
   /* Two cards do not fit side by side on a phone sheet: the socket line keeps only its dot */
@@ -599,16 +596,16 @@
 
   .file {
     min-width: 0;
-    font-size: 10px;
+    font-size: var(--text-3xs);
   }
 
   .question {
     padding: var(--space-1) var(--space-2);
-    font-size: 11px;
+    font-size: var(--text-2xs);
   }
 
   .answer {
-    font-size: 10px;
+    font-size: var(--text-3xs);
   }
 
   /* Inline, so a wrapped eyebrow keeps its marker at the first line, not off to the side */
@@ -686,6 +683,6 @@
   }
 
   .story[data-motion] .chapterTitle {
-    font-size: 20px;
+    font-size: var(--text-lg);
   }
 }

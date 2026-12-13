@@ -143,6 +143,9 @@
   --font-logo: var(--font-brand), var(--font-body);
 
   /* Type scale: fluid headings, fixed body. Headings are light (400), as in the template. */
+  /* Labels on the story's phone-sized sheet: small because the drawing is */
+  --text-3xs: 10px;
+  --text-2xs: 11px;
   --text-xs: 13px;
   --text-sm: 16px;
   --text-md: 18px;
@@ -150,7 +153,9 @@
   --text-lead: clamp(20px, 0.6vw + 16px, 26px);
   --text-h3: 28px;
   --text-h2: clamp(32px, 2.4vw + 18px, 52px);
-  --text-h1: clamp(40px, 4vw + 20px, 84px);
+  --text-h1: clamp(40px, 4vw + 18px, 80px);
+  /* A story chapter's title over the pinned stage: from --text-h3 at 960 px up */
+  --text-chapter: clamp(28px, 1.4vw + 16px, 36px);
   /* The hero title: a short line, smaller than h1 so the drawing fits the first screen */
   --text-hero: clamp(34px, 2.4vw + 20px, 60px);
 
@@ -193,7 +198,7 @@
   --callout-muted: #a8a8a8;
   --callout-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
   --radius-callout: 8px;
-  --text-callout: 14px;
+  --text-callout: 13px;
 
   /* Sections over the page (ui/Panel): the dimmed page behind and the sheet's motion */
   --backdrop: rgb(10 10 10 / 0.45);

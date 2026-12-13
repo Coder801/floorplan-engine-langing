@@ -41,8 +41,8 @@ export type Content = {
     /** The uploaded file's name on the stage, in the first chapter. */
     file: string;
     /** In order: input, reading, questions, model, drawings, estimate. `label` is the short
-     *  name on the stage's step bar; `text` is one paragraph or a list of them. */
-    chapters: { label: string; title: string; text: string | readonly string[] }[];
+     *  name on the stage's step bar; `text` is one short paragraph. */
+    chapters: { label: string; title: string; text: string }[];
     /** The illustrative design sheet: what it is. */
     sheet: { caption: string };
     /** Tags of the reading on the sheet and the "matched to the source" stamp. */
