@@ -10,7 +10,21 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* The arrow leans forward on hover: "this takes you on" */
+.button svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Pressed: the button sinks a pixel (the primary one also darkens) */
+.button:active {
+  transform: translateY(var(--press-shift));
 }
 
 .md {
@@ -30,8 +44,8 @@
   color: var(--action-text);
 }
 
-.primary:hover {
-  background: var(--action-hover);
+.primary:active {
+  background: var(--action-press);
 }
 
 .secondary {
@@ -40,15 +54,34 @@
   color: var(--text);
 }
 
-.secondary:hover {
+.secondary:active {
   border-color: var(--accent);
-  color: var(--accent);
 }
 
 .ghost {
   color: var(--text);
 }
 
-.ghost:hover {
-  color: var(--accent);
+/* Hover only where there is a pointer: on a touch screen it would stick after the tap */
+@media (hover: hover) {
+  .button:hover svg {
+    transform: translateX(var(--nudge));
+  }
+
+  .primary:hover {
+    background: var(--action-hover);
+  }
+
+  .primary:active {
+    background: var(--action-press);
+  }
+
+  .secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .ghost:hover {
+    color: var(--accent-ink);
+  }
 }

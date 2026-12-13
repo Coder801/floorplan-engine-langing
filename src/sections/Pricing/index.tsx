@@ -43,7 +43,7 @@ export function Pricing({ content }: SectionProps) {
               </p>
             )}
             {plan.cta && (
-              <Button href={APP_URL} variant="secondary" arrow>
+              <Button href={APP_URL} arrow>
                 {plan.cta}
               </Button>
             )}

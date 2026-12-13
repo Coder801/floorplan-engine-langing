@@ -11,11 +11,29 @@
   background: none;
   color: var(--header-text);
   cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.toggle:hover {
+/* As the header's sign-in: the ring takes the accent, the icon keeps the bar's colour */
+.toggle:active {
   border-color: var(--accent);
-  color: var(--accent);
+  transform: translateY(var(--press-shift));
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* A finger, not a pointer: 44 px */
+@media (max-width: 1023px), (pointer: coarse) {
+  .toggle {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 /* Only the current choice shows; display: none also hides the others from screen readers */

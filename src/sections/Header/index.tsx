@@ -20,15 +20,16 @@ const LANGUAGE = {
 } as const;
 
 // The open panel's item is marked: the panels are native popovers, so the state is in CSS
-// (:popover-open), one selector per panel. The colours are tokens: the bar is dark in both schemes
+// (:popover-open), one selector per panel. The mark is the token the current language uses too
+// (--mark-current, as .languages a[aria-current]); the bar is dark in both schemes
 const openItemCss = `${PANELS.map(({ id }) => `html:has(#${panelId(id)}:popover-open) [data-nav] [popovertarget="${panelId(id)}"]`).join(",\n")} {
   color: var(--header-text);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: var(--mark-current);
 }`;
 
 export function Header({ content, locale }: SectionProps) {
   const { nav } = content;
-  // Three items, all of them panels over the page; the story's step bar under the header is
+  // Four items, all of them panels over the page; the story's step bar under the header is
   // the way through the page itself. The chevron says "opens a sheet"
   const items = PANELS.map(({ id, label }) => (
     <li key={id}>
@@ -89,21 +90,20 @@ export function Header({ content, locale }: SectionProps) {
           <ThemeToggle labels={content.theme} className={styles.theme} />
           {/* "Sign in" while the first screen's buttons are in sight; past them the filled
               upload button takes its place (PastHero) */}
-          <Button href={APP_URL} variant="secondary" className={styles.signIn}>
-            {nav.signIn}
-          </Button>
-          <Button href={APP_URL} arrow className={styles.upload}>
-            {content.hero.primary}
-          </Button>
+          <div className={styles.account}>
+            <Button href={APP_URL} variant="secondary" className={styles.signIn}>
+              {nav.signIn}
+            </Button>
+            <Button href={APP_URL} arrow className={styles.upload}>
+              {content.hero.primary}
+            </Button>
+          </div>
           {/* Phone: the items fold into a menu; on the narrowest screens (an iPhone) the
-              languages and the theme go into it too, and the bar keeps only the mark and the menu */}
+              languages go into it too, and the bar keeps the logo, the theme and the menu */}
           <MobileMenu className={styles.menu} label={nav.sections}>
             <div className={styles.menuPanel}>
               <ul className={styles.menuItems}>{items}</ul>
-              <div className={styles.menuSettings} data-keep-open>
-                {languageRow}
-                <ThemeToggle labels={content.theme} className={styles.theme} />
-              </div>
+              <div className={styles.menuSettings}>{languageRow}</div>
             </div>
           </MobileMenu>
         </div>

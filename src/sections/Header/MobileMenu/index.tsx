@@ -4,8 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 // A drop-down on <details>: the phone menu and the language menu. <details> opens it without
 // script; this only closes it after a link or a panel button is chosen, on Escape and on a click
-// outside. A control inside [data-keep-open] (the theme button) leaves it open, so its effect is
-// seen. Without `summary` the button is the three bars of a menu.
+// outside. Without `summary` the button is the three bars of a menu.
 export function MobileMenu({
   className,
   label,
@@ -41,7 +40,6 @@ export function MobileMenu({
       className={className}
       onClick={(event) => {
         const target = event.target as HTMLElement;
-        if (target.closest("[data-keep-open]") && !target.closest("a")) return;
         if (target.closest("a, button") && ref.current) ref.current.open = false;
       }}
     >

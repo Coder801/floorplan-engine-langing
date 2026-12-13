@@ -19,7 +19,7 @@
   flex: none;
 }
 
-/* ——— The items: three panels, in the middle of the bar ——— */
+/* ——— The items: the panels, in the middle of the bar ——— */
 
 .nav {
   flex: 1;
@@ -47,23 +47,34 @@
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--header-muted);
-  transition: color 0.15s;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.nav button:hover {
+.nav button:active {
   color: var(--header-text);
+  transform: translateY(var(--press-shift));
 }
 
 /* "Opens a sheet from below": quiet until the item is pointed at */
 .chevron {
   flex: none;
   opacity: 0.6;
-  transition: opacity 0.15s, transform 0.15s;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
 }
 
-.nav button:hover .chevron {
-  opacity: 1;
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .nav button:hover {
+    color: var(--header-text);
+  }
+
+  .nav button:hover .chevron {
+    opacity: 1;
+    transform: translateY(calc(var(--nudge) * -1));
+  }
 }
 
 .tools {
@@ -75,29 +86,49 @@
 
 /* ——— Sign in, and past the first screen the upload button in its place ——— */
 
-/* The secondary button recoloured for the dark bar (its own colours follow the page scheme) */
+/* Both in one grid cell, as wide as the wider of them: the swap changes which one is seen, not
+   the cell's width, so the items in the middle of the bar stay where they are */
+.account {
+  display: grid;
+  justify-items: end;
+  align-items: center;
+}
+
+.account > * {
+  grid-area: 1 / 1;
+}
+
+/* The secondary button recoloured for the dark bar (its own colours follow the page scheme).
+   Hover and press change only the border: the text keeps the bar's colour */
 .tools .signIn {
   border-color: var(--header-muted);
   color: var(--header-text);
 }
 
-.tools .signIn:hover {
+.tools .signIn:active {
   border-color: var(--accent);
-  color: var(--accent);
 }
 
+@media (hover: hover) {
+  .tools .signIn:hover {
+    border-color: var(--accent);
+    color: var(--header-text);
+  }
+}
+
+/* visibility, not display: the hidden one keeps its room and leaves the tab order */
 .tools .upload {
-  display: none;
+  visibility: hidden;
 }
 
 /* PastHero marks the page once the first screen's buttons are gone */
 :global(html[data-past-hero]) .tools .signIn {
-  display: none;
+  visibility: hidden;
 }
 
 :global(html[data-past-hero]) .tools .upload {
-  display: inline-flex;
-  animation: swap-in 0.25s ease-out;
+  visibility: visible;
+  animation: swap-in var(--dur-base) var(--ease-out);
 }
 
 @keyframes swap-in {
@@ -122,15 +153,18 @@
   padding: var(--space-1) var(--space-2);
   color: var(--header-muted);
   text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.languages a:hover {
-  color: var(--header-text);
+@media (hover: hover) {
+  .languages a:hover {
+    color: var(--header-text);
+  }
 }
 
 .languages a[aria-current] {
   color: var(--header-text);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: var(--mark-current);
 }
 
 /* In the bar: the current language, and the three under it */
@@ -150,20 +184,26 @@
   color: var(--header-muted);
   cursor: pointer;
   list-style: none;
-  transition: color 0.15s;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .langMenu summary::-webkit-details-marker {
   display: none;
 }
 
-.langMenu summary:hover,
+.langMenu summary:active,
 .langMenu[open] summary {
   color: var(--header-text);
 }
 
+@media (hover: hover) {
+  .langMenu summary:hover {
+    color: var(--header-text);
+  }
+}
+
 .langMenu summary svg {
-  transition: transform 0.15s;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .langMenu[open] summary svg {
@@ -179,9 +219,9 @@
   min-width: 180px;
   padding: var(--space-2);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--elevated);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-2);
 }
 
 .langList a {
@@ -192,10 +232,17 @@
   font-size: var(--text-sm);
   color: var(--text);
   text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.langList a:hover {
-  color: var(--accent);
+.langList a:active {
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .langList a:hover {
+    color: var(--accent-ink);
+  }
 }
 
 .langList a[aria-current] {
@@ -225,6 +272,25 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   list-style: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+/* As the theme button beside it: the ring takes the accent */
+.menu summary:active,
+.menu[open] summary {
+  border-color: var(--accent);
+}
+
+.menu summary:active {
+  transform: translateY(var(--press-shift));
+}
+
+@media (hover: hover) {
+  .menu summary:hover {
+    border-color: var(--accent);
+  }
 }
 
 .menu summary::-webkit-details-marker {
@@ -248,9 +314,9 @@
   padding: var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--elevated);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-2);
 }
 
 .menuItems {
@@ -272,17 +338,24 @@
   font-size: var(--text-sm);
   text-align: left;
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.menuItems li button:hover {
-  color: var(--accent);
+.menuItems li button:active {
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .menuItems li button:hover {
+    color: var(--accent-ink);
+  }
 }
 
 .menuItems .chevron {
   color: var(--muted);
 }
 
-/* The languages and the theme in the menu: only where the bar has no room for them */
+/* The languages in the menu: only where the bar has no room for them */
 .menuSettings {
   display: none;
 }
@@ -297,31 +370,47 @@
   }
 }
 
+/* A finger, not a pointer: every control of the bar and its menus is at least 44 px tall */
+@media (max-width: 1023px), (pointer: coarse) {
+  .menu summary {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav button,
+  .langMenu summary {
+    height: 44px;
+  }
+
+  .menuItems li button,
+  .langList a {
+    min-height: 44px;
+  }
+
+  .langList a {
+    align-items: center;
+  }
+
+  .languages a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 479px) {
   .tools {
     gap: var(--space-2);
   }
 
-  /* The bar keeps the mark and the menu: sign-in and upload are on the first screen and the CTA */
-  .tools > a {
+  /* Sign-in and upload leave the bar: they are on the first screen and the CTA */
+  .account {
     display: none;
   }
 
-  :global(html[data-past-hero]) .tools .upload {
-    display: none;
-  }
-
-  /* The mark alone: the name stays for screen readers */
-  .home [data-name] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .tools > :is(.langMenu, .theme) {
+  /* The languages go into the menu; the logo with its name and the theme stay in the bar */
+  .tools > .langMenu {
     display: none;
   }
 
@@ -340,19 +429,14 @@
     color: var(--muted);
   }
 
-  .menuSettings .languages a:hover,
   .menuSettings .languages a[aria-current] {
     color: var(--text);
   }
+}
 
-  .menuSettings .theme {
-    border-color: var(--line-strong);
+@media (max-width: 479px) and (hover: hover) {
+  .menuSettings .languages a:hover {
     color: var(--text);
-  }
-
-  .menuSettings .theme:hover {
-    border-color: var(--accent);
-    color: var(--accent);
   }
 }
 
