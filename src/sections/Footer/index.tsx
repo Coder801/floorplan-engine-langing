@@ -10,12 +10,12 @@ const YEAR = new Date().getFullYear();
 export function Footer({ content }: SectionProps) {
   return (
     <footer className={styles.footer}>
+      {/* Three cells of one grid: the mark, the tagline and the rights in one row on wide
+          screens, one under another on narrow ones, at the same places in every language */}
       <Container className={styles.bar}>
-        <div className={styles.brand}>
-          <Logo />
-          <p>{content.footer.tagline}</p>
-        </div>
-        <p className={styles.rights}>
+        <Logo />
+        <p className={styles.note}>{content.footer.tagline}</p>
+        <p className={`${styles.note} ${styles.rights}`}>
           © {YEAR} {BRAND}. {content.footer.rights}
         </p>
       </Container>
