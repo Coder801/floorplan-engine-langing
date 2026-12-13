@@ -148,14 +148,18 @@ export function Story({ content }: SectionProps) {
         <Container className={styles.captions}>
           {story.chapters.map((chapter, i) => (
             <article key={chapter.label} className={styles.caption} data-part="caption">
-              <div className={styles.captionHead}>
-                <p className={styles.eyebrow}>
-                  <span className={styles.chapterNumber}>{number(i + 1)}</span> {chapter.label}
-                </p>
-                <h2 className={styles.chapterTitle}>{chapter.title}</h2>
-              </div>
-              <div className={styles.chapterText}>
-                <p>{chapter.text}</p>
+              {/* One box over the stage with script; without it display: contents, and the head
+                  and the text are the caption grid's two columns */}
+              <div className={styles.card}>
+                <div className={styles.captionHead}>
+                  <p className={styles.eyebrow}>
+                    <span className={styles.chapterNumber}>{number(i + 1)}</span> {chapter.label}
+                  </p>
+                  <h2 className={styles.chapterTitle}>{chapter.title}</h2>
+                </div>
+                <div className={styles.chapterText}>
+                  <p>{chapter.text}</p>
+                </div>
               </div>
             </article>
           ))}

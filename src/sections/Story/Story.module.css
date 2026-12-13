@@ -95,7 +95,10 @@
   padding: var(--space-2);
   color: var(--muted);
   transform: translateX(-50%);
-  transition: color 0.2s, opacity 0.3s, visibility 0.3s;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
 }
 
 /* Gone as soon as the page is scrolled (data-scrolled, StoryMotion); back at the very top */
@@ -104,8 +107,10 @@
   visibility: hidden;
 }
 
-.story[data-motion] .scrollCue:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .story[data-motion] .scrollCue:hover {
+    color: var(--accent-ink);
+  }
 }
 
 .mouse {
@@ -172,7 +177,15 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: start;
-  gap: var(--space-3) var(--space-8);
+  /* Title to text as under a section's header (--space-4); side by side the text is level
+     with the title instead */
+  gap: var(--space-4) var(--space-8);
+}
+
+/* The card: no box of its own without script, so the head and the text are the caption's
+   columns */
+.card {
+  display: contents;
 }
 
 .captionHead {
@@ -183,7 +196,7 @@
 
 .chapterNumber {
   font-family: var(--font-code);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .chapterTitle {
@@ -291,29 +304,24 @@
   gap: 0;
 }
 
-/* The card: head and text over the stage */
-.story[data-motion] .captionHead,
-.story[data-motion] .chapterText {
+/* The card: head and text in one box over the stage */
+.story[data-motion] .card {
+  display: block;
   width: min(var(--narrow) / 2, 100%);
-  background: var(--bg);
-  border-inline: 1px solid var(--line);
+  border: 1px solid var(--line);
+  background: var(--elevated);
+  box-shadow: var(--shadow-2);
   pointer-events: auto;
 }
 
 .story[data-motion] .captionHead {
-  padding: var(--card-pad) var(--card-pad) var(--space-3);
-  border-top: 1px solid var(--line);
-  /* One card in two boxes: each casts the shadow, clipped where they meet, so neither shades
-     the other */
-  box-shadow: var(--shadow);
-  clip-path: inset(-64px -64px 0 -64px);
+  /* The title stands off the text more than the eyebrow off the title (--space-3): the
+     eyebrow belongs to the title, the text is the next group */
+  padding: var(--card-pad) var(--card-pad) var(--space-4);
 }
 
 .story[data-motion] .chapterText {
   padding: 0 var(--card-pad) var(--card-pad);
-  border-bottom: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  clip-path: inset(0 -64px -64px -64px);
   font-size: var(--text-md);
 }
 
@@ -323,6 +331,11 @@
 
 /* Wide: the sheet moves right, the cards pass over its left side */
 @media (min-width: 960px) {
+  /* The chapter's title is larger here (--text-chapter), so is the space under it */
+  .story[data-motion] .captionHead {
+    padding-bottom: var(--space-5);
+  }
+
   .story[data-motion] .stage {
     justify-items: end;
   }
@@ -356,7 +369,7 @@
   font-size: var(--text-sm);
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 /* The lead-in and the tail: from the navigator's side to the screen's edge, a gap short */
@@ -394,8 +407,10 @@
   transform-origin: left;
 }
 
-.steps a:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .steps a:hover {
+    color: var(--text);
+  }
 }
 
 .steps a[aria-current] {
@@ -408,7 +423,7 @@
 }
 
 .steps a[aria-current] .stepNumber {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .stepLabel {
@@ -425,7 +440,7 @@
   aspect-ratio: 640 / 440;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-1);
 }
 
 .layer {
@@ -465,8 +480,8 @@
   min-width: 200px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  background: var(--elevated);
+  box-shadow: var(--shadow-2);
   font-family: var(--font-code);
   font-size: var(--text-xs);
   opacity: 0;
@@ -505,8 +520,8 @@
   gap: var(--space-1);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  background: var(--elevated);
+  box-shadow: var(--shadow-2);
   font-size: var(--text-sm);
   --leading: var(--leading-tight);
   opacity: 0;
@@ -671,10 +686,21 @@
   }
 }
 
-/* A short phone screen: the card takes less of it, so the sheet above stays in view */
+/* A short phone screen (375 × 667): the first screen packs tighter and drops the scroll cue, so
+   the navigator under it stays on the bottom edge in full; the card takes less of the screen,
+   so the sheet above stays in view */
 @media (max-width: 599px) and (max-height: 720px) {
+  .story[data-motion] .hero {
+    gap: var(--space-3);
+    padding-block: var(--space-5) var(--space-4);
+  }
+
+  .story[data-motion] .scrollCue {
+    display: none;
+  }
+
   .story[data-motion] .captionHead {
-    padding: var(--space-4) var(--space-4) var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-3);
   }
 
   .story[data-motion] .chapterText {

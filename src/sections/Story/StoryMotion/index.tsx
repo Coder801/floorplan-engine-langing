@@ -350,7 +350,8 @@ export function StoryMotion(props: ComponentProps<"section">) {
       // (--text-min; the phone layout uses it), so the heads stand at one place on every slide
       const evenCards = () => {
         const cards = captions.map((slot) => {
-          const [head, text] = Array.from(slot.children) as HTMLElement[];
+          // The slot holds the card; the card holds the head and the text
+          const [head, text] = Array.from(slot.firstElementChild?.children ?? []) as HTMLElement[];
           text?.style.removeProperty("--text-min");
           return { text, head: head?.offsetHeight ?? 0 };
         });
