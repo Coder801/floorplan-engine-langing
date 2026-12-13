@@ -50,7 +50,8 @@
 
 .secondary {
   border-color: var(--line-strong);
-  background: transparent;
+  /* Solid, so the page's paper grid does not show through; raised a step in dark */
+  background: var(--elevated);
   color: var(--text);
 }
 

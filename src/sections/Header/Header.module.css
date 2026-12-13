@@ -19,12 +19,15 @@
   flex: none;
 }
 
-/* ——— The items: the panels, in the middle of the bar ——— */
+/* ——— The items: the panels, right after the logo ———
+   Not centred: the right side changes width (sign-in, then the wider upload button), and
+   centred items would shift with it. After the logo they depend on nothing that changes */
 
 .nav {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  margin-left: var(--space-5);
 }
 
 .nav ul {
@@ -86,22 +89,16 @@
 
 /* ——— Sign in, and past the first screen the upload button in its place ——— */
 
-/* Both in one grid cell, as wide as the wider of them: the swap changes which one is seen, not
-   the cell's width, so the items in the middle of the bar stay where they are */
 .account {
-  display: grid;
-  justify-items: end;
+  display: flex;
   align-items: center;
-}
-
-.account > * {
-  grid-area: 1 / 1;
 }
 
 /* The secondary button recoloured for the dark bar (its own colours follow the page scheme).
    Hover and press change only the border: the text keeps the bar's colour */
 .tools .signIn {
   border-color: var(--header-muted);
+  background: transparent;
   color: var(--header-text);
 }
 
@@ -116,18 +113,18 @@
   }
 }
 
-/* visibility, not display: the hidden one keeps its room and leaves the tab order */
+/* One at a time, each at its own width: the items after the logo do not depend on it */
 .tools .upload {
-  visibility: hidden;
+  display: none;
 }
 
 /* PastHero marks the page once the first screen's buttons are gone */
 :global(html[data-past-hero]) .tools .signIn {
-  visibility: hidden;
+  display: none;
 }
 
 :global(html[data-past-hero]) .tools .upload {
-  visibility: visible;
+  display: inline-flex;
   animation: swap-in var(--dur-base) var(--ease-out);
 }
 
@@ -405,9 +402,9 @@
   }
 }
 
-/* Sign-in and upload leave the bar: they are on the first screen and the CTA. The cell is as
-   wide as the upload button (277 px in uk), and with it the menu button would be pushed off
-   a screen narrower than about 620 px */
+/* Sign-in and upload leave the bar: they are on the first screen and the CTA. Past the first
+   screen the upload button (277 px in uk) would push the menu button off a screen narrower
+   than about 620 px */
 @media (max-width: 639px) {
   .account {
     display: none;
