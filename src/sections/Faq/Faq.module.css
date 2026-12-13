@@ -11,6 +11,24 @@
 
 .item {
   border-bottom: 1px solid var(--line-strong);
+  /* Lets the answer's height transition to and from auto. */
+  interpolate-size: allow-keywords;
+}
+
+/* The answer slides open and closed. Browsers without ::details-content open it at once. */
+.item::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height var(--dur-base) var(--ease-sheet),
+    opacity var(--dur-base) var(--ease-sheet),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.item[open]::details-content {
+  height: auto;
+  opacity: 1;
 }
 
 .item summary {
@@ -21,6 +39,23 @@
   font-weight: 500;
   cursor: pointer;
   list-style: none;
+  /* Eased with the answer's height, so the item does not jump as it opens */
+  transition:
+    padding-bottom var(--dur-base) var(--ease-sheet),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* The question under the pointer takes the accent, as the "+" beside it */
+@media (hover: hover) {
+  .item summary:hover {
+    color: var(--accent-ink);
+  }
+}
+
+/* Open: the answer sits closer to its question than the item's borders, so the two read as
+   a pair */
+.item[open] summary {
+  padding-bottom: var(--space-3);
 }
 
 .item summary::-webkit-details-marker {
@@ -34,7 +69,7 @@
   font-size: var(--text-h3);
   line-height: 1;
   color: var(--accent);
-  transition: transform 0.15s;
+  transition: transform var(--dur-base) var(--ease-sheet);
 }
 
 .item[open] summary::after {
@@ -44,6 +79,14 @@
 .item p {
   padding-bottom: var(--space-5);
   color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item::details-content,
+  .item summary,
+  .item summary::after {
+    transition: none;
+  }
 }
 
 @media (max-width: 879px) {
