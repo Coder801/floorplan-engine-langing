@@ -47,7 +47,10 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-md);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: while a panel locks the page (overflow: hidden on html, ui/Panel), body's
+     overflow no longer passes to the viewport, and hidden would make body a scroll container:
+     the sticky header would then stick to body and leave the screen with the page */
+  overflow-x: clip;
 }
 
 /* The page lies on drawing paper: a grid behind everything, fading towards the edges. It is

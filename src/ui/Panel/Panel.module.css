@@ -11,16 +11,16 @@
   padding: 0;
   border: 1px solid var(--line);
   border-bottom: 0;
-  border-radius: var(--radius-callout) var(--radius-callout) 0 0;
-  background: var(--bg);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--elevated);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sheet);
   overflow: hidden;
   transform: translateY(100%);
   transition:
-    transform 0.6s var(--ease-sheet),
-    overlay 0.6s allow-discrete,
-    display 0.6s allow-discrete;
+    transform var(--dur-sheet) var(--ease-sheet),
+    overlay var(--dur-sheet) allow-discrete,
+    display var(--dur-sheet) allow-discrete;
 }
 
 .panel:popover-open {
@@ -43,10 +43,10 @@
   background: transparent;
   backdrop-filter: blur(0);
   transition:
-    background-color 0.4s,
-    backdrop-filter 0.4s,
-    overlay 0.4s allow-discrete,
-    display 0.4s allow-discrete;
+    background-color var(--dur-sheet) var(--ease-out),
+    backdrop-filter var(--dur-sheet) var(--ease-out),
+    overlay var(--dur-sheet) allow-discrete,
+    display var(--dur-sheet) allow-discrete;
 }
 
 .panel:popover-open::backdrop {
@@ -66,14 +66,15 @@
   overflow: hidden;
 }
 
-/* The top: the panel's name, a grip in the middle and the close button */
+/* The top: a grip in the middle and the close button. No name: the section's eyebrow under it
+   already says it */
 .bar {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-4);
-  /* The name and the close button on the content's edges */
+  /* The close button on the content's edge */
   padding: var(--space-4) max(var(--gutter), (100% - var(--container)) / 2);
   border-bottom: 1px solid var(--line);
 }
@@ -90,34 +91,50 @@
   transform: translateX(-50%);
 }
 
-.label {
-  font-family: var(--font-code);
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
+/* A bare cross, no frame and no text; the hit area is wider than the cross */
 .close {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  /* The cross, not its hit area, lines up with the content's edge */
+  margin-right: calc(var(--space-3) * -1);
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
   cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.close:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.close:active {
+  color: var(--accent-ink);
+  transform: translateY(var(--press-shift));
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--accent-ink);
+  }
 }
 
 .body {
+  /* A column: the last section stretches to the bottom, so its background (a raised one, as
+     "Who it is for") does not end above the sheet's edge */
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.body > section {
+  flex: none;
+}
+
+.body > section:last-child {
+  flex-grow: 1;
 }
 
 /* The section inside: no band edges, less air above it (as under a section's header) */
@@ -151,22 +168,15 @@
   }
 }
 
-@media (max-width: 599px) {
-  .closeText {
-    display: none;
-  }
-
+/* A finger, not a pointer: the close button is at least 44 px either way */
+@media (max-width: 1023px), (pointer: coarse) {
   .close {
-    padding: var(--space-2);
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
-  .panel::backdrop {
-    transition-duration: 0.01s;
-  }
-
   .panel:popover-open .body > section > div > * {
     animation: none;
   }
