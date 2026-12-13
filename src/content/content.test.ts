@@ -46,6 +46,20 @@ describe("content", () => {
     expect(bath.length).toBeLessThanOrEqual(4);
   });
 
+  // DXF output is a paid feature; only DWG and DXF *input* is in development. A sentence that
+  // names DWG without "input" reads as if DXF itself were unfinished (.claude/CLAUDE.md).
+  it.each(LOCALES)("%s calls DWG and DXF input, not DXF itself, in development", (locale) => {
+    const strings: string[] = [];
+    const walk = (value: unknown) => {
+      if (typeof value === "string") strings.push(value);
+      else if (value && typeof value === "object") Object.values(value).forEach(walk);
+    };
+    walk(getContent(locale));
+    const sentences = strings.flatMap((text) => text.split(/(?<=[.!?])\s+/));
+    const unqualified = sentences.filter((s) => s.includes("DWG") && !/на входе|на вході|input/i.test(s));
+    expect(unqualified).toEqual([]);
+  });
+
   it.each(LOCALES)("%s does not spell the brand in Cyrillic", (locale) => {
     const text = JSON.stringify(getContent(locale));
     expect(text).not.toMatch(/Штроб/);
