@@ -4,7 +4,6 @@
 
 import type { ComponentType } from "react";
 import { Cta } from "./Cta";
-import { Principles } from "./Principles";
 import { Story } from "./Story";
 import type { SectionProps } from "./types";
 
@@ -13,4 +12,4 @@ export { Header } from "./Header";
 export { PANELS } from "./panels";
 export type { SectionProps } from "./types";
 
-export const SECTIONS: ComponentType<SectionProps>[] = [Story, Principles, Cta];
+export const SECTIONS: ComponentType<SectionProps>[] = [Story, Cta];

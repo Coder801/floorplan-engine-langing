@@ -4,12 +4,11 @@ export const en: Content = {
   meta: {
     title: "Drawings, estimate and scope of work from a design project",
     description:
-      "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. Free at launch: the project is analysed by software built by design engineers.",
+      "Upload an interior design project and get the floor plan, electrical, plumbing, wall elevations and an estimate of materials and labour. The project is analysed by software built by design engineers. It's free at launch.",
   },
   nav: {
     deliverables: "What you get",
     audiences: "Who it's for",
-    pricing: "Pricing",
     faq: "FAQ",
     signIn: "Sign in",
     close: "Close",
@@ -19,11 +18,11 @@ export const en: Content = {
   theme: { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" },
   hero: {
     eyebrow: "Technical documentation for renovation",
-    title: "From a design project to drawings and an estimate",
-    lead: "Software built by engineers reads your project — the crew gets a ready plan.",
+    title: "Drawings and an estimate from your design project",
+    lead: "Software built by engineers reads your project, so your crew gets a plan they can work from.",
     primary: "Upload a project",
     secondary: "How it works",
-    facts: ["Free at launch", "Analysis within 1 working day"],
+    facts: ["Free at launch", "Analysis takes up to 1 working day"],
     scroll: "Scroll down",
   },
   story: {
@@ -32,33 +31,33 @@ export const en: Content = {
     chapters: [
       {
         label: "Input",
-        title: "One entry point — your design project",
-        text: "A PDF, a scan or photo of a drawing, or a room photo with dimensions to start from.",
+        title: "We start with your design project",
+        text: "A PDF, a scan or photo of a drawing, even a room photo with dimensions will do.",
       },
       {
         label: "Reading",
-        title: "AI reads, the engine checks",
-        text: "AI finds the walls, openings and sockets. The engine checks that it all adds up.",
+        title: "We read the project and check it",
+        text: "AI finds the walls, openings and sockets, and the engine checks that the dimensions add up.",
       },
       {
         label: "Questions",
-        title: "What the project leaves out, we ask",
-        text: "We ask instead of guessing. You just answer.",
+        title: "What the project leaves out, we ask about",
+        text: "We don't make up dimensions. All you do is answer the questions.",
       },
       {
         label: "Model",
-        title: "One model of the whole flat",
+        title: "The whole flat in one model",
         text: "See where the wiring goes before the plaster is on.",
       },
       {
         label: "Drawings",
-        title: "Drawings from the same model",
+        title: "Drawings are built from the same model",
         text: "Change a dimension and every sheet updates.",
       },
       {
         label: "Estimate",
         title: "The estimate is counted from the drawing",
-        text: "Materials and labour by stage, priced at your crew's rates.",
+        text: "Materials and labour are split by stage. Prices come from your crew's rates.",
       },
     ],
     sheet: {
@@ -123,27 +122,27 @@ export const en: Content = {
         ],
       },
     ],
-    note: "An example. Quantities come from the drawing, prices from your crew's rates.",
+    note: "An example: the quantities are taken from the drawing.",
   },
   deliverables: {
-    eyebrow: "What you get",
-    title: "A complete set from one project",
-    lead: "Every sheet comes from one model, so nothing disagrees.",
+    eyebrow: "The document set",
+    title: "What you get from one project",
+    lead: "Every sheet is built from one model, so the dimensions on them agree.",
     items: [
       { icon: "plan", title: "Floor plan", text: "Walls, openings, dimensions and areas." },
       { icon: "socket", title: "Electrical", text: "Points with heights, circuits and the panel." },
       { icon: "bulb", title: "Lighting plan", text: "Which switch turns on what." },
-      { icon: "route", title: "Wiring routes", text: "Wiring options — you pick one." },
-      { icon: "drop", title: "Plumbing", text: "Water and drain points with their own estimate." },
-      { icon: "wall", title: "Wall and ceiling elevations", text: "Every wall: offsets, heights, chases." },
-      { icon: "sheet", title: "Estimate and scope of work", text: "By stage. Excel in the paid version." },
-      { icon: "file", title: "PDF and DXF", text: "PDF for print. DXF in the paid version." },
+      { icon: "route", title: "Wiring routes", text: "Several wiring options to choose from." },
+      { icon: "drop", title: "Plumbing", text: "Water and drain points with a separate estimate." },
+      { icon: "wall", title: "Wall and ceiling elevations", text: "Every wall with offsets, heights and chases." },
+      { icon: "sheet", title: "Estimate and scope of work", text: "Split by stage. Excel export comes with the paid version." },
+      { icon: "file", title: "PDF and DXF", text: "PDF for print. DXF comes with the paid version." },
     ],
   },
   audiences: {
-    eyebrow: "Who it's for",
-    title: "Two modes, one project model",
-    lead: "We start with homeowners. Studios come next.",
+    eyebrow: "Two modes",
+    title: "Homeowners first, studios next",
+    lead: "Both modes work from the same project model.",
     items: [
       {
         kind: "home",
@@ -171,85 +170,47 @@ export const en: Content = {
       },
     ],
   },
-  pricing: {
-    eyebrow: "Project analysis",
-    title: "Free at launch",
-    lead: "A paid version comes later.",
-    plans: [
-      {
-        tag: "Now",
-        name: "Free version",
-        price: "Free",
-        text: "The set appears in your workspace.",
-        points: [
-          "Sheets in the browser and PDF, marked “free version”",
-          "What the project leaves out, we ask in your workspace",
-        ],
-        timing: "Within 1 working day",
-        cta: "Upload a project",
-      },
-      {
-        tag: "Soon",
-        name: "Paid version",
-        price: "Price to be announced",
-        text: "For editable files and for studios.",
-        points: [
-          "DXF and an Excel estimate",
-          "Sheets without the “free version” mark",
-        ],
-        timing: null,
-        cta: null,
-      },
-    ],
-    footnote: "No payment yet.",
-  },
-  principles: {
-    eyebrow: "Principles",
-    title: "How we check the drawings",
-    items: [
-      { title: "Dimensions only from the source", text: "No dimension — we ask." },
-      { title: "We don't fudge numbers", text: "Doesn't add up — we show it and ask." },
-      { title: "Assumptions are visible", text: "Anything not from the project is marked." },
-      { title: "One model, every sheet", text: "A calculation engine draws, not a neural network." },
-    ],
-  },
   faq: {
-    eyebrow: "FAQ",
+    eyebrow: "Before you upload",
     title: "Frequently asked questions",
     items: [
       {
         q: "Is it really free?",
-        a: "Yes, at launch. Sheets are marked “free version”. DXF and Excel come with the paid version later.",
+        a: "Yes, while we launch. Sheets carry a “free version” mark. A paid version with DXF and an Excel estimate comes later; we'll announce its price separately. There's no payment on the site yet.",
       },
       {
         q: "Does a neural network draw the drawings?",
-        a: "No. AI only reads the project. A calculation engine builds the drawings and estimate.",
+        a: "No. AI only reads the project; a calculation engine builds the drawings and the estimate.",
+      },
+      {
+        q: "Where do the dimensions come from?",
+        a: "Only from the project. If one is missing, we ask you; if the walls don't close, we show you where. Anything not taken from the project is marked on the sheet.",
       },
       {
         q: "Why not analyse the project in an AI chat?",
-        a: "A chat doesn't close walls or measure cable. Our analysis is worked out on dozens of real projects.",
+        a: "A chat won't close the walls or count metres of cable. Our analysis has been worked out on dozens of real projects.",
       },
       {
         q: "What files work?",
-        a: "A PDF, scan or photo of a drawing, a room photo with dimensions or a text description, up to 100 MB. DWG and DXF input is in development. Hand sketches can't be read.",
+        a: "A PDF, scan or photo of a drawing, a room photo with dimensions or a text description, up to 100 MB. DWG and DXF input is still in development. We can't read hand sketches.",
       },
       {
         q: "How long does it take?",
-        a: "Up to one working day. We'll email you.",
+        a: "Up to one working day. We'll email you when the set is ready.",
       },
       {
         q: "Do I need a password?",
-        a: "No. You sign in with a one-time code sent to your email, or through Telegram. We don't ask for your name or address: only an email or the phone from Telegram, for signing in and project emails.",
+        a: "No. You sign in with a one-time code from an email, or through Telegram. We don't ask for your name or address, only an email or your Telegram phone number, so you can sign in and get emails about your project.",
       },
       {
         q: "What about personal data?",
-        a: "Better remove names, phones and the address before uploading. We don't carry them into the drawings or estimate.",
+        a: "Better remove names, phone numbers and the address from the file before uploading. We don't carry them into the drawings or the estimate.",
       },
     ],
   },
   cta: {
-    title: "Send a design project, get a work plan",
-    text: "Free, within 1 working day.",
+    title: "Upload your design project and get a work plan for your crew",
+    text: "All you need is an email or Telegram.",
     button: "Upload a project",
   },
   footer: {

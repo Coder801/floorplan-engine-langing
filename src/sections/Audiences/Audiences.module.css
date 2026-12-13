@@ -16,7 +16,7 @@
 
 .card > a {
   justify-self: start;
-  /* The button stands off the list as in a pricing card (--space-5), not at the rows' gap */
+  /* The button stands off the list (--space-5), not at the rows' gap */
   margin-top: var(--space-2);
 }
 

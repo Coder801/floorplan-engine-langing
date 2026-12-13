@@ -3,7 +3,7 @@ import { Container } from "@/ui/Container";
 import styles from "./Section.module.css";
 
 type Props = {
-  /** The anchor in the URL (#pricing); the h2 inside is `${id}-title`. */
+  /** The anchor in the URL (#faq); the h2 inside is `${id}-title`. */
   id: string;
   children: ReactNode;
   tone?: "plain" | "raised";

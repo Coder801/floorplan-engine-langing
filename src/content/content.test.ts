@@ -14,8 +14,6 @@ const lengths = (locale: (typeof LOCALES)[number]) => {
     questions: c.story.questions.length,
     deliverables: c.deliverables.items.map((item) => item.icon),
     audiences: c.audiences.items.map((item) => [item.kind, item.points.length, item.cta === null]),
-    plans: c.pricing.plans.map((plan) => [plan.points.length, plan.timing === null, plan.cta === null]),
-    principles: c.principles.items.length,
     faq: c.faq.items.length,
   };
 };

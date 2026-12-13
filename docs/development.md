@@ -108,7 +108,7 @@ Next 16 (App Router), React 19, TypeScript, CSS-модули, vitest. Сборк
 - Три языка: строка во всех словарях; списки одной длины (тест `content.test.ts`); длинные
   украинские и русские слова не ломают сетку на 390 px.
 - Обе темы: новый цвет — токен в светлом и в обоих тёмных блоках `tokens.css`.
-- Без `NEXT_PUBLIC_APP_URL` кнопки ведут на `#pricing`, без `NEXT_PUBLIC_SITE_URL` canonical —
+- Без `NEXT_PUBLIC_APP_URL` кнопки ведут на `#start` (призыв внизу), без `NEXT_PUBLIC_SITE_URL` canonical —
   localhost: сборка не падает.
 - Неизвестный язык в адресе (`/de`) — переадресация `proxy.ts` на язык браузера.
 - `prefers-reduced-motion`: анимация трасс на чертеже, смена слайдов и плавная прокрутка

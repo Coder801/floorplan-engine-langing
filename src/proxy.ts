@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, negotiateLocale } from "@/i18n/locales";
 
-// A path without a language prefix ("/", "/#pricing") goes to the browser's language.
+// A path without a language prefix ("/", "/#faq") goes to the browser's language.
 // Pages under /uk, /ru, /en are static; only this redirect runs per request.
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

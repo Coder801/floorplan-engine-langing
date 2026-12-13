@@ -8,7 +8,6 @@ import { SECTION } from "@/config/site";
 import { Audiences } from "./Audiences";
 import { Deliverables } from "./Deliverables";
 import { Faq } from "./Faq";
-import { Pricing } from "./Pricing";
 import type { SectionProps } from "./types";
 
 type PanelDef = { id: string; label: keyof Content["nav"]; Sections: ComponentType<SectionProps>[] };
@@ -16,6 +15,5 @@ type PanelDef = { id: string; label: keyof Content["nav"]; Sections: ComponentTy
 export const PANELS: PanelDef[] = [
   { id: SECTION.deliverables, label: "deliverables", Sections: [Deliverables] },
   { id: SECTION.audiences, label: "audiences", Sections: [Audiences] },
-  { id: SECTION.pricing, label: "pricing", Sections: [Pricing] },
   { id: SECTION.faq, label: "faq", Sections: [Faq] },
 ];

@@ -14,7 +14,6 @@ export type Content = {
   nav: {
     deliverables: string;
     audiences: string;
-    pricing: string;
     faq: string;
     signIn: string;
     /** Closes a section opened over the page */
@@ -92,24 +91,6 @@ export type Content = {
       cta: string | null;
     }[];
   };
-  pricing: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    plans: {
-      tag: string;
-      name: string;
-      price: string;
-      text: string;
-      points: string[];
-      /** null — no timing to promise yet (a plan that is not launched). */
-      timing: string | null;
-      /** null — the plan cannot be started yet: no button. */
-      cta: string | null;
-    }[];
-    footnote: string;
-  };
-  principles: { eyebrow: string; title: string; items: Card[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   cta: { title: string; text: string; button: string };
   footer: { tagline: string; rights: string };
