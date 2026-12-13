@@ -176,7 +176,7 @@ export const en: Content = {
     items: [
       {
         q: "Is it really free?",
-        a: "Yes, while we launch. Sheets carry a “free version” mark. A paid version with DXF and an Excel estimate comes later; we'll announce its price separately. There's no payment on the site yet.",
+        a: "Yes, while we launch. Sheets carry a “free version” mark. A paid version with DXF and an Excel estimate is coming soon; we'll announce its price later. There's no payment on the site yet.",
       },
       {
         q: "Does a neural network draw the drawings?",

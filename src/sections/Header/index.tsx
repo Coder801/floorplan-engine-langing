@@ -29,7 +29,7 @@ const openItemCss = `${PANELS.map(({ id }) => `html:has(#${panelId(id)}:popover-
 
 export function Header({ content, locale }: SectionProps) {
   const { nav } = content;
-  // Four items, all of them panels over the page; the story's step bar under the header is
+  // Three items, all of them panels over the page; the story's step bar under the header is
   // the way through the page itself. The chevron says "opens a sheet"
   const items = PANELS.map(({ id, label }) => (
     <li key={id}>
