@@ -377,6 +377,12 @@
     height: 44px;
   }
 
+  .home {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .nav button,
   .langMenu summary {
     height: 44px;
@@ -399,14 +405,18 @@
   }
 }
 
+/* Sign-in and upload leave the bar: they are on the first screen and the CTA. The cell is as
+   wide as the upload button (277 px in uk), and with it the menu button would be pushed off
+   a screen narrower than about 620 px */
+@media (max-width: 639px) {
+  .account {
+    display: none;
+  }
+}
+
 @media (max-width: 479px) {
   .tools {
     gap: var(--space-2);
-  }
-
-  /* Sign-in and upload leave the bar: they are on the first screen and the CTA */
-  .account {
-    display: none;
   }
 
   /* The languages go into the menu; the logo with its name and the theme stay in the bar */

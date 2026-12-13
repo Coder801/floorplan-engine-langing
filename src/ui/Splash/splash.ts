@@ -85,6 +85,10 @@ function splash(id: string, key: string, once: boolean, minMs: number, maxMs: nu
   requestAnimationFrame(frame);
 }
 
-export const SPLASH_SCRIPT = `(${splash.toString()})(${[SPLASH_ID, SPLASH_SESSION_KEY, SPLASH_ONCE, SPLASH_MIN_MS, SPLASH_MAX_MS, WEIGHT]
-  .map((value) => JSON.stringify(value))
-  .join(",")})`;
+/** The inline script's text; `once` is SPLASH_ONCE on the page, either value in the tests */
+export function splashScript(once: boolean): string {
+  const args = [SPLASH_ID, SPLASH_SESSION_KEY, once, SPLASH_MIN_MS, SPLASH_MAX_MS, WEIGHT];
+  return `(${splash.toString()})(${args.map((value) => JSON.stringify(value)).join(",")})`;
+}
+
+export const SPLASH_SCRIPT = splashScript(SPLASH_ONCE);

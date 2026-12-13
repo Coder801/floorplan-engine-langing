@@ -39,7 +39,7 @@
    restart it, and the delay would count from the page load */
 .splash[data-state="out"] {
   pointer-events: none;
-  animation: splash-leave 0.5s ease-out forwards;
+  animation: splash-leave var(--dur-sheet) var(--ease-out) forwards;
 }
 
 .splash[data-state="out"] .letters {

@@ -81,14 +81,6 @@
   color: var(--muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .item::details-content,
-  .item summary,
-  .item summary::after {
-    transition: none;
-  }
-}
-
 @media (max-width: 879px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SPLASH_MAX_MS, SPLASH_MIN_MS, SPLASH_SCRIPT } from "./splash";
+import { SPLASH_MAX_MS, SPLASH_MIN_MS, splashScript } from "./splash";
 
 const FRAME = 16;
 
 // Runs the inline script against stand-ins for the document and the browser (tests run in Node).
 // Time is faked: frames run every FRAME ms of it.
-function run({ seen = false, files = 4, fetched = 0 } = {}) {
+function run({ seen = false, files = 4, fetched = 0, once = true } = {}) {
   const style = new Map<string, string>();
   const el = {
     dataset: {} as Record<string, string>,
@@ -30,7 +30,7 @@ function run({ seen = false, files = 4, fetched = 0 } = {}) {
     "setTimeout",
     "requestAnimationFrame",
     "performance",
-    SPLASH_SCRIPT,
+    splashScript(once),
   )(
     doc,
     { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) },
@@ -94,6 +94,24 @@ describe("splash script", () => {
     await vi.advanceTimersByTimeAsync(SPLASH_MIN_MS / 2);
     expect(splash.progress()).toBeLessThanOrEqual(0.5 + 0.05);
     expect(splash.el.dataset.state).toBeUndefined();
+  });
+
+  // Under `next dev` (SPLASH_ONCE false) it shows on every load and leaves the session alone
+  it("shows again in the same session when not once, without touching storage", async () => {
+    const splash = run({ seen: true, once: false });
+    expect(splash.el.dataset.state).toBeUndefined();
+    expect(splash.progress()).toBe(0);
+    splash.dom();
+    splash.fonts();
+    splash.load();
+    await vi.advanceTimersByTimeAsync(SPLASH_MIN_MS + 40 * FRAME);
+    expect(splash.el.dataset.state).toBe("out");
+    expect([...splash.store]).toEqual([["splash", "1"]]);
+  });
+
+  it("does not mark the session when not once", () => {
+    const splash = run({ once: false });
+    expect(splash.store.size).toBe(0);
   });
 
   it("gives up waiting after SPLASH_MAX_MS", async () => {
