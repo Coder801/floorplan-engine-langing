@@ -8,6 +8,7 @@ export const ru: Content = {
   },
   nav: {
     deliverables: "Что вы получаете",
+    audiences: "Для кого",
     pricing: "Цена",
     faq: "Вопросы",
     signIn: "Войти",

@@ -8,6 +8,7 @@ export const uk: Content = {
   },
   nav: {
     deliverables: "Що ви отримуєте",
+    audiences: "Для кого",
     pricing: "Ціна",
     faq: "Питання",
     signIn: "Увійти",

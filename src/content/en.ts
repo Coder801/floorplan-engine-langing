@@ -8,6 +8,7 @@ export const en: Content = {
   },
   nav: {
     deliverables: "What you get",
+    audiences: "Who it's for",
     pricing: "Pricing",
     faq: "FAQ",
     signIn: "Sign in",

@@ -13,6 +13,7 @@ export type Content = {
   /** The header: the names of the panels it opens (PANELS), the sign-in and the menus. */
   nav: {
     deliverables: string;
+    audiences: string;
     pricing: string;
     faq: string;
     signIn: string;
