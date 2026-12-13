@@ -1,11 +1,12 @@
 // The splash's script (ui/Splash), inline right after the element so it runs before the first
-// paint. Once per browser session: a later load hides the splash at once ("skip").
+// paint. Once per browser session: a later load hides the splash at once ("skip"). Under
+// `next dev` it shows on every load (SPLASH_ONCE).
 //
 // Otherwise the mark's corners are drawn in as the page really loads (--progress, 0–1): the
 // document parsed, the fonts, the page's files (images, scripts, styles) and the load event.
 // The drawing never runs ahead of SPLASH_MIN_MS, so a fast load is still seen, and never waits
-// past SPLASH_MAX_MS: then it finishes drawing at once. Drawn, the splash leaves ("out"): the
-// background fades and the mark flies onto the header's logo (--fly-x, --fly-y, --fly-s).
+// past SPLASH_MAX_MS: then it finishes drawing at once. Drawn, the splash leaves ("out"): it
+// fades where it is, the mark in the middle.
 // The element stays in the DOM, hidden: React owns it. Without script the CSS shows the mark
 // whole and fades it on its own (Splash.module.css).
 
@@ -15,24 +16,28 @@ export const SPLASH_SESSION_KEY = "splash";
 export const SPLASH_MIN_MS = 600;
 /** The longest a visitor waits for the page behind the splash */
 export const SPLASH_MAX_MS = 1200;
+/** Once per session in production; under `next dev` on every load, to work on the splash */
+export const SPLASH_ONCE = process.env.NODE_ENV !== "development";
 
 /** How much of the load each step is worth; together 1 */
 const WEIGHT = { dom: 0.15, fonts: 0.25, files: 0.6 };
 
 // Self-contained: it is turned into the inline script's text, so it may use nothing from
 // outside but its arguments and the browser's globals
-function splash(id: string, key: string, minMs: number, maxMs: number, weight: typeof WEIGHT) {
+function splash(id: string, key: string, once: boolean, minMs: number, maxMs: number, weight: typeof WEIGHT) {
   const el = document.getElementById(id);
   if (!el) return;
-  try {
-    if (sessionStorage.getItem(key)) {
-      el.dataset.state = "skip";
-      el.setAttribute("aria-busy", "false");
-      return;
+  if (once) {
+    try {
+      if (sessionStorage.getItem(key)) {
+        el.dataset.state = "skip";
+        el.setAttribute("aria-busy", "false");
+        return;
+      }
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage may be unavailable: then the splash shows on every load
     }
-    sessionStorage.setItem(key, "1");
-  } catch {
-    // Storage may be unavailable: then the splash shows on every load
   }
 
   const start = performance.now();
@@ -62,18 +67,6 @@ function splash(id: string, key: string, minMs: number, maxMs: number, weight: t
 
   const leave = () => {
     el.setAttribute("aria-busy", "false");
-    // Onto the header's logo: the mark's middle to the logo's middle, at the logo's size
-    const mark = el.querySelector("svg");
-    const logo = document.querySelector("header svg");
-    if (mark && logo) {
-      const from = mark.getBoundingClientRect();
-      const to = logo.getBoundingClientRect();
-      if (from.height && to.height) {
-        el.style.setProperty("--fly-x", `${to.left + to.width / 2 - (from.left + from.width / 2)}px`);
-        el.style.setProperty("--fly-y", `${to.top + to.height / 2 - (from.top + from.height / 2)}px`);
-        el.style.setProperty("--fly-s", String(to.height / from.height));
-      }
-    }
     el.dataset.state = "out";
   };
 
@@ -92,6 +85,6 @@ function splash(id: string, key: string, minMs: number, maxMs: number, weight: t
   requestAnimationFrame(frame);
 }
 
-export const SPLASH_SCRIPT = `(${splash.toString()})(${[SPLASH_ID, SPLASH_SESSION_KEY, SPLASH_MIN_MS, SPLASH_MAX_MS, WEIGHT]
+export const SPLASH_SCRIPT = `(${splash.toString()})(${[SPLASH_ID, SPLASH_SESSION_KEY, SPLASH_ONCE, SPLASH_MIN_MS, SPLASH_MAX_MS, WEIGHT]
   .map((value) => JSON.stringify(value))
   .join(",")})`;

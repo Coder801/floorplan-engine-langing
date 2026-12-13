@@ -34,21 +34,12 @@
   animation: splash-breathe 1.6s ease-in-out infinite;
 }
 
-/* Leaving: the background fades and the page shows; the mark flies onto the header's logo
-   (--fly-*, splash.ts), taking the bar's colour, and fades there */
+/* Leaving: the mark stays in the middle and the whole splash fades, showing the page.
+   Its own keyframes: re-using splash-fade (already running for the no-script case) would not
+   restart it, and the delay would count from the page load */
 .splash[data-state="out"] {
   pointer-events: none;
-  background-color: transparent;
-  transition: background-color 0.4s ease-out;
-  animation: splash-fade 0.2s ease-out 0.6s forwards;
-}
-
-.splash[data-state="out"] .mark {
-  color: var(--header-text);
-  transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(var(--fly-s, 1));
-  transition:
-    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
-    color 0.6s ease-out;
+  animation: splash-leave 0.5s ease-out forwards;
 }
 
 .splash[data-state="out"] .letters {
@@ -67,24 +58,22 @@
   }
 }
 
+@keyframes splash-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @keyframes splash-breathe {
   50% {
     opacity: 0.55;
   }
 }
 
-/* Reduced motion: no breathing and no flight; the splash only fades */
+/* Reduced motion: no breathing */
 @media (prefers-reduced-motion: reduce) {
   .letters {
     animation: none;
-  }
-
-  .splash[data-state="out"] .mark {
-    transform: none;
-    transition: none;
-  }
-
-  .splash[data-state="out"] {
-    animation-delay: 0s;
   }
 }

@@ -4,7 +4,7 @@ import styles from "./Splash.module.css";
 
 // The preloader, as the Shtroba viewer's splash: the mark over the whole screen while the page
 // loads, the letters breathing and both corners drawn in clockwise as the page really loads;
-// then the background fades and the mark flies onto the header's logo.
+// then the splash fades where it is.
 // The letters are paths, not text, so it shows before the fonts. The script beside it changes
 // data-state before React hydrates, hence suppressHydrationWarning.
 export function Splash() {

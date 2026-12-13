@@ -12,7 +12,6 @@ function run({ seen = false, files = 4, fetched = 0 } = {}) {
     attrs: {} as Record<string, string>,
     style: { setProperty: (k: string, v: string) => style.set(k, v) },
     setAttribute: (k: string, v: string) => (el.attrs[k] = v),
-    querySelector: () => ({ getBoundingClientRect: () => ({ left: 100, top: 300, width: 99, height: 88 }) }),
   };
   const page = { fetched };
   const store = new Map<string, string>(seen ? [["splash", "1"]] : []);
@@ -23,7 +22,6 @@ function run({ seen = false, files = 4, fetched = 0 } = {}) {
     getElementById: () => el,
     fonts: { ready: new Promise<void>((resolve) => (readyFonts = resolve)) },
     querySelectorAll: () => ({ length: files }),
-    querySelector: () => ({ getBoundingClientRect: () => ({ left: 16, top: 18, width: 28, height: 28 }) }),
   };
   new Function(
     "document",
@@ -102,14 +100,5 @@ describe("splash script", () => {
     const splash = run();
     await vi.advanceTimersByTimeAsync(SPLASH_MAX_MS + 40 * FRAME);
     expect(splash.el.dataset.state).toBe("out");
-  });
-
-  it("flies the mark onto the header's logo", async () => {
-    const splash = run();
-    await vi.advanceTimersByTimeAsync(SPLASH_MAX_MS + 40 * FRAME);
-    // Mark middle (149.5, 344) to logo middle (30, 32), at 28 / 88 of its size
-    expect(splash.style.get("--fly-x")).toBe("-119.5px");
-    expect(splash.style.get("--fly-y")).toBe("-312px");
-    expect(Number(splash.style.get("--fly-s"))).toBeCloseTo(28 / 88);
   });
 });
